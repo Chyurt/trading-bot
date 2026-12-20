@@ -99,6 +99,15 @@ class KrakenBroker:
                            if v.get("wsname") and v.get("status", "online") == "online"}
         return self._pairs
 
+    def tradable_symbols(self):
+        """Bot-style symbols ('ADA/USD') for every coin you can really trade on Kraken in your account currency."""
+        out = set()
+        for ws in self.pairs():
+            b, q = ws.split("/")
+            if q == self.quote:
+                out.add({"XBT": "BTC", "XDG": "DOGE"}.get(b, b) + "/USD")
+        return out
+
     def pair(self, symbol):
         """'BTC/USD' (bot symbol) -> Kraken pair info quoted in the configured currency."""
         if symbol in self.over:
