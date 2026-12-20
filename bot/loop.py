@@ -1,0 +1,98 @@
+"""Always-on mode for GitHub Actions.
+
+One workflow run stays alive for about 5.4 hours and runs the bot every few minutes. Just before it ends it
+starts the next run, so the bot never stops. An hourly timer in the workflow is only a safety net.
+Each check runs as its own fresh process, so one bad check can never poison the next one.
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+
+from . import settings
+
+ROOT = settings.ROOT
+
+
+def _git(*args, timeout=120):
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+
+
+def _sig():
+    p = ROOT / "logs" / "trades.csv"
+    return p.stat().st_size if p.exists() else 0
+
+
+def save(force=False):
+    """Commit and push state + logs (also pulls in settings you changed in the dashboard)."""
+    _git("config", "user.name", "trading-bot")
+    _git("config", "user.email", "bot@users.noreply.github.com")
+    _git("add", "-A", "state", "logs")
+    if (ROOT / "STATUS.md").exists():
+        _git("add", "STATUS.md")
+    if _git("diff", "--cached", "--quiet").returncode != 0:
+        _git("commit", "-q", "-m", "bot update " + time.strftime("%Y-%m-%d %H:%M", time.gmtime()))
+    for i in range(4):
+        pull = _git("pull", "--rebase", "--autostash", "-q")
+        push = _git("push", "-q") if pull.returncode == 0 else pull
+        if push.returncode == 0:
+            return True
+        time.sleep((i + 1) * 5)
+    print("COULD NOT SAVE BOT STATE:", (push.stderr or "")[-300:], file=sys.stderr)
+    return False
+
+
+def start_next_run():
+    wf = os.environ.get("GITHUB_WORKFLOW_FILE", "trade.yml")
+    r = subprocess.run(["gh", "workflow", "run", wf, "-f", "action=run"], cwd=ROOT, capture_output=True, text=True)
+    print("next run requested:", "ok" if r.returncode == 0 else (r.stderr or r.stdout)[-300:])
+    return r.returncode == 0
+
+
+def one_check():
+    try:
+        r = subprocess.run([sys.executable, "-m", "bot.main"], cwd=ROOT, timeout=600)
+        return r.returncode
+    except subprocess.TimeoutExpired:
+        print("check took over 10 minutes and was stopped")
+        return 1
+
+
+def run():
+    try:
+        cfg = settings.load()
+        lc = cfg.get("loop") or {}
+    except Exception:
+        lc = {}
+    if os.environ.get("BOT_ACTION") == "selftest" or "--selftest" in sys.argv or not lc.get("enabled", True):
+        sys.exit(one_check())
+    every = max(1.0, float(lc.get("every_minutes", 5))) * 60
+    run_for = float(lc.get("run_hours", 5.4)) * 3600
+    commit_gap = max(1.0, float(lc.get("commit_every_minutes", 15))) * 60
+    start = last_commit = time.time()
+    seen, n = _sig(), 0
+    print(f"always-on: a check every {every / 60:g} min for {run_for / 3600:g} h")
+    while True:
+        tick = time.time()
+        n += 1
+        print(f"--- check {n} ---", flush=True)
+        one_check()
+        if _sig() != seen or time.time() - last_commit >= commit_gap:
+            save()
+            seen, last_commit = _sig(), time.time()
+        if time.time() + every >= start + run_for:
+            break
+        time.sleep(max(1.0, every - (time.time() - tick)))
+        try:                                   # pick up settings changed in the dashboard
+            lc = (settings.load().get("loop") or lc)
+            every = max(1.0, float(lc.get("every_minutes", every / 60))) * 60
+        except Exception:
+            pass
+    ok = save()
+    start_next_run()
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == "__main__":
+    run()
