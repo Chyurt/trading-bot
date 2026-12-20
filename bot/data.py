@@ -29,10 +29,24 @@ def kraken_pair(symbol):
     return kraken_ws(symbol).replace("/", "")
 
 
+import json as _json
+import os as _os
+import tempfile as _tempfile
+import time as _time
+
+CACHE_DIR = _os.path.join(_tempfile.gettempdir(), "tradingbot_cache")
+STABLES = {"USDT", "USDC", "DAI", "PYUSD", "TUSD", "USDD", "USDG", "EURT", "EUR", "GBP", "AUD", "CAD", "CHF", "JPY", "USD", "EURQ", "RLUSD", "FDUSD", "USDQ", "UST", "USTC"}
+_last_call = [0.0]
+
+
 def _kget(path, params):
     last = None
     for _ in range(3):
         try:
+            gap = 1.1 - (_time.time() - _last_call[0])          # stay under Kraken's public rate limit
+            if gap > 0:
+                _time.sleep(gap)
+            _last_call[0] = _time.time()
             j = requests.get(f"{KRAKEN}/{path}", params=params, timeout=15).json()
             if j.get("error"):
                 raise RuntimeError("; ".join(j["error"]))
@@ -42,17 +56,74 @@ def _kget(path, params):
     raise RuntimeError(f"Kraken public data unavailable: {last}")
 
 
+def _unalias(b):
+    return {"XBT": "BTC", "XDG": "DOGE"}.get(b, b)
+
+
 class Market:
     """Free price data with no accounts: crypto from Kraken's public API, stocks and ETFs from Yahoo (yfinance)."""
 
     def __init__(self, *_ignored):
-        pass
+        self._alt = {}          # 'ADA/USD' -> Kraken's pair name
+        self._px = {}           # prices fetched in bulk for this check
+        _os.makedirs(CACHE_DIR, exist_ok=True)
+
+    def _pair(self, symbol):
+        return self._alt.get(symbol) or kraken_pair(symbol)
+
+    def universe(self, size, min_volume_usd, must_have=(), allowed=None):
+        """The most traded USD coins on Kraken: [(symbol, 24h dollar volume)], biggest first. One bulk request for prices.
+        allowed: optional set of symbols (for example only those you can really trade). Stablecoins and fiat are skipped."""
+        res = _kget("AssetPairs", {})
+        cand = {}
+        for k, v in res.items():
+            ws = v.get("wsname") or ""
+            if not ws.endswith("/USD") or v.get("status", "online") != "online" or k.endswith(".d"):
+                continue
+            base = _unalias(ws.split("/")[0])
+            if base in STABLES:
+                continue
+            cand[f"{base}/USD"] = (v["altname"], k)
+        self._alt.update({s: a for s, (a, _) in cand.items()})
+        out = []
+        names = list(cand.items())
+        for i in range(0, len(names), 80):
+            chunk = names[i:i + 80]
+            t = _kget("Ticker", {"pair": ",".join(a for _, (a, _k) in chunk)})
+            by_key = {kk: s for s, (a, kk) in chunk}
+            by_alt = {a: s for s, (a, kk) in chunk}
+            for key, tv in t.items():
+                sym = by_key.get(key) or by_alt.get(key)
+                if not sym:
+                    continue
+                px, vol = float(tv["c"][0]), float(tv["v"][1])
+                self._px[sym] = px
+                out.append((sym, px * vol))
+        out.sort(key=lambda x: -x[1])
+        keep = [(s, v) for s, v in out if v >= min_volume_usd and (allowed is None or s in allowed)][:int(size)]
+        have = {s for s, _ in keep}
+        for s in must_have:
+            if s not in have and s in self._alt:
+                keep.append((s, dict(out).get(s, 0.0)))
+        return keep
 
     def bars(self, symbol, mode, days=420):
         """Daily bars. 420 calendar days is about 290 trading days, enough for the 200-day average."""
         if mode == "crypto":
-            r = _kget("OHLC", {"pair": kraken_pair(symbol), "interval": 1440})
-            rows = next(v for k, v in r.items() if k != "last")
+            cf = _os.path.join(CACHE_DIR, symbol.replace("/", "_") + ".json")
+            rows = None
+            try:                                                    # daily bars change slowly: reuse them for an hour
+                if _time.time() - _os.path.getmtime(cf) < 3600:
+                    rows = _json.load(open(cf))
+            except Exception:
+                rows = None
+            if rows is None:
+                r = _kget("OHLC", {"pair": self._pair(symbol), "interval": 1440})
+                rows = next(v for k, v in r.items() if k != "last")
+                try:
+                    _json.dump(rows, open(cf, "w"))
+                except Exception:
+                    pass
             df = pd.DataFrame(rows, columns=["t", "open", "high", "low", "close", "vwap", "volume", "count"])
             df["t"] = pd.to_datetime(df["t"], unit="s", utc=True)
             df = df.set_index("t")[["open", "high", "low", "close", "volume"]].astype(float)
@@ -69,7 +140,9 @@ class Market:
     def price(self, symbol, mode):
         try:
             if mode == "crypto":
-                r = _kget("Ticker", {"pair": kraken_pair(symbol)})
+                if symbol in self._px:
+                    return self._px[symbol]
+                r = _kget("Ticker", {"pair": self._pair(symbol)})
                 return float(next(iter(r.values()))["c"][0])
             import yfinance as yf
             p = yf.Ticker(symbol).fast_info.get("last_price")
