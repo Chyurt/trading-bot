@@ -1,0 +1,20 @@
+{
+  "mode": "crypto",
+  "trading": "paper",
+  "created": "2026-12-20T17:34:32+00:00",
+  "deposits": 0.0,
+  "cash": 0.0,
+  "positions": {},
+  "day": null,
+  "day_start_equity": 0.0,
+  "trades_today": 0,
+  "last_agent_run": null,
+  "last_equity": 0.0,
+  "last_prices": {},
+  "bench": null,
+  "last_note": "Error on last run: RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
+  "loss_alert_day": null,
+  "agent_alert_day": null,
+  "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
+  "last_error_time": "2026-12-20T17:34:32+00:00"
+}
