@@ -124,6 +124,9 @@ From now on it runs by itself every hour.
 
 ---
 
+## Scanning 100+ coins
+In crypto mode the bot scans the most traded coins on Kraken at every check (`"universe_size"` in `config.json`, 120 by default, changeable in the app under Settings > Coins to scan; 0 means only your watchlist). Stablecoins and tiny coins are skipped, and for real money only coins you can actually buy in your Kraken account are scanned. The free trend checks run on every coin, and a coin in its own downtrend is dropped before any paid AI call. Paid AI calls are capped (`"ai_budget"`: 25 per check and 2,500 per day, roughly a couple of dollars at most) so a busy market cannot run up your bill. The Live tab shows how many coins were scanned and which ones came closest to a buy.
+
 ## Always on (checks every 5 minutes, all day)
 The **Live** tab in the app shows what the bot is looking at and doing: each coin's price, how many agents say buy and who said no, plus a feed of every check, buy, sell and Scout idea (it updates about every 5 minutes).
 
