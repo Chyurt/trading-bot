@@ -28,7 +28,7 @@
     "lessons": true,
     "never_bench": []
   },
-  "agreement_threshold": 0.9,
+  "agreement_threshold": 0.5,
   "sell_agreement_threshold": 0.5,
   "min_confidence": 60,
   "daily_loss_limit_pct": 5,
