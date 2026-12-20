@@ -124,6 +124,17 @@ From now on it runs by itself every hour.
 
 ---
 
+## Always on (checks every 5 minutes, all day)
+The workflow keeps one run alive for about 5 hours, checks the market every 5 minutes, and starts the next run just before it
+ends, so there is no gap. An hourly timer is only a backup. Each check looks at stop-loss and take-profit; the AI team meets
+as often as "Team meets every" in Settings says (crypto starts at 15 minutes; 0.25 means 15 minutes). A more frequent meeting
+costs more Anthropic credit, so watch your usage for the first days. The settings are in `config.json` under `"loop"`
+(`every_minutes`, `run_hours`, `commit_every_minutes`); set `"enabled": false` to go back to one check per hour.
+
+**Free minutes:** GitHub gives public repositories unlimited free run time. A private repository only gets about 2,000 minutes
+a month, which this mode uses in about a day and a half. For always-on use, make the repository public (your keys stay secret
+in GitHub Secrets; the trade history and balance become visible to anyone).
+
 ## Part 6: What happens next, and going live
 
 **Everyday:** you get an alert for every trade and a weekly summary on Sundays. Open `STATUS.md` any time.
