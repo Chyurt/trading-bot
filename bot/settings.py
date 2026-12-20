@@ -99,6 +99,9 @@ def validate(cfg):
             nb = lc.get("never_bench", [])
             if not isinstance(nb, list) or not all(a in known for a in nb):
                 errs.append('"learning.never_bench" must be a list of agent names.')
+    ab = cfg.get("ai_budget")
+    if ab is not None and (not isinstance(ab, dict) or not _num(ab.get("calls_per_check", 25), 1, 1000) or not _num(ab.get("calls_per_day", 2500), 1, 100000)):
+        errs.append('"ai_budget" needs calls_per_check (1 to 1000) and calls_per_day (1 to 100000).')
     lp = cfg.get("loop")
     if lp is not None:
         if not isinstance(lp, dict) or not _num(lp.get("every_minutes", 5), 1, 60) or not _num(lp.get("run_hours", 5.4), 0.1, 5.8) \
@@ -122,6 +125,11 @@ def validate(cfg):
                               ("check_every_hours", 0.1, 168)):
                 if not _num(mc.get(k), lo, hi):
                     errs.append(f'Mode "{m}": "{k}" is missing or not a sensible number.')
+            if m == "crypto":
+                if "universe_size" in mc and not _num(mc["universe_size"], 0, 400):
+                    errs.append('Mode "crypto": "universe_size" must be 0 (watchlist only) up to 400.')
+                if "universe_min_volume_usd" in mc and not _num(mc["universe_min_volume_usd"], 0):
+                    errs.append('Mode "crypto": "universe_min_volume_usd" must be a number.')
             for k in ("paper_fee_pct", "paper_sell_fee_pct", "paper_slippage_pct"):
                 if k in mc and not _num(mc[k], 0, 5):
                     errs.append(f'Mode "{m}": "{k}" must be a number from 0 to 5.')
