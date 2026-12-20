@@ -50,9 +50,12 @@ def start_next_run():
     return r.returncode == 0
 
 
-def one_check():
+def one_check(vote_every_check=False):
+    env = dict(os.environ)
+    if vote_every_check:
+        env["BOT_VOTE_EVERY_CHECK"] = "1"      # the committee votes at every check, not on its own slower timer
     try:
-        r = subprocess.run([sys.executable, "-m", "bot.main"], cwd=ROOT, timeout=600)
+        r = subprocess.run([sys.executable, "-m", "bot.main"], cwd=ROOT, timeout=600, env=env)
         return r.returncode
     except subprocess.TimeoutExpired:
         print("check took over 10 minutes and was stopped")
@@ -70,6 +73,7 @@ def run():
     every = max(1.0, float(lc.get("every_minutes", 5))) * 60
     run_for = float(lc.get("run_hours", 5.4)) * 3600
     commit_gap = max(1.0, float(lc.get("commit_every_minutes", 15))) * 60
+    vote = bool(lc.get("vote_every_check", True))
     start = last_commit = time.time()
     seen, n = _sig(), 0
     print(f"always-on: a check every {every / 60:g} min for {run_for / 3600:g} h")
@@ -77,7 +81,7 @@ def run():
         tick = time.time()
         n += 1
         print(f"--- check {n} ---", flush=True)
-        one_check()
+        one_check(vote)
         if _sig() != seen or time.time() - last_commit >= commit_gap:
             save()
             seen, last_commit = _sig(), time.time()
@@ -87,6 +91,7 @@ def run():
         try:                                   # pick up settings changed in the dashboard
             lc = (settings.load().get("loop") or lc)
             every = max(1.0, float(lc.get("every_minutes", every / 60))) * 60
+            vote = bool(lc.get("vote_every_check", True))
         except Exception:
             pass
     ok = save()
