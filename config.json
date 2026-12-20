@@ -1,0 +1,105 @@
+{
+  "paused": false,
+  "liquidate_now": false,
+  "trading": "paper",
+  "live_confirmed": false,
+  "live_crypto_broker": "kraken",
+  "kraken": {
+    "quote": "CAD",
+    "pairs": {}
+  },
+  "mode": "all",
+  "paper_budget_usd": 20,
+  "live_budget_usd": 20,
+  "model": "claude-haiku-5-5",
+  "agents": [
+    "regime",
+    "cost",
+    "liquidity",
+    "correlation",
+    "technical",
+    "fundamentals",
+    "research",
+    "catalyst",
+    "social",
+    "forecaster",
+    "risk"
+  ],
+  "scout": {
+    "enabled": true,
+    "web_search": true,
+    "max_ideas": 5,
+    "every_hours": 24,
+    "keep_days": 7,
+    "max_searches": 6
+  },
+  "learning": {
+    "enabled": true,
+    "auto_bench": true,
+    "min_samples": 30,
+    "lessons": true,
+    "never_bench": []
+  },
+  "agreement_threshold": 0.9,
+  "sell_agreement_threshold": 0.5,
+  "min_confidence": 60,
+  "daily_loss_limit_pct": 5,
+  "min_cash_reserve_pct": 10,
+  "min_order_usd": 1.0,
+  "max_trades_per_day": 10,
+  "paper_slippage_pct": 0.05,
+  "modes": {
+    "etf": {
+      "watchlist": [
+        "SPY",
+        "QQQ",
+        "TLT",
+        "GLD"
+      ],
+      "benchmark": "SPY",
+      "max_position_pct": 25,
+      "max_open_positions": 2,
+      "stop_loss_pct": 3,
+      "take_profit_pct": 6,
+      "check_every_hours": 12,
+      "paper_fee_pct": 0,
+      "paper_sell_fee_pct": 0.003,
+      "paper_slippage_pct": 0.05
+    },
+    "stock": {
+      "watchlist": [
+        "AAPL",
+        "MSFT",
+        "NVDA",
+        "AMZN",
+        "GOOGL"
+      ],
+      "benchmark": "SPY",
+      "max_position_pct": 20,
+      "max_open_positions": 2,
+      "stop_loss_pct": 4,
+      "take_profit_pct": 8,
+      "check_every_hours": 12,
+      "paper_fee_pct": 0,
+      "paper_sell_fee_pct": 0.003,
+      "paper_slippage_pct": 0.05
+    },
+    "crypto": {
+      "watchlist": [
+        "BTC/USD",
+        "ETH/USD",
+        "SOL/USD"
+      ],
+      "benchmark": "BTC/USD",
+      "paper_fee_pct": 0.25,
+      "min_order_usd": 10,
+      "max_position_pct": 50,
+      "max_open_positions": 1,
+      "stop_loss_pct": 6,
+      "take_profit_pct": 12,
+      "check_every_hours": 4,
+      "paper_sell_fee_pct": 0,
+      "paper_slippage_pct": 0.1
+    }
+  }
+}
