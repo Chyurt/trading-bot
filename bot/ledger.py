@@ -100,6 +100,15 @@ def log_decision(obj):
     _trim(path, 1_500_000, 1200)
 
 
+def log_activity(kind, text, **extra):
+    """One plain-English line for the dashboard's Live tab: what the bot is looking at and doing right now."""
+    LOGS.mkdir(exist_ok=True)
+    path = LOGS / "activity.jsonl"
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(json.dumps({"time": iso(), "kind": kind, "text": str(text)[:400], **extra}, default=str) + "\n")
+    _trim(path, 600_000, 2400)
+
+
 def log_alert(subject, body):
     """Every alert is also saved here so the dashboard can show an activity feed."""
     LOGS.mkdir(exist_ok=True)
