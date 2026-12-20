@@ -44,7 +44,7 @@
       "max_open_positions": 2,
       "stop_loss_pct": 3,
       "take_profit_pct": 6,
-      "check_every_hours": 12,
+      "check_every_hours": 0.25,
       "paper_fee_pct": 0,
       "paper_sell_fee_pct": 0.003,
       "paper_slippage_pct": 0.05
