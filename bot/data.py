@@ -24,6 +24,11 @@ def kraken_ws(symbol):
     return f"{ALIAS.get(b, b)}/{q}"
 
 
+def kraken_pair(symbol):
+    """'BTC/USD' -> 'XBTUSD' (the form Kraken's public endpoints accept)."""
+    return kraken_ws(symbol).replace("/", "")
+
+
 def _kget(path, params):
     last = None
     for _ in range(3):
@@ -46,7 +51,7 @@ class Market:
     def bars(self, symbol, mode, days=420):
         """Daily bars. 420 calendar days is about 290 trading days, enough for the 200-day average."""
         if mode == "crypto":
-            r = _kget("OHLC", {"pair": kraken_ws(symbol), "interval": 1440})
+            r = _kget("OHLC", {"pair": kraken_pair(symbol), "interval": 1440})
             rows = next(v for k, v in r.items() if k != "last")
             df = pd.DataFrame(rows, columns=["t", "open", "high", "low", "close", "vwap", "volume", "count"])
             df["t"] = pd.to_datetime(df["t"], unit="s", utc=True)
@@ -64,7 +69,7 @@ class Market:
     def price(self, symbol, mode):
         try:
             if mode == "crypto":
-                r = _kget("Ticker", {"pair": kraken_ws(symbol)})
+                r = _kget("Ticker", {"pair": kraken_pair(symbol)})
                 return float(next(iter(r.values()))["c"][0])
             import yfinance as yf
             p = yf.Ticker(symbol).fast_info.get("last_price")
@@ -78,7 +83,7 @@ class Market:
         """For the Scout. Returns {'ok':bool,'why':str,'name':str}. Crypto: must be an online Kraken USD pair."""
         if mode == "crypto":
             try:
-                r = _kget("AssetPairs", {"pair": kraken_ws(symbol)})
+                r = _kget("AssetPairs", {"pair": kraken_pair(symbol)})
                 v = next(iter(r.values()))
                 return {"ok": v.get("status", "online") == "online", "why": "pair is not online", "name": ""}
             except Exception:
