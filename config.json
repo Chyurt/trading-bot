@@ -8,23 +8,11 @@
     "quote": "CAD",
     "pairs": {}
   },
-  "mode": "all",
+  "mode": "crypto",
   "paper_budget_usd": 20,
   "live_budget_usd": 20,
   "model": "claude-haiku-5-5",
-  "agents": [
-    "regime",
-    "cost",
-    "liquidity",
-    "correlation",
-    "technical",
-    "fundamentals",
-    "research",
-    "catalyst",
-    "social",
-    "forecaster",
-    "risk"
-  ],
+  "agents": ["regime", "cost", "liquidity", "correlation", "technical", "fundamentals", "research", "catalyst", "social", "forecaster", "risk"],
   "scout": {
     "enabled": true,
     "web_search": true,
@@ -45,17 +33,12 @@
   "min_confidence": 60,
   "daily_loss_limit_pct": 5,
   "min_cash_reserve_pct": 10,
-  "min_order_usd": 1.0,
+  "min_order_usd": 1,
   "max_trades_per_day": 10,
   "paper_slippage_pct": 0.05,
   "modes": {
     "etf": {
-      "watchlist": [
-        "SPY",
-        "QQQ",
-        "TLT",
-        "GLD"
-      ],
+      "watchlist": ["SPY", "QQQ", "TLT", "GLD"],
       "benchmark": "SPY",
       "max_position_pct": 25,
       "max_open_positions": 2,
@@ -67,13 +50,7 @@
       "paper_slippage_pct": 0.05
     },
     "stock": {
-      "watchlist": [
-        "AAPL",
-        "MSFT",
-        "NVDA",
-        "AMZN",
-        "GOOGL"
-      ],
+      "watchlist": ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL"],
       "benchmark": "SPY",
       "max_position_pct": 20,
       "max_open_positions": 2,
@@ -85,11 +62,7 @@
       "paper_slippage_pct": 0.05
     },
     "crypto": {
-      "watchlist": [
-        "BTC/USD",
-        "ETH/USD",
-        "SOL/USD"
-      ],
+      "watchlist": ["BTC/USD", "ETH/USD", "SOL/USD"],
       "benchmark": "BTC/USD",
       "paper_fee_pct": 0.25,
       "min_order_usd": 10,
