@@ -3,3 +3,4 @@
 {"time": "2026-12-20T17:34:30+00:00", "subject": "crypto: $20.00 added to bot budget", "body": "The crypto account now has $20.00 to work with."}
 {"time": "2026-12-20T17:34:32+00:00", "subject": "crypto: error", "body": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair"}
 {"time": "2026-12-20T17:34:32+00:00", "subject": "Weekly summary (paper)", "body": "CRYPTO: $0.00 (put in $0.00, +0.00 / +0.0%)"}
+{"time": "2026-12-20T17:39:56+00:00", "subject": "crypto: $20.00 added to bot budget", "body": "The crypto account now has $20.00 to work with."}

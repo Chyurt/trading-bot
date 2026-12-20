@@ -1,0 +1,11 @@
+{
+ "updated": "2026-12-20T17:40:09+00:00",
+ "pending": 0,
+ "scored": 0,
+ "hit_rate": null,
+ "brier": null,
+ "coin_flip_brier": 0.25,
+ "up_rate": null,
+ "avg_return_when_confident": null,
+ "recent": []
+}

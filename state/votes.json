@@ -1,0 +1,44 @@
+[
+ {
+  "time": "2026-12-20T17:40:10+00:00",
+  "mode": "crypto",
+  "symbol": "BTC/USD",
+  "price": 46765.1,
+  "votes": {
+   "regime": "hold",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-20T17:40:12+00:00",
+  "mode": "crypto",
+  "symbol": "ETH/USD",
+  "price": 1547.04,
+  "votes": {
+   "regime": "hold",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-20T17:40:14+00:00",
+  "mode": "crypto",
+  "symbol": "SOL/USD",
+  "price": 60.26,
+  "votes": {
+   "regime": "hold",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold"
+  },
+  "ret": null
+ }
+]

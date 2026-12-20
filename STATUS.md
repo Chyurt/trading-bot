@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-20T17:34:32+00:00 UTC
+- **Updated:** 2026-12-20T17:40:15+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -10,7 +10,7 @@
 
 | Mode | Put in | Value now | Profit/loss | Bot % | Just holding % |
 |---|---|---|---|---|---|
-| crypto | $0.00 | $0.00 | +0.00 | +0.0% | - |
+| crypto | $20.00 | $20.00 | +0.00 | +0.0% | +0.0% (BTC/USD) |
 
 ## Open positions
 
@@ -18,7 +18,7 @@ None right now.
 
 ## Latest notes
 
-- crypto: Error on last run: RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair
+- crypto: Checked: BTC/USD: 3/10 buy votes needed (11 agents), ETH/USD: 3/10 buy votes needed (11 agents), SOL/USD: 3/10 buy votes needed (11 agents)
 
 ## Recent trades
 

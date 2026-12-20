@@ -1,12 +1,10 @@
 {
-  "time": "2026-12-20T17:34:32+00:00",
+  "time": "2026-12-20T17:40:15+00:00",
   "version": "3.0",
-  "ok": false,
+  "ok": true,
   "trading": "paper",
   "mode": "crypto",
   "paused": false,
   "liquidating": false,
-  "errors": [
-    "crypto: RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair"
-  ]
+  "errors": []
 }
