@@ -99,6 +99,11 @@ def validate(cfg):
             nb = lc.get("never_bench", [])
             if not isinstance(nb, list) or not all(a in known for a in nb):
                 errs.append('"learning.never_bench" must be a list of agent names.')
+    lp = cfg.get("loop")
+    if lp is not None:
+        if not isinstance(lp, dict) or not _num(lp.get("every_minutes", 5), 1, 60) or not _num(lp.get("run_hours", 5.4), 0.1, 5.8) \
+                or not _num(lp.get("commit_every_minutes", 15), 1, 240):
+            errs.append('"loop" needs every_minutes (1 to 60), run_hours (up to 5.8) and commit_every_minutes (1 to 240).')
     if not isinstance(cfg.get("model"), str) or not cfg.get("model"):
         errs.append('"model" must be a model name in quotes.')
     if mode in MODES + ["all"]:
@@ -114,7 +119,7 @@ def validate(cfg):
                 errs.append('Mode "crypto": symbols must look like "BTC/USD".')
             for k, lo, hi in (("max_position_pct", 1, 100), ("max_open_positions", 1, 20),
                               ("stop_loss_pct", 0.2, 50), ("take_profit_pct", 0.2, 200),
-                              ("check_every_hours", 1, 168)):
+                              ("check_every_hours", 0.1, 168)):
                 if not _num(mc.get(k), lo, hi):
                     errs.append(f'Mode "{m}": "{k}" is missing or not a sensible number.')
             for k in ("paper_fee_pct", "paper_sell_fee_pct", "paper_slippage_pct"):
