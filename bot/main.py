@@ -6,8 +6,13 @@ import sys
 import pandas as pd
 
 from . import agents, data, forecast, learn, notify, report, research, risk, scout, settings
-from .ledger import (Ledger, iso, log_decision, log_equity, log_trade, now, parse,
+from .ledger import (Ledger, iso, log_activity, log_decision, log_equity, log_trade, now, parse,
                      write_heartbeat)
+
+
+AGENT_LABEL = {"regime": "Market trend", "cost": "Costs", "liquidity": "Volume", "correlation": "Overlap", "technical": "Technicals",
+               "quant": "Quant", "fundamentals": "Fundamentals", "macro": "Macro", "research": "Research", "catalyst": "Catalysts",
+               "social": "Social buzz", "sentiment": "News mood", "forecaster": "Forecaster", "contrarian": "Devil's advocate", "risk": "Risk"}
 
 
 def expected_costs(cfg, mcfg):
@@ -56,6 +61,7 @@ def sell(mode, trading, led, broker, sym, price, why, agent_initiated=False, sim
     log_trade({"time": iso(), "trading": trading, "mode": mode, "symbol": sym, "side": "sell",
                "qty": qty, "price": fill, "usd": round(qty * net, 2), "pnl_usd": round(pnl, 2), "reason": why})
     note = " (after simulated fees and slippage)" if trading == "paper" else ""
+    log_activity("sell", f"SOLD {sym} at {fill:,.4f}: {why[:160]} (profit/loss {pnl:+.2f} USD)", symbol=sym, mode=mode)
     notify.send(f"{mode}: SOLD {sym} ({pnl:+.2f})",
                 f"Sold {qty:.6g} {sym} at {fill:.2f}. Reason: {why}\nProfit/loss: {pnl:+.2f} USD{note}")
     return True
@@ -73,6 +79,7 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
     t = now()
     if mode != "crypto" and not broker.market_open():
         led.d["last_note"] = "Market closed, nothing to do."
+        log_activity("scan", "US stock market is closed. Waiting for it to open.", mode=mode)
         led.save()
         return led
 
@@ -119,6 +126,7 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
     last = led.d["last_agent_run"]
     if last and not os.environ.get("BOT_VOTE_EVERY_CHECK") and (t - parse(last)).total_seconds() < mcfg["check_every_hours"] * 3600 - 600:
         led.d["last_note"] = f"Waiting for next check (every {mcfg['check_every_hours']}h)."
+        log_activity("scan", f"Price and stop-loss check done. The team votes again in a while (every {mcfg['check_every_hours']}h).", mode=mode)
         led.save()
         return led
     led.d["last_agent_run"] = iso(t)
@@ -131,8 +139,16 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
         try:
             ideas, scout_err = scout.refresh(client, cfg, mode, market, broker, avoid=held + mcfg["watchlist"])
             tips = {i["symbol"]: i for i in ideas}
+            seen = led.d.setdefault("scout_logged", [])
+            for sy, i in tips.items():
+                if sy not in seen:
+                    seen.append(sy)
+                    del seen[:-40]
+                    log_activity("scout", f"Scout found a new idea: {sy}. {str(i.get('thesis', ''))[:200]} Catalyst: {str(i.get('catalyst', ''))[:100]}", symbol=sy, mode=mode)
         except Exception as e:
             scout_err = f"{type(e).__name__}: {e}"
+        if scout_err:
+            log_activity("error", f"Scout could not search the web: {scout_err[:200]}", mode=mode)
         if scout_err and led.d.get("scout_alert_day") != today:
             led.d["scout_alert_day"] = today
             notify.send(f"{mode}: Scout could not search the web",
@@ -245,6 +261,9 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
         log_decision({"time": iso(), "trading": trading, "mode": mode, "symbol": sym, "held": is_held,
                       "buys": res["buys"], "need": res["need"], "sell_frac": res["sell_frac"], "votes": res["votes"]})
         decisions.append(f"{sym}: {res['buys']}/{res['need']} buy votes needed ({res['n']} agents)")
+        no = [f"{AGENT_LABEL.get(k, k)}: {v['reason']}" for k, v in res["votes"].items() if v["vote"] != "buy"]
+        log_activity("vote", f"{res['buys']} agents say buy (need {res['need']})" + (". ALL CLEAR, buying." if res["buy_ok"] else ". Held back by " + " | ".join(x[:90] for x in no[:2])),
+                     symbol=sym, mode=mode, price=round(price, 6), buys=res["buys"], need=res["need"], held=is_held)
 
         if is_held and res["sell_frac"] >= cfg["sell_agreement_threshold"]:
             if risk.trade_limit_hit(cfg, led):
@@ -279,6 +298,7 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
             led.save()
             log_trade({"time": iso(), "trading": trading, "mode": mode, "symbol": sym, "side": "buy",
                        "qty": qty, "price": px, "usd": round(cost, 2), "pnl_usd": "", "reason": why})
+            log_activity("buy", f"BOUGHT {sym}: ${cost:.2f} at {px:,.4f}. Stop {stop:,.4f}, target {tp:,.4f}", symbol=sym, mode=mode)
             notify.send(f"{mode}: BOUGHT {sym} (${cost:.2f})",
                         f"Bought {qty:.6g} {sym} at {px:.2f}. Stop {stop:.2f}, target {tp:.2f}.\n\nAgents:\n" +
                         "\n".join(f"- {k} ({v['confidence']:.0f}%): {v['reason']}" for k, v in res["votes"].items()))
@@ -316,6 +336,9 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
 
     led.d["last_equity"] = led.equity(prices)
     led.d["last_note"] = ("Checked: " + ", ".join(decisions)) if decisions else "Checked, nothing to evaluate."
+    held_txt = ", ".join(f"{s} ({p['qty']:.6g})" for s, p in led.d["positions"].items()) or "nothing"
+    log_activity("scan", f"Check done. Holding {held_txt}. Equity ${led.d['last_equity']:.2f}. " + ("; ".join(decisions)[:220] if decisions else "Nothing to evaluate."),
+                 mode=mode, equity=round(led.d["last_equity"], 2))
     led.save()
     return led
 
