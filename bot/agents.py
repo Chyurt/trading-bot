@@ -230,6 +230,8 @@ def panel(client, cfg, build_payload, held, ctx=None):
     minc = cfg["min_confidence"]
     votes, misses = {}, 0
     for role in roles:
+        if CATALOG[role][1] == "ai" and not held and ctx and ctx.get("weak") and misses >= max_misses:
+            break       # one more "no" ends the vote and this coin is in its own downtrend: do not pay for a likely "hold"
         if CATALOG[role][1] == "rule":
             votes[role] = rule_vote(role, ctx)
         else:
