@@ -1,0 +1,164 @@
+"""Market data, news, indicators, fundamentals, macro."""
+from datetime import datetime, timedelta, timezone
+from functools import lru_cache
+
+import pandas as pd
+import requests
+
+
+def _num(x, nd=2):
+    try:
+        x = float(x)
+        return None if x != x else round(x, nd)
+    except Exception:
+        return None
+
+
+KRAKEN = "https://api.kraken.com/0/public"
+ALIAS = {"BTC": "XBT", "DOGE": "XDG"}
+
+
+def kraken_ws(symbol):
+    """'BTC/USD' -> Kraken's name 'XBT/USD'."""
+    b, q = symbol.upper().split("/")
+    return f"{ALIAS.get(b, b)}/{q}"
+
+
+def _kget(path, params):
+    last = None
+    for _ in range(3):
+        try:
+            j = requests.get(f"{KRAKEN}/{path}", params=params, timeout=15).json()
+            if j.get("error"):
+                raise RuntimeError("; ".join(j["error"]))
+            return j["result"]
+        except Exception as e:
+            last = e
+    raise RuntimeError(f"Kraken public data unavailable: {last}")
+
+
+class Market:
+    """Free price data with no accounts: crypto from Kraken's public API, stocks and ETFs from Yahoo (yfinance)."""
+
+    def __init__(self, *_ignored):
+        pass
+
+    def bars(self, symbol, mode, days=420):
+        """Daily bars. 420 calendar days is about 290 trading days, enough for the 200-day average."""
+        if mode == "crypto":
+            r = _kget("OHLC", {"pair": kraken_ws(symbol), "interval": 1440})
+            rows = next(v for k, v in r.items() if k != "last")
+            df = pd.DataFrame(rows, columns=["t", "open", "high", "low", "close", "vwap", "volume", "count"])
+            df["t"] = pd.to_datetime(df["t"], unit="s", utc=True)
+            df = df.set_index("t")[["open", "high", "low", "close", "volume"]].astype(float)
+            df = df.iloc[:-1] if len(df) > 30 else df          # the last candle is today, still forming
+            df = df.tail(max(30, int(days * 0.7)))
+        else:
+            import yfinance as yf
+            h = yf.Ticker(symbol).history(period=f"{max(30, days)}d", auto_adjust=True)
+            df = h.rename(columns=str.lower)[["open", "high", "low", "close", "volume"]].dropna()
+        if df is None or len(df) == 0:
+            raise RuntimeError(f"no price history returned for {symbol}")
+        return df
+
+    def price(self, symbol, mode):
+        try:
+            if mode == "crypto":
+                r = _kget("Ticker", {"pair": kraken_ws(symbol)})
+                return float(next(iter(r.values()))["c"][0])
+            import yfinance as yf
+            p = yf.Ticker(symbol).fast_info.get("last_price")
+            if p and p == p:
+                return float(p)
+        except Exception:
+            pass
+        return float(self.bars(symbol, mode, 10)["close"].iloc[-1])
+
+    def asset_info(self, symbol, mode):
+        """For the Scout. Returns {'ok':bool,'why':str,'name':str}. Crypto: must be an online Kraken USD pair."""
+        if mode == "crypto":
+            try:
+                r = _kget("AssetPairs", {"pair": kraken_ws(symbol)})
+                v = next(iter(r.values()))
+                return {"ok": v.get("status", "online") == "online", "why": "pair is not online", "name": ""}
+            except Exception:
+                return {"ok": False, "why": "Kraken does not list it", "name": ""}
+        try:
+            import yfinance as yf
+            info = yf.Ticker(symbol).info or {}
+        except Exception:
+            info = {}
+        if not info.get("regularMarketPrice") and not info.get("currentPrice"):
+            return {"ok": False, "why": "no listing found", "name": ""}
+        qt = str(info.get("quoteType", "")).upper()
+        if qt not in ("EQUITY", "ETF"):
+            return {"ok": False, "why": f"not a stock or ETF ({qt or 'unknown'})", "name": ""}
+        if "OTC" in str(info.get("exchange", "")).upper() or str(info.get("exchange", "")).upper() in ("PNK", "OQB", "OQX"):
+            return {"ok": False, "why": "OTC stock", "name": ""}
+        return {"ok": True, "why": "", "name": str(info.get("longName") or info.get("shortName") or ""),
+                "is_fund": qt == "ETF"}
+
+    def headlines(self, symbol, limit=8):
+        try:
+            from . import research
+            items = research.web_news(symbol, "crypto" if "/" in symbol else "stock")
+            return [{"time": i["time"], "headline": i["headline"], "summary": ""} for i in items][:limit]
+        except Exception as e:
+            print(f"news unavailable for {symbol}: {e}")
+            return []
+
+
+def indicators(df):
+    c, h, l, v = df["close"], df["high"], df["low"], df["volume"]
+    out = {"last_close": _num(c.iloc[-1], 4)}
+    for n in (20, 50, 200):
+        if len(c) >= n:
+            out[f"sma{n}"] = _num(c.rolling(n).mean().iloc[-1], 4)
+    d = c.diff()
+    gain = d.clip(lower=0).rolling(14).mean()
+    loss = (-d.clip(upper=0)).rolling(14).mean()
+    out["rsi14"] = _num(100 - 100 / (1 + gain / loss).iloc[-1], 1)
+    pc = c.shift(1)
+    tr = pd.concat([h - l, (h - pc).abs(), (l - pc).abs()], axis=1).max(axis=1)
+    out["atr14_pct"] = _num(tr.rolling(14).mean().iloc[-1] / c.iloc[-1] * 100)
+    for n in (5, 20, 60):
+        if len(c) > n:
+            out[f"return_{n}d_pct"] = _num((c.iloc[-1] / c.iloc[-1 - n] - 1) * 100)
+    out["below_period_high_pct"] = _num((c.iloc[-1] / c.max() - 1) * 100)
+    if len(v) >= 20 and v.iloc[-20:].mean() > 0:
+        out["volume_5d_vs_20d"] = _num(v.iloc[-5:].mean() / v.iloc[-20:].mean())
+    return out
+
+
+@lru_cache(maxsize=1)
+def macro():
+    out = {}
+    try:
+        import yfinance as yf
+        for name, t in {"vix": "^VIX", "us10y_yield_pct": "^TNX",
+                        "dollar_index": "DX-Y.NYB", "sp500": "^GSPC"}.items():
+            h = yf.Ticker(t).history(period="1mo")["Close"].dropna()
+            if len(h) > 5:
+                out[name] = {"last": _num(h.iloc[-1]), "change_5d_pct": _num((h.iloc[-1] / h.iloc[-6] - 1) * 100)}
+    except Exception as e:
+        print(f"macro data unavailable: {e}")
+    return out
+
+
+def fundamentals(symbol, mode):
+    if mode == "crypto":
+        try:
+            d = requests.get("https://api.alternative.me/fng/?limit=1", timeout=10).json()["data"][0]
+            return {"crypto_fear_greed": {"value": d["value"], "label": d["value_classification"]}}
+        except Exception:
+            return {}
+    try:
+        import yfinance as yf
+        info = yf.Ticker(symbol).info or {}
+        keys = ["longName", "quoteType", "category", "sector", "industry", "marketCap",
+                "trailingPE", "forwardPE", "priceToBook", "profitMargins", "revenueGrowth",
+                "earningsGrowth", "debtToEquity", "dividendYield", "ytdReturn",
+                "netExpenseRatio", "beta"]
+        return {k: info[k] for k in keys if info.get(k) is not None}
+    except Exception:
+        return {}
