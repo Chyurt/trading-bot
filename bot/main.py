@@ -117,7 +117,7 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
 
     # 3) Is it time for the committee to meet?
     last = led.d["last_agent_run"]
-    if last and (t - parse(last)).total_seconds() < mcfg["check_every_hours"] * 3600 - 600:
+    if last and not os.environ.get("BOT_VOTE_EVERY_CHECK") and (t - parse(last)).total_seconds() < mcfg["check_every_hours"] * 3600 - 600:
         led.d["last_note"] = f"Waiting for next check (every {mcfg['check_every_hours']}h)."
         led.save()
         return led
