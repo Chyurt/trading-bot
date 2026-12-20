@@ -125,10 +125,11 @@ From now on it runs by itself every hour.
 ---
 
 ## Always on (checks every 5 minutes, all day)
+The **Live** tab in the app shows what the bot is looking at and doing: each coin's price, how many agents say buy and who said no, plus a feed of every check, buy, sell and Scout idea (it updates about every 5 minutes).
+
 The workflow keeps one run alive for about 5 hours, checks the market every 5 minutes, and starts the next run just before it
-ends, so there is no gap. An hourly timer is only a backup. Each check looks at stop-loss and take-profit; the AI team meets
-as often as "Team meets every" in Settings says (crypto starts at 15 minutes; 0.25 means 15 minutes). A more frequent meeting
-costs more Anthropic credit, so watch your usage for the first days. The settings are in `config.json` under `"loop"`
+ends, so there is no gap. An hourly timer is only a backup. Each check looks at stop-loss and take-profit, and the whole AI team votes at every check. A vote at every check costs more Anthropic credit
+when the cheap trend checks pass, so watch your usage for the first days. To vote less often, set `"vote_every_check": false` under `"loop"` and use "Team meets every" in Settings. The settings are in `config.json` under `"loop"`
 (`every_minutes`, `run_hours`, `commit_every_minutes`); set `"enabled": false` to go back to one check per hour.
 
 **Free minutes:** GitHub gives public repositories unlimited free run time. A private repository only gets about 2,000 minutes
