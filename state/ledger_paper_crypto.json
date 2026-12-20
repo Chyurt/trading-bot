@@ -8,15 +8,15 @@
   "day": "2026-12-20",
   "day_start_equity": 20.0,
   "trades_today": 0,
-  "last_agent_run": "2026-12-20T22:22:54+00:00",
+  "last_agent_run": "2026-12-20T22:42:54+00:00",
   "last_equity": 20.0,
   "last_prices": {
-    "BTC/USD": 46394.8
+    "BTC/USD": 46125.6
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46394.8
+    "last": 46125.6
   },
   "last_note": "Checked: BTC/USD: 3/6 buy votes needed (11 agents), ETH/USD: 3/6 buy votes needed (11 agents), SOL/USD: 3/6 buy votes needed (11 agents)",
   "loss_alert_day": null,
