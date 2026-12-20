@@ -370,5 +370,167 @@
    "social": "hold"
   },
   "ret": null
+ },
+ {
+  "time": "2026-12-20T21:58:03+00:00",
+  "mode": "crypto",
+  "symbol": "BTC/USD",
+  "price": 46356.6,
+  "votes": {
+   "regime": "hold",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-20T21:58:13+00:00",
+  "mode": "crypto",
+  "symbol": "ETH/USD",
+  "price": 1536.64,
+  "votes": {
+   "regime": "hold",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-20T21:58:22+00:00",
+  "mode": "crypto",
+  "symbol": "SOL/USD",
+  "price": 59.52,
+  "votes": {
+   "regime": "hold",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-20T22:03:02+00:00",
+  "mode": "crypto",
+  "symbol": "BTC/USD",
+  "price": 46411.7,
+  "votes": {
+   "regime": "hold",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-20T22:03:12+00:00",
+  "mode": "crypto",
+  "symbol": "ETH/USD",
+  "price": 1537.28,
+  "votes": {
+   "regime": "hold",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-20T22:03:21+00:00",
+  "mode": "crypto",
+  "symbol": "SOL/USD",
+  "price": 59.54,
+  "votes": {
+   "regime": "hold",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-20T22:08:03+00:00",
+  "mode": "crypto",
+  "symbol": "BTC/USD",
+  "price": 46382.9,
+  "votes": {
+   "regime": "hold",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-20T22:08:13+00:00",
+  "mode": "crypto",
+  "symbol": "ETH/USD",
+  "price": 1538.71,
+  "votes": {
+   "regime": "hold",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-20T22:08:22+00:00",
+  "mode": "crypto",
+  "symbol": "SOL/USD",
+  "price": 59.53,
+  "votes": {
+   "regime": "hold",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold"
+  },
+  "ret": null
  }
 ]
