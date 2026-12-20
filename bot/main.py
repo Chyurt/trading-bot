@@ -2,6 +2,7 @@
 import json
 import os
 import sys
+import time
 
 import pandas as pd
 
@@ -156,13 +157,40 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
                         f"watchlist. Common cause: web search is not enabled for your Anthropic account, or the model "
                         f"does not support it. You can turn the Scout off in Settings.\nError: {scout_err}")
     extra = [s for s in tips if s not in held and s not in mcfg["watchlist"]]
-    to_eval = held + ([s for s in mcfg["watchlist"] + extra if s not in held] if can_buy else [])
+    uni = []
+    us_ = mcfg.get("universe_size")
+    usize = (120 if us_ is None else int(us_)) if mode == "crypto" else 0      # older config files without the setting get 120
+    if usize and can_buy:
+        try:
+            allowed = broker.tradable_symbols() if hasattr(broker, "tradable_symbols") else None
+            uni = [s for s, _ in market.universe(usize, float(mcfg.get("universe_min_volume_usd", 500000)),
+                                                 must_have=mcfg["watchlist"], allowed=allowed)]
+            off = int(time.time() // 300) % max(1, len(uni))
+            uni = uni[:len(mcfg["watchlist"])] + uni[off:] + uni[:off]      # rotate so a spending cap never starves the same coins
+        except Exception as e:
+            log_activity("error", f"Could not load the coin list from Kraken: {str(e)[:160]}. Using your watchlist only.", mode=mode)
+    seen_s = set()
+    base_list = [s for s in mcfg["watchlist"] + extra + uni if not (s in seen_s or seen_s.add(s))]
+    to_eval = held + ([s for s in base_list if s not in held] if can_buy else [])
     macro = data.macro()
     decisions = []
     stats = {"calls": 0, "errors": 0, "first_error": ""}
     state = {"account_cash": broker.cash() if live else None}
 
     reg_cache = {}
+    counters = {"scanned": 0, "capped": 0, "near": []}
+
+    def throttle(key, hours):
+        """True at most once per `hours` for this key (keeps the learning journals from filling with repeats)."""
+        last = led.d.setdefault("rec_last", {})
+        t0 = last.get(key)
+        if t0 and (t - parse(t0)).total_seconds() < hours * 3600:
+            return False
+        last[key] = iso(t)
+        if len(last) > 600:
+            for kk in sorted(last, key=last.get)[:200]:
+                del last[kk]
+        return True
 
     def regime():
         if "r" not in reg_cache:
@@ -198,8 +226,10 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
                         best, who = c, other
             return best, who
 
+        s50, s200, lc_ = ind.get("sma50"), ind.get("sma200"), ind.get("last_close")
+        weak = bool(lc_ and s50 and lc_ < s50 and (s200 is None or lc_ < s200))     # coin is in its own downtrend
         ctx = {"is_held": is_held, "ind": ind, "mcfg": mcfg, "costs": expected_costs(cfg, mcfg),
-               "regime": regime, "corr": corr}
+               "regime": regime, "corr": corr, "weak": weak}
 
         def build(role, votes):
             base = {"symbol": sym, "asset_class": mode, "already_holding": is_held}
@@ -249,21 +279,36 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
                     "portfolio": {"cash": round(led.d["cash"], 2), "equity": round(equity, 2),
                                   "open_positions": list(led.d["positions"])}}
 
+        bud = cfg.get("ai_budget") or {}
+        day_n = led.d.setdefault("ai_calls", {"day": today, "n": 0})
+        if day_n["day"] != today:
+            day_n.update(day=today, n=0)
+        if not is_held and (stats["calls"] >= int(bud.get("calls_per_check", 25)) or day_n["n"] >= int(bud.get("calls_per_day", 2500))):
+            counters["capped"] += 1
+            return                      # spending cap reached for now: skip paid agents for new coins
         res = agents.panel(client, cfg, build, is_held, ctx)
-        if not is_held:
+        day_n["n"] += res["calls"]
+        counters["scanned"] += 1
+        near = is_held or res["buys"] >= res["need"] - 2
+        if near and not is_held and throttle("v|" + sym, 3):
             learn.record_votes(mode, sym, price, res["votes"])
         fv = res["votes"].get("forecaster")
-        if fv:
+        if fv and throttle("f|" + sym, 3):
             forecast.record(mode, sym, price, fv)
         stats["calls"] += res["calls"]
         stats["errors"] += res["errors"]
         stats["first_error"] = stats["first_error"] or res["first_error"]
-        log_decision({"time": iso(), "trading": trading, "mode": mode, "symbol": sym, "held": is_held,
-                      "buys": res["buys"], "need": res["need"], "sell_frac": res["sell_frac"], "votes": res["votes"]})
-        decisions.append(f"{sym}: {res['buys']}/{res['need']} buy votes needed ({res['n']} agents)")
+        interesting = near or sym in mcfg["watchlist"]
+        if interesting:
+            log_decision({"time": iso(), "trading": trading, "mode": mode, "symbol": sym, "held": is_held,
+                          "buys": res["buys"], "need": res["need"], "sell_frac": res["sell_frac"], "votes": res["votes"]})
+            decisions.append(f"{sym}: {res['buys']}/{res['need']} buy votes needed ({res['n']} agents)")
         no = [f"{AGENT_LABEL.get(k, k)}: {v['reason']}" for k, v in res["votes"].items() if v["vote"] != "buy"]
-        log_activity("vote", f"{res['buys']} agents say buy (need {res['need']})" + (". ALL CLEAR, buying." if res["buy_ok"] else ". Held back by " + " | ".join(x[:90] for x in no[:2])),
-                     symbol=sym, mode=mode, price=round(price, 6), buys=res["buys"], need=res["need"], held=is_held)
+        if near:
+            counters["near"].append((sym, res["buys"], res["need"]))
+        if interesting:
+          log_activity("vote", f"{res['buys']} agents say buy (need {res['need']})" + (". ALL CLEAR, buying." if res["buy_ok"] else ". Held back by " + " | ".join(x[:90] for x in no[:2])),
+                       symbol=sym, mode=mode, price=round(price, 6), buys=res["buys"], need=res["need"], held=is_held)
 
         if is_held and res["sell_frac"] >= cfg["sell_agreement_threshold"]:
             if risk.trade_limit_hit(cfg, led):
@@ -337,8 +382,10 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
     led.d["last_equity"] = led.equity(prices)
     led.d["last_note"] = ("Checked: " + ", ".join(decisions)) if decisions else "Checked, nothing to evaluate."
     held_txt = ", ".join(f"{s} ({p['qty']:.6g})" for s, p in led.d["positions"].items()) or "nothing"
-    log_activity("scan", f"Check done. Holding {held_txt}. Equity ${led.d['last_equity']:.2f}. " + ("; ".join(decisions)[:220] if decisions else "Nothing to evaluate."),
-                 mode=mode, equity=round(led.d["last_equity"], 2))
+    near_txt = ", ".join(f"{s} {b}/{n}" for s, b, n in sorted(counters["near"], key=lambda x: -x[1])[:5]) or "none"
+    log_activity("scan", f"Scanned {counters['scanned']} of {len(to_eval)} coins. Closest to a buy: {near_txt}. Holding {held_txt}. Equity ${led.d['last_equity']:.2f}."
+                 + (f" (Paid-agent spending cap reached: skipped {counters['capped']} coins this check.)" if counters["capped"] else ""),
+                 mode=mode, equity=round(led.d["last_equity"], 2), scanned=counters["scanned"], total=len(to_eval))
     led.save()
     return led
 
