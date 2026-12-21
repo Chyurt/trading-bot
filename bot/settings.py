@@ -126,6 +126,13 @@ def validate(cfg):
                 if not _num(mc.get(k), lo, hi):
                     errs.append(f'Mode "{m}": "{k}" is missing or not a sensible number.')
             if m == "crypto":
+                if mc.get("engine", "quant") not in ("quant", "committee"):
+                    errs.append('Mode "crypto": "engine" must be "quant" or "committee".')
+                qq = mc.get("quant")
+                if qq is not None:
+                    from .quant import PROFILES
+                    if not isinstance(qq, dict) or qq.get("profile", "aggressive") not in PROFILES:
+                        errs.append('Mode "crypto": quant.profile must be one of ' + ", ".join(PROFILES) + ".")
                 if mc.get("style", "day") not in ("day", "swing"):
                     errs.append('Mode "crypto": "style" must be "day" or "swing".')
                 dd = mc.get("day")
