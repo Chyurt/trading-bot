@@ -62,6 +62,14 @@ class Ledger:
         self.d["cash"] += p["qty"] * price
         return (price - p["entry_price"]) * p["qty"]
 
+    def reduce(self, sym, qty, price):
+        """Sell part of a position. Returns profit/loss on the part sold."""
+        p = self.d["positions"][sym]
+        qty = min(qty, p["qty"])
+        p["qty"] -= qty
+        self.d["cash"] += qty * price
+        return (price - p["entry_price"]) * qty
+
     def save(self):
         STATE.mkdir(exist_ok=True)
         tmp = self.path.with_suffix(".tmp")
