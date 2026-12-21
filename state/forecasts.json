@@ -108,5 +108,16 @@
   "price": 1.1468,
   "reason": "Oversold RSI and falling VIX give mild upside support, but no RIVER-specific catalyst, a downtrend below all SMAs, and Extreme Fear keep the edge near a coin flip.",
   "resolved": null
+ },
+ {
+  "id": "2026-12-21T02:23:59.294796+00:00|ICNT/USD",
+  "time": "2026-12-21T02:23:59+00:00",
+  "mode": "crypto",
+  "symbol": "ICNT/USD",
+  "p_up": 52.0,
+  "horizon_days": 1,
+  "price": 0.4724,
+  "reason": "Oversold RSI 15.5 and extreme fear are weak contrarian signals. Price is in a clear downtrend below key SMAs, with no ICNT-specific catalyst. Edge is near coin-flip.",
+  "resolved": null
  }
 ]
