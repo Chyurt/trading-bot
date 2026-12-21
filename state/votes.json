@@ -1155,5 +1155,134 @@
    "forecaster": "hold"
   },
   "ret": null
+ },
+ {
+  "time": "2026-12-21T01:37:54+00:00",
+  "mode": "crypto",
+  "symbol": "SOL/USD",
+  "price": 58.84,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T01:38:25+00:00",
+  "mode": "crypto",
+  "symbol": "XLM/USD",
+  "price": 0.114442,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold",
+   "forecaster": "hold"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T01:43:04+00:00",
+  "mode": "crypto",
+  "symbol": "SKY/USD",
+  "price": 0.04364,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold",
+   "forecaster": "hold"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T01:43:04+00:00",
+  "mode": "crypto",
+  "symbol": "DASH/USD",
+  "price": 28.665,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T01:43:04+00:00",
+  "mode": "crypto",
+  "symbol": "WLFI/USD",
+  "price": 0.00665,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T01:43:04+00:00",
+  "mode": "crypto",
+  "symbol": "POL/USD",
+  "price": 0.05824,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T01:43:14+00:00",
+  "mode": "crypto",
+  "symbol": "ETC/USD",
+  "price": 4.971,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T01:43:14+00:00",
+  "mode": "crypto",
+  "symbol": "BASED/USD",
+  "price": 0.05695,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T01:43:14+00:00",
+  "mode": "crypto",
+  "symbol": "FLR/USD",
+  "price": 0.004127,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
  }
 ]

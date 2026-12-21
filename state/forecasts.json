@@ -31,5 +31,27 @@
   "price": 0.11439,
   "reason": "RSI 23.6 oversold and falling 20d trend, but no sourced catalyst. Macro backdrop is mixed. Edge is too small to justify a buy.",
   "resolved": null
+ },
+ {
+  "id": "2026-12-21T01:38:25.872104+00:00|XLM/USD",
+  "time": "2026-12-21T01:38:25+00:00",
+  "mode": "crypto",
+  "symbol": "XLM/USD",
+  "p_up": 52.0,
+  "horizon_days": 1,
+  "price": 0.114442,
+  "reason": "Oversold RSI 23.9 and VIX down 25% in 5 days are real, but no concrete XLM catalyst, the chart is bearish, and no scored track record exists. Evidence does not support 60%+ up.",
+  "resolved": null
+ },
+ {
+  "id": "2026-12-21T01:43:04.648343+00:00|SKY/USD",
+  "time": "2026-12-21T01:43:04+00:00",
+  "mode": "crypto",
+  "symbol": "SKY/USD",
+  "p_up": 52.0,
+  "horizon_days": 1,
+  "price": 0.04364,
+  "reason": "Oversold RSI (27.6) alone is not a catalyst. Headlines are generic price pages, no SKY-specific news, and the trend is down with rising yields. Evidence is too weak for a buy.",
+  "resolved": null
  }
 ]
