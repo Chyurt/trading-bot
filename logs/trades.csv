@@ -9,3 +9,5 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-21T14:59:08+00:00,paper,crypto,ICNT/USD,buy,60.83222100656456,0.457,27.9,,breakout in vol_expansion market: broke the 20-candle high 0.4522; volume 5.1x normal; not yet extended (<1.5 ATR above)
 2026-12-21T15:08:49+00:00,paper,crypto,ICNT/USD,sell,60.83222100656456,0.4451,26.98,-0.92,thesis invalid: closed below 0.448789 (breakout setup)
 2026-12-21T15:14:04+00:00,paper,crypto,TRUST/USD,buy,307.36794073437835,0.09314,28.73,,relative_strength in vol_expansion market: up 7.1% in 4h vs Bitcoin +0.3%; leading the market and above its 21-average
+2026-12-21T23:14:43+00:00,paper,crypto,TRUST/USD,sell,307.36794073437835,0.09325,28.56,-0.17,"time exit: 8.0h held, setup horizon is 8h and it has not worked"
+2026-12-21T23:15:14+00:00,paper,crypto,GEN/USD,buy,551.8859940258878,0.03013,16.69,,momentum in bull_trend market: +2.38% in the last hour; RSI 60; volume z 0.7
