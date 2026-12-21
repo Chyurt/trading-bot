@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-21T03:34:37+00:00 UTC
+- **Updated:** 2026-12-21T03:53:56+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -10,19 +10,21 @@
 
 | Mode | Put in | Value now | Profit/loss | Bot % | Just holding % |
 |---|---|---|---|---|---|
-| crypto | $100.00 | $100.00 | +0.00 | +0.0% | -2.3% (BTC/USD) |
+| crypto | $100.00 | $99.91 | -0.09 | -0.1% | -2.6% (BTC/USD) |
 
 ## Open positions
 
-None right now.
+- **GEN/USD** (crypto): 845.123 bought at 0.03, stop 0.03, target 0.03
 
 ## Latest notes
 
-- crypto: Checked: BTC/USD: 4/6 buy votes needed (11 agents), ETH/USD: 4/6 buy votes needed (11 agents), SOL/USD: 4/6 buy votes needed (11 agents), SHIB/USD: 4/6 buy votes needed (11 agents), ASTER/USD: 4/6 buy votes needed (11 agents), XCN/USD: 4/6 buy votes needed (11 agents), ICP/USD: 4/6 buy votes needed (11 agents), DOT/USD: 4/6 buy votes needed (11 agents), VET/USD: 4/6 buy votes needed (11 agents), FIL/USD: 4/6 buy votes needed (11 agents), RIVER/USD: 4/6 buy votes needed (11 agents)
+- crypto: Quant scan: 94 coins, 24 setups, 4 passed. Market range. Bought GEN/USD.
 
 ## Recent trades
 
-No trades yet. That is normal: the bot only buys when all agents agree.
+| Time | Mode | Symbol | Side | USD | P/L | Why |
+|---|---|---|---|---|---|---|
+| 2026-12-21T03:53 | crypto | GEN/USD | buy | 24.59 |  | relative_strength in vol_expansion market: up 10.9% in 4h vs |
 
 Full history: `logs/trades.csv` (trades) and `logs/decisions.jsonl` (every agent vote and reason).
 Help: see `QUICK_REFERENCE.md`.

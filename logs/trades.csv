@@ -1,0 +1,2 @@
+time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
+2026-12-21T03:53:56+00:00,paper,crypto,GEN/USD,buy,845.1232758620689,0.029,24.59,,relative_strength in vol_expansion market: up 10.9% in 4h vs Bitcoin -1.4%; leading the market and above its 21-average
