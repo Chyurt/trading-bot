@@ -119,5 +119,16 @@
   "price": 0.4724,
   "reason": "Oversold RSI 15.5 and extreme fear are weak contrarian signals. Price is in a clear downtrend below key SMAs, with no ICNT-specific catalyst. Edge is near coin-flip.",
   "resolved": null
+ },
+ {
+  "id": "2026-12-21T02:38:39.333744+00:00|AAVE/USD",
+  "time": "2026-12-21T02:38:39+00:00",
+  "mode": "crypto",
+  "symbol": "AAVE/USD",
+  "p_up": 52.0,
+  "horizon_days": 1,
+  "price": 93.48,
+  "reason": "Oversold RSI 33.2 and falling VIX are supportive, but price is below all SMAs, the trend is down, and no dated catalyst exists. Evidence is not strong enough for a buy.",
+  "resolved": null
  }
 ]
