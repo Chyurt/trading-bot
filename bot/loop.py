@@ -20,8 +20,20 @@ def _git(*args, timeout=120):
 
 
 def _sig():
-    p = ROOT / "logs" / "trades.csv"
-    return p.stat().st_size if p.exists() else 0
+    """Changes whenever money moves: a trade, a deposit, or any change to the saved accounts."""
+    import hashlib
+    h = hashlib.md5()
+    for name in ("logs/trades.csv",):
+        p = ROOT / name
+        h.update(str(p.stat().st_size if p.exists() else 0).encode())
+    for p in sorted((ROOT / "state").glob("ledger_*.json")):
+        try:
+            d = json.loads(p.read_text())
+            if isinstance(d, dict) and "cash" in d:
+                h.update(json.dumps([d.get("cash"), d.get("deposits"), sorted((d.get("positions") or {}).keys())]).encode())
+        except Exception:
+            pass
+    return h.hexdigest()
 
 
 def save(force=False):
@@ -68,6 +80,11 @@ def run():
         lc = cfg.get("loop") or {}
     except Exception:
         lc = {}
+    if os.environ.get("BOT_ACTION") == "backtest":
+        from . import backtest
+        rc = backtest.main()
+        save()
+        sys.exit(rc)
     if os.environ.get("BOT_ACTION") == "selftest" or "--selftest" in sys.argv or not lc.get("enabled", True):
         sys.exit(one_check())
     every = max(1.0, float(lc.get("every_minutes", 5))) * 60
@@ -75,6 +92,18 @@ def run():
     commit_gap = max(1.0, float(lc.get("commit_every_minutes", 5))) * 60
     vote = bool(lc.get("vote_every_check", True))
     start = last_commit = time.time()
+
+    def _bye(signum, frame):                   # job cancelled or timed out: save first so nothing is lost
+        try:
+            save()
+        finally:
+            sys.exit(0)
+    import signal
+    for s_ in (signal.SIGTERM, signal.SIGINT):
+        try:
+            signal.signal(s_, _bye)
+        except Exception:
+            pass
     seen, n = _sig(), 0
     print(f"always-on: a check every {every / 60:g} min for {run_for / 3600:g} h")
     while True:
