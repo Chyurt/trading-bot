@@ -1840,5 +1840,18 @@
    "correlation": "buy"
   },
   "ret": null
+ },
+ {
+  "time": "2026-12-21T03:17:56+00:00",
+  "mode": "crypto",
+  "symbol": "DOT/USD",
+  "price": 0.5786,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
  }
 ]
