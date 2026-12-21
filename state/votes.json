@@ -1072,5 +1072,88 @@
    "social": "hold"
   },
   "ret": null
+ },
+ {
+  "time": "2026-12-21T01:28:05+00:00",
+  "mode": "crypto",
+  "symbol": "BTC/USD",
+  "price": 45923.6,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T01:28:18+00:00",
+  "mode": "crypto",
+  "symbol": "ETH/USD",
+  "price": 1517.6,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold",
+   "forecaster": "hold"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T01:28:18+00:00",
+  "mode": "crypto",
+  "symbol": "SOL/USD",
+  "price": 58.71,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T01:28:32+00:00",
+  "mode": "crypto",
+  "symbol": "XMR/USD",
+  "price": 373.45,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold",
+   "forecaster": "hold"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T01:28:52+00:00",
+  "mode": "crypto",
+  "symbol": "XLM/USD",
+  "price": 0.11439,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold",
+   "forecaster": "hold"
+  },
+  "ret": null
  }
 ]

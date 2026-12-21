@@ -1,0 +1,35 @@
+[
+ {
+  "id": "2026-12-21T01:28:18.333444+00:00|ETH/USD",
+  "time": "2026-12-21T01:28:18+00:00",
+  "mode": "crypto",
+  "symbol": "ETH/USD",
+  "p_up": 52.0,
+  "horizon_days": 1,
+  "price": 1517.6,
+  "reason": "Only weak support: RSI 33.9 and a 5-day VIX drop (-25%). No concrete ETH catalyst, price is below key averages, and 10Y yield is rising. Forecast is near a coin flip, so no entry.",
+  "resolved": null
+ },
+ {
+  "id": "2026-12-21T01:28:32.299458+00:00|XMR/USD",
+  "time": "2026-12-21T01:28:32+00:00",
+  "mode": "crypto",
+  "symbol": "XMR/USD",
+  "p_up": 55.0,
+  "horizon_days": 1,
+  "price": 373.45,
+  "reason": "Oversold RSI and falling VIX support a bounce, but evidence is weak and the trend is down. Fear and greed is extreme and yields are rising. No track record yet, so stay near 50.",
+  "resolved": null
+ },
+ {
+  "id": "2026-12-21T01:28:52.558257+00:00|XLM/USD",
+  "time": "2026-12-21T01:28:52+00:00",
+  "mode": "crypto",
+  "symbol": "XLM/USD",
+  "p_up": 51.0,
+  "horizon_days": 1,
+  "price": 0.11439,
+  "reason": "RSI 23.6 oversold and falling 20d trend, but no sourced catalyst. Macro backdrop is mixed. Edge is too small to justify a buy.",
+  "resolved": null
+ }
+]
