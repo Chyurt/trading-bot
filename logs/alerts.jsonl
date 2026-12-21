@@ -6,3 +6,4 @@
 {"time": "2026-12-20T17:39:56+00:00", "subject": "crypto: $20.00 added to bot budget", "body": "The crypto account now has $20.00 to work with."}
 {"time": "2026-12-21T03:16:54+00:00", "subject": "crypto: $80.00 added to bot budget", "body": "The crypto account now has $100.00 to work with."}
 {"time": "2026-12-21T03:53:56+00:00", "subject": "crypto: BOUGHT GEN/USD ($24.59)", "body": "relative_strength setup in a vol_expansion market.\n- up 10.9% in 4h vs Bitcoin -1.4%\n- leading the market and above its 21-average\nWin chance 49%, expected net +1.74% after costs.\nStop 0.0278198, target 0.0317145."}
+{"time": "2026-12-21T06:06:33+00:00", "subject": "crypto: SOLD GEN/USD (-1.30)", "body": "Sold 845.123 GEN/USD at 0.03. Reason: stop-loss\nProfit/loss: -1.30 USD (after simulated fees and slippage)"}
