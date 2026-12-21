@@ -163,7 +163,7 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
     if usize and can_buy:
         try:
             allowed = broker.tradable_symbols() if hasattr(broker, "tradable_symbols") else None
-            uni = [s for s, _ in market.universe(usize, float(mcfg.get("universe_min_volume_usd", 500000)),
+            uni = [s for s, _ in market.universe(usize, float(mcfg.get("universe_min_volume_usd", 150000)),
                                                  must_have=mcfg["watchlist"], allowed=allowed)]
             off = int(time.time() // 300) % max(1, len(uni))
             uni = uni[:len(mcfg["watchlist"])] + uni[off:] + uni[:off]      # rotate so a spending cap never starves the same coins
