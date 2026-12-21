@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-21T02:39:51+00:00 UTC
+- **Updated:** 2026-12-21T02:43:41+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -10,7 +10,7 @@
 
 | Mode | Put in | Value now | Profit/loss | Bot % | Just holding % |
 |---|---|---|---|---|---|
-| crypto | $20.00 | $20.00 | +0.00 | +0.0% | -1.9% (BTC/USD) |
+| crypto | $20.00 | $20.00 | +0.00 | +0.0% | -2.0% (BTC/USD) |
 
 ## Open positions
 
@@ -18,7 +18,7 @@ None right now.
 
 ## Latest notes
 
-- crypto: Checked: BTC/USD: 3/6 buy votes needed (11 agents), ETH/USD: 4/6 buy votes needed (11 agents), SOL/USD: 3/6 buy votes needed (11 agents), DGAI/USD: 4/6 buy votes needed (11 agents), SOFID/USD: 4/6 buy votes needed (11 agents), TRX/USD: 4/6 buy votes needed (11 agents), PEPE/USD: 4/6 buy votes needed (11 agents), AAVE/USD: 4/6 buy votes needed (11 agents)
+- crypto: Checked: BTC/USD: 3/6 buy votes needed (11 agents), ETH/USD: 4/6 buy votes needed (11 agents), SOL/USD: 3/6 buy votes needed (11 agents), SOFID/USD: 4/6 buy votes needed (11 agents), TRX/USD: 4/6 buy votes needed (11 agents), PEPE/USD: 4/6 buy votes needed (11 agents), AAVE/USD: 4/6 buy votes needed (11 agents)
 
 ## Recent trades
 
