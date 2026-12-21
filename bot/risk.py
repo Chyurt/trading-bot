@@ -1,11 +1,24 @@
 """Hard-coded safety rules. Plain code, no AI. The agents cannot override these."""
 
 
-def exit_reason(pos, price):
-    if price <= pos["stop"]:
-        return "stop-loss"
+def exit_reason(pos, price, now=None):
+    """Stop-loss, take-profit and (day-trading positions only) trailing stop and time stop."""
+    entry = pos.get("entry_price") or price
+    high = max(pos.get("high") or entry, price)
+    stop = pos["stop"]
+    trail = pos.get("trail_pct")
+    if trail and high >= entry * (1 + pos.get("trail_arm_pct", 0) / 100):
+        stop = max(stop, high * (1 - trail / 100))                 # the stop follows the price up
+    if price <= stop:
+        return "trailing-stop (locked in gains)" if stop > pos["stop"] else "stop-loss"
     if price >= pos["take_profit"]:
         return "take-profit"
+    hold = pos.get("max_hold_hours")
+    if hold and now and pos.get("opened"):
+        from datetime import datetime
+        age = (now - datetime.fromisoformat(pos["opened"])).total_seconds() / 3600
+        if age >= hold:
+            return f"time-stop (held {age:.1f}h, day-trade limit {hold}h)"
     return None
 
 
