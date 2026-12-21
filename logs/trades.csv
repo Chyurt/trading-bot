@@ -8,3 +8,4 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-21T14:48:39+00:00,paper,crypto,GEN/USD,sell,1325.4004368401893,0.02669,35.25,-1.29,stop-loss
 2026-12-21T14:59:08+00:00,paper,crypto,ICNT/USD,buy,60.83222100656456,0.457,27.9,,breakout in vol_expansion market: broke the 20-candle high 0.4522; volume 5.1x normal; not yet extended (<1.5 ATR above)
 2026-12-21T15:08:49+00:00,paper,crypto,ICNT/USD,sell,60.83222100656456,0.4451,26.98,-0.92,thesis invalid: closed below 0.448789 (breakout setup)
+2026-12-21T15:14:04+00:00,paper,crypto,TRUST/USD,buy,307.36794073437835,0.09314,28.73,,relative_strength in vol_expansion market: up 7.1% in 4h vs Bitcoin +0.3%; leading the market and above its 21-average
