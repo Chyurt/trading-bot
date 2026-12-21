@@ -139,6 +139,21 @@ class Market:
             raise RuntimeError(f"no price history returned for {symbol}")
         return df
 
+    def depth(self, symbol, within_pct=0.3):
+        """Order book snapshot: how much is bid vs offered within a small band around the price, and the spread."""
+        r = _kget("Depth", {"pair": self._pair(symbol), "count": 25})
+        book = next(iter(r.values()))
+        bids = [(float(p), float(v)) for p, v, *_ in book["bids"]]
+        asks = [(float(p), float(v)) for p, v, *_ in book["asks"]]
+        if not bids or not asks:
+            return None
+        mid = (bids[0][0] + asks[0][0]) / 2
+        band = mid * within_pct / 100
+        bv = sum(p * v for p, v in bids if p >= mid - band)
+        av = sum(p * v for p, v in asks if p <= mid + band)
+        return {"imbalance": round(bv / av, 2) if av > 0 else 9.9, "spread_pct": round((asks[0][0] - bids[0][0]) / mid * 100, 4),
+                "bid_usd": round(bv), "ask_usd": round(av)}
+
     def price(self, symbol, mode):
         try:
             if mode == "crypto":
@@ -230,18 +245,21 @@ def day_features(df, ind, interval=15):
 
 
 def day_setup(ind):
-    """Free rule: is there a day-trade setup worth convening the paid AI agents for? Returns (bool, text)."""
+    """Free rule: is there a day-trade setup worth convening the AI desk for? Returns (bool, text). Deliberately loose:
+    a day trader looks at lots of coins and lets the stop-loss handle the misses."""
     rsi, r1, r4 = ind.get("rsi14"), ind.get("ret_1h_pct"), ind.get("ret_4h_pct")
     vol, atr, close = ind.get("volume_5d_vs_20d") or 0, ind.get("atr14_pct") or 0, ind.get("last_close")
-    if atr < 0.25:
+    if atr < 0.15:
         return False, "too quiet to beat trading costs"
-    if rsi is not None and rsi <= 35:
-        return True, f"oversold dip (RSI {rsi})"
-    if r4 is not None and r4 <= -2.5 and rsi is not None and rsi <= 45 and (r1 or 0) > -0.3:
+    if rsi is not None and rsi <= 42:
+        return True, f"dip (RSI {rsi})"
+    if r4 is not None and r4 <= -1.5 and (r1 or 0) > -0.5:
         return True, f"down {r4}% in 4h and stabilising"
-    if vol >= 1.8 and (r1 or 0) >= 0.8 and close and close > ind.get("sma20", close + 1):
-        return True, f"volume breakout ({vol}x volume, +{r1}% in 1h)"
-    return False, "no dip or breakout setup"
+    if (r1 or 0) >= 0.4 and vol >= 1.2:
+        return True, f"momentum ({vol}x volume, +{r1}% in 1h)"
+    if close and ind.get("sma20") and r4 is not None and r4 >= 0.8 and close > ind["sma20"] and rsi is not None and rsi < 68:
+        return True, f"uptrend, +{r4}% in 4h above its 20-candle average"
+    return False, "no dip or momentum setup"
 
 
 @lru_cache(maxsize=1)
