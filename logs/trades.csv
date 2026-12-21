@@ -5,3 +5,4 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-21T06:26:42+00:00,paper,crypto,FIGHT/USD,sell,682.995420482931,0.03692,25.13,0.43,"partial: taking half off at +1.2R, stop moves to breakeven"
 2026-12-21T14:33:39+00:00,paper,crypto,FIGHT/USD,sell,682.995420482931,0.03516,23.93,-0.76,stop-loss
 2026-12-21T14:36:04+00:00,paper,crypto,GEN/USD,buy,1325.4004368401893,0.02747,36.54,,relative_strength in compression market: up 1.4% in 4h vs Bitcoin -0.4%; leading the market and above its 21-average
+2026-12-21T14:48:39+00:00,paper,crypto,GEN/USD,sell,1325.4004368401893,0.02669,35.25,-1.29,stop-loss

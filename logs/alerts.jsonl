@@ -11,3 +11,4 @@
 {"time": "2026-12-21T06:26:42+00:00", "subject": "crypto: took profit on half of FIGHT/USD (+0.43)", "body": "taking half off at +1.2R, stop moves to breakeven"}
 {"time": "2026-12-21T14:33:39+00:00", "subject": "crypto: SOLD FIGHT/USD (-0.76)", "body": "Sold 682.995 FIGHT/USD at 0.04. Reason: stop-loss\nProfit/loss: -0.76 USD (after simulated fees and slippage)"}
 {"time": "2026-12-21T14:36:04+00:00", "subject": "crypto: BOUGHT GEN/USD ($36.54)", "body": "relative_strength setup in a compression market.\n- up 1.4% in 4h vs Bitcoin -0.4%\n- leading the market and above its 21-average\nWin chance 46%, expected net +0.66% after costs.\nStop 0.0267297, target 0.0291727."}
+{"time": "2026-12-21T14:48:39+00:00", "subject": "crypto: SOLD GEN/USD (-1.29)", "body": "Sold 1325.4 GEN/USD at 0.03. Reason: stop-loss\nProfit/loss: -1.29 USD (after simulated fees and slippage)"}
