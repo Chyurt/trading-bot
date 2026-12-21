@@ -69,9 +69,25 @@ def sell(mode, trading, led, broker, sym, price, why, agent_initiated=False, sim
 
 
 def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquidate=False):
-    mcfg, live = cfg["modes"][mode], trading == "live"
+    mcfg, live = settings.effective_mode(cfg, mode), trading == "live"
+    day = bool(mcfg.get("day_trading"))
+    iv = int(mcfg.get("interval", 1440)) if day else 1440
     learn.client, learn.cfg = client, cfg
     sim = sim_costs(cfg, mcfg, trading)
+
+    def get_bars(sym):
+        return market.bars(sym, mode, interval=iv) if iv != 1440 else market.bars(sym, mode)
+
+    def make_ind(df, price=None):
+        """Indicators for one coin. Day trading uses short candles with the live price patched into the newest one."""
+        if day:
+            df = df.copy()
+            if price:
+                df.iloc[-1, df.columns.get_loc("close")] = price
+                df.iloc[-1, df.columns.get_loc("high")] = max(float(df["high"].iloc[-1]), price)
+                df.iloc[-1, df.columns.get_loc("low")] = min(float(df["low"].iloc[-1]), price)
+            return data.day_features(df, data.indicators(df), iv)
+        return data.indicators(df)
     led = Ledger(mode, trading)
     added = led.sync_budget(float(cfg["live_budget_usd" if live else "paper_budget_usd"]))
     if added:
@@ -98,7 +114,8 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
 
     # 1) Hard-coded exits: stop-loss / take-profit. Checked every run, no AI involved.
     for sym, pos in list(led.d["positions"].items()):
-        why = "manual liquidate_now" if liquidate else risk.exit_reason(pos, prices[sym])
+        pos["high"] = max(pos.get("high") or pos["entry_price"], prices[sym])
+        why = "manual liquidate_now" if liquidate else risk.exit_reason(pos, prices[sym], t)
         if why:
             sell(mode, trading, led, broker, sym, prices[sym], why, sim=sim)
     equity = led.equity(prices)
@@ -195,7 +212,7 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
     def regime():
         if "r" not in reg_cache:
             try:
-                r = data.indicators(market.bars(bsym, mode))
+                r = make_ind(get_bars(bsym), prices.get(bsym))
                 r["symbol"] = bsym
             except Exception as e:
                 print(f"regime data unavailable: {e}")
@@ -206,9 +223,9 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
     def consider(sym):
         nonlocal equity
         is_held = sym in led.d["positions"]
-        df = market.bars(sym, mode)
-        ind = data.indicators(df)
+        df = get_bars(sym)
         price = prices.get(sym) or market.price(sym, mode)
+        ind = make_ind(df, price)
         cache = {}
 
         def corr():
@@ -218,7 +235,7 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
             for other in led.d["positions"]:
                 if other == sym:
                     continue
-                theirs = market.bars(other, mode)["close"].pct_change().dropna().tail(60)
+                theirs = get_bars(other)["close"].pct_change().dropna().tail(60)
                 j = pd.concat([mine, theirs], axis=1, join="inner").dropna()
                 if len(j) >= 20:
                     c = float(j.iloc[:, 0].corr(j.iloc[:, 1]))
@@ -228,11 +245,15 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
 
         s50, s200, lc_ = ind.get("sma50"), ind.get("sma200"), ind.get("last_close")
         weak = bool(lc_ and s50 and lc_ < s50 and (s200 is None or lc_ < s200))     # coin is in its own downtrend
+        setup_ok, setup_txt = data.day_setup(ind) if day else (True, "")
         ctx = {"is_held": is_held, "ind": ind, "mcfg": mcfg, "costs": expected_costs(cfg, mcfg),
-               "regime": regime, "corr": corr, "weak": weak}
+               "regime": regime, "corr": corr, "weak": weak and not day, "no_setup": day and not setup_ok}
 
         def build(role, votes):
             base = {"symbol": sym, "asset_class": mode, "already_holding": is_held}
+            if day:
+                base["trading_style"] = (f"DAY TRADING. Hold minutes to hours. Target +{mcfg['take_profit_pct']}%, stop -{mcfg['stop_loss_pct']}%, "
+                                         f"trailing stop {mcfg.get('trail_pct', 0)}%, forced exit after {mcfg.get('max_hold_hours', 0)}h. Setup found: {setup_txt}")
             if role in ("technical", "quant"):
                 return {**base, "indicators": ind}
             if role in ("fundamentals", "macro", "sentiment"):
@@ -304,6 +325,8 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
                           "buys": res["buys"], "need": res["need"], "sell_frac": res["sell_frac"], "votes": res["votes"]})
             decisions.append(f"{sym}: {res['buys']}/{res['need']} buy votes needed ({res['n']} agents)")
         no = [f"{AGENT_LABEL.get(k, k)}: {v['reason']}" for k, v in res["votes"].items() if v["vote"] != "buy"]
+        if ctx["no_setup"]:
+            no.insert(0, f"Setup: {setup_txt}")
         if near:
             counters["near"].append((sym, res["buys"], res["need"]))
         if interesting:
@@ -335,6 +358,9 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
             cost = qty * px * (1 + sim[0])        # simulated slippage (paper only)
             qty = qty * (1 - sim[1])              # simulated fee, taken from the coins/shares received
             led.open(sym, qty, cost / qty, stop, tp, cost=cost)
+            if day:
+                led.d["positions"][sym].update({"trail_pct": mcfg.get("trail_pct"), "trail_arm_pct": mcfg.get("trail_arm_pct", 0),
+                                                "max_hold_hours": mcfg.get("max_hold_hours"), "high": px})
             led.d["trades_today"] = led.d.get("trades_today", 0) + 1
             prices[sym] = px
             led.save()  # record immediately so a later crash cannot make the bot forget this buy
