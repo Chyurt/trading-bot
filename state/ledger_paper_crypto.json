@@ -8,17 +8,17 @@
   "day": "2026-12-21",
   "day_start_equity": 20.0,
   "trades_today": 0,
-  "last_agent_run": "2026-12-21T02:02:25+00:00",
+  "last_agent_run": "2026-12-21T02:07:25+00:00",
   "last_equity": 20.0,
   "last_prices": {
-    "BTC/USD": 46073.6
+    "BTC/USD": 45876.5
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46073.6
+    "last": 45876.5
   },
-  "last_note": "Checked: BTC/USD: 3/6 buy votes needed (11 agents), ETH/USD: 3/6 buy votes needed (11 agents), SOL/USD: 4/6 buy votes needed (11 agents), POL/USD: 4/6 buy votes needed (11 agents), SKY/USD: 4/6 buy votes needed (11 agents), ETC/USD: 4/6 buy votes needed (11 agents), BASED/USD: 4/6 buy votes needed (11 agents), LUNA/USD: 4/6 buy votes needed (11 agents), FLR/USD: 4/6 buy votes needed (11 agents), VVV/USD: 4/6 buy votes needed (11 agents), HYPE/USD: 4/6 buy votes needed (11 agents), XMR/USD: 4/6 buy votes needed (11 agents), XLM/USD: 4/6 buy votes needed (11 agents), STRK/USD: 4/6 buy votes needed (11 agents), NEAR/USD: 4/6 buy votes needed (11 agents)",
+  "last_note": "Checked: BTC/USD: 3/6 buy votes needed (11 agents), ETH/USD: 4/6 buy votes needed (11 agents), SOL/USD: 3/6 buy votes needed (11 agents), SKY/USD: 4/6 buy votes needed (11 agents), BASED/USD: 4/6 buy votes needed (11 agents), LUNA/USD: 4/6 buy votes needed (11 agents), FLR/USD: 4/6 buy votes needed (11 agents), VVV/USD: 4/6 buy votes needed (11 agents), HYPE/USD: 4/6 buy votes needed (11 agents), XMR/USD: 4/6 buy votes needed (11 agents), XLM/USD: 4/6 buy votes needed (11 agents), SUI/USD: 4/6 buy votes needed (11 agents), STRK/USD: 4/6 buy votes needed (11 agents), NIGHT/USD: 4/6 buy votes needed (11 agents), DGAI/USD: 4/6 buy votes needed (11 agents), SOFID/USD: 4/6 buy votes needed (11 agents), USELESS/USD: 4/6 buy votes needed (11 agents), TRX/USD: 4/6 buy votes needed (11 agents), PEPE/USD: 4/6 buy votes needed (11 agents), AAVE/USD: 4/6 buy votes needed (11 agents)",
   "loss_alert_day": null,
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -26,7 +26,7 @@
   "scout_logged": [],
   "ai_calls": {
     "day": "2026-12-21",
-    "n": 625
+    "n": 653
   },
   "rec_last": {
     "v|SOL/USD": "2026-12-21T01:37:25+00:00",
@@ -48,6 +48,15 @@
     "v|NEAR/USD": "2026-12-21T01:52:25+00:00",
     "v|LUNA/USD": "2026-12-21T01:57:25+00:00",
     "f|LUNA/USD": "2026-12-21T01:57:25+00:00",
-    "v|HYPE/USD": "2026-12-21T01:57:25+00:00"
+    "v|HYPE/USD": "2026-12-21T01:57:25+00:00",
+    "v|ETH/USD": "2026-12-21T02:07:25+00:00",
+    "v|SUI/USD": "2026-12-21T02:07:25+00:00",
+    "v|NIGHT/USD": "2026-12-21T02:07:25+00:00",
+    "v|DGAI/USD": "2026-12-21T02:07:25+00:00",
+    "v|SOFID/USD": "2026-12-21T02:07:25+00:00",
+    "v|USELESS/USD": "2026-12-21T02:07:25+00:00",
+    "v|TRX/USD": "2026-12-21T02:07:25+00:00",
+    "v|PEPE/USD": "2026-12-21T02:07:25+00:00",
+    "v|AAVE/USD": "2026-12-21T02:07:25+00:00"
   }
 }
