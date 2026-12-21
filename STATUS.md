@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-21T03:19:32+00:00 UTC
+- **Updated:** 2026-12-21T03:28:01+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -18,7 +18,7 @@ None right now.
 
 ## Latest notes
 
-- crypto: Checked: BTC/USD: 4/6 buy votes needed (11 agents), ETH/USD: 4/6 buy votes needed (11 agents), SOL/USD: 4/6 buy votes needed (11 agents), GEN/USD: 4/6 buy votes needed (11 agents), SHIB/USD: 4/6 buy votes needed (11 agents), ASTER/USD: 4/6 buy votes needed (11 agents), ICP/USD: 4/6 buy votes needed (11 agents), XCN/USD: 4/6 buy votes needed (11 agents), DOT/USD: 4/6 buy votes needed (11 agents), VET/USD: 4/6 buy votes needed (11 agents)
+- crypto: Checked: BTC/USD: 4/6 buy votes needed (11 agents), ETH/USD: 4/6 buy votes needed (11 agents), SOL/USD: 4/6 buy votes needed (11 agents), GEN/USD: 4/6 buy votes needed (11 agents), SHIB/USD: 4/6 buy votes needed (11 agents), ASTER/USD: 4/6 buy votes needed (11 agents), XCN/USD: 4/6 buy votes needed (11 agents), ICP/USD: 4/6 buy votes needed (11 agents), DOT/USD: 4/6 buy votes needed (11 agents)
 
 ## Recent trades
 

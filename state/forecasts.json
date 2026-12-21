@@ -141,5 +141,16 @@
   "price": 0.38671,
   "reason": "Oversold RSI (23.2) and a firm S&P 500 are real but weak support. The bearish trend, extreme fear (F&G 14), and no concrete ASTER catalyst keep this near a coin flip.",
   "resolved": null
+ },
+ {
+  "id": "2026-12-21T03:27:50.587961+00:00|ICP/USD",
+  "time": "2026-12-21T03:27:50+00:00",
+  "mode": "crypto",
+  "symbol": "ICP/USD",
+  "p_up": 52.0,
+  "horizon_days": 1,
+  "price": 1.477,
+  "reason": "Oversold RSI and a risk-on tape are offset by a downtrend below key averages, extreme fear, and no sourced ICP-specific catalyst. Probability stays near 50.",
+  "resolved": null
  }
 ]
