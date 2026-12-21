@@ -1,3 +1,4 @@
 time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-21T03:53:56+00:00,paper,crypto,GEN/USD,buy,845.1232758620689,0.029,24.59,,relative_strength in vol_expansion market: up 10.9% in 4h vs Bitcoin -1.4%; leading the market and above its 21-average
 2026-12-21T06:06:33+00:00,paper,crypto,GEN/USD,sell,845.1232758620689,0.02766,23.29,-1.3,stop-loss
+2026-12-21T06:11:58+00:00,paper,crypto,FIGHT/USD,buy,1365.990840965862,0.03603,49.39,,relative_strength in range market: up 1.1% in 4h vs Bitcoin -0.7%; leading the market and above its 21-average
