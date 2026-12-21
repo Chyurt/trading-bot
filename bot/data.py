@@ -107,18 +107,19 @@ class Market:
                 keep.append((s, dict(out).get(s, 0.0)))
         return keep
 
-    def bars(self, symbol, mode, days=420):
+    def bars(self, symbol, mode, days=420, interval=1440):
         """Daily bars. 420 calendar days is about 290 trading days, enough for the 200-day average."""
         if mode == "crypto":
-            cf = _os.path.join(CACHE_DIR, symbol.replace("/", "_") + ".json")
+            cf = _os.path.join(CACHE_DIR, symbol.replace("/", "_") + (f"_{interval}" if interval != 1440 else "") + ".json")
+            ttl = 3600 if interval == 1440 else interval * 60 * 0.8 + (sum(map(ord, symbol)) % 120)    # spread refreshes out
             rows = None
-            try:                                                    # daily bars change slowly: reuse them for an hour
-                if _time.time() - _os.path.getmtime(cf) < 3600:
+            try:                                                    # reuse recent bars; the live price is patched in by the caller
+                if _time.time() - _os.path.getmtime(cf) < ttl:
                     rows = _json.load(open(cf))
             except Exception:
                 rows = None
             if rows is None:
-                r = _kget("OHLC", {"pair": self._pair(symbol), "interval": 1440})
+                r = _kget("OHLC", {"pair": self._pair(symbol), "interval": interval})
                 rows = next(v for k, v in r.items() if k != "last")
                 try:
                     _json.dump(rows, open(cf, "w"))
@@ -127,8 +128,9 @@ class Market:
             df = pd.DataFrame(rows, columns=["t", "open", "high", "low", "close", "vwap", "volume", "count"])
             df["t"] = pd.to_datetime(df["t"], unit="s", utc=True)
             df = df.set_index("t")[["open", "high", "low", "close", "volume"]].astype(float)
-            df = df.iloc[:-1] if len(df) > 30 else df          # the last candle is today, still forming
-            df = df.tail(max(30, int(days * 0.7)))
+            if interval == 1440:
+                df = df.iloc[:-1] if len(df) > 30 else df      # the last candle is today, still forming
+                df = df.tail(max(30, int(days * 0.7)))
         else:
             import yfinance as yf
             h = yf.Ticker(symbol).history(period=f"{max(30, days)}d", auto_adjust=True)
@@ -206,6 +208,40 @@ def indicators(df):
     if len(v) >= 20 and v.iloc[-20:].mean() > 0:
         out["volume_5d_vs_20d"] = _num(v.iloc[-5:].mean() / v.iloc[-20:].mean())
     return out
+
+
+def day_features(df, ind, interval=15):
+    """Adds day-trading numbers to the usual indicators: moves over 1h, 4h and 24h, and where price sits in its 24h range."""
+    per_h = max(1, int(60 / interval))
+    c = df["close"]
+    for name, n in (("ret_1h_pct", per_h), ("ret_4h_pct", 4 * per_h), ("ret_24h_pct", 24 * per_h)):
+        if len(c) > n:
+            ind[name] = _num((c.iloc[-1] / c.iloc[-1 - n] - 1) * 100)
+    w = df.tail(24 * per_h)
+    hi, lo = float(w["high"].max()), float(w["low"].min())
+    ind["below_24h_high_pct"] = _num((c.iloc[-1] / hi - 1) * 100)
+    ind["above_24h_low_pct"] = _num((c.iloc[-1] / lo - 1) * 100)
+    b = interval
+    ind["timeframe"] = (f"{b}-minute candles. sma20/sma50/sma200 are averages over 20/50/200 candles ({20 * b / 60:g}h, {50 * b / 60:g}h, "
+                        f"{200 * b / 60:g}h). return_5d_pct, return_20d_pct and return_60d_pct are moves over the last 5, 20 and 60 candles "
+                        f"(NOT days). volume_5d_vs_20d compares the last 5 candles with the last 20. below_period_high_pct covers the loaded "
+                        f"history of about {len(df) * b / 1440:.1f} days.")
+    return ind
+
+
+def day_setup(ind):
+    """Free rule: is there a day-trade setup worth convening the paid AI agents for? Returns (bool, text)."""
+    rsi, r1, r4 = ind.get("rsi14"), ind.get("ret_1h_pct"), ind.get("ret_4h_pct")
+    vol, atr, close = ind.get("volume_5d_vs_20d") or 0, ind.get("atr14_pct") or 0, ind.get("last_close")
+    if atr < 0.25:
+        return False, "too quiet to beat trading costs"
+    if rsi is not None and rsi <= 35:
+        return True, f"oversold dip (RSI {rsi})"
+    if r4 is not None and r4 <= -2.5 and rsi is not None and rsi <= 45 and (r1 or 0) > -0.3:
+        return True, f"down {r4}% in 4h and stabilising"
+    if vol >= 1.8 and (r1 or 0) >= 0.8 and close and close > ind.get("sma20", close + 1):
+        return True, f"volume breakout ({vol}x volume, +{r1}% in 1h)"
+    return False, "no dip or breakout setup"
 
 
 @lru_cache(maxsize=1)
