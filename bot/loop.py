@@ -72,7 +72,7 @@ def run():
         sys.exit(one_check())
     every = max(1.0, float(lc.get("every_minutes", 5))) * 60
     run_for = float(lc.get("run_hours", 5.4)) * 3600
-    commit_gap = max(1.0, float(lc.get("commit_every_minutes", 15))) * 60
+    commit_gap = max(1.0, float(lc.get("commit_every_minutes", 5))) * 60
     vote = bool(lc.get("vote_every_check", True))
     start = last_commit = time.time()
     seen, n = _sig(), 0
