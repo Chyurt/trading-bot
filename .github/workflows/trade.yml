@@ -6,19 +6,20 @@ on:
   workflow_dispatch:          # lets you press "Run workflow" manually
     inputs:
       action:
-        description: "run = normal run now.  selftest = check keys, data, AI and alerts"
+        description: "run = normal run now.  selftest = check keys, data, AI and alerts.  backtest = test the strategies on real history (10-25 min)"
         type: choice
         default: run
         options:
           - run
           - selftest
+          - backtest
 
 permissions:
   contents: write
   actions: write
 
 concurrency:
-  group: trading-bot
+  group: ${{ inputs.action == 'backtest' && 'bot-backtest' || 'trading-bot' }}
   cancel-in-progress: false
 
 jobs:
