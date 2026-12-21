@@ -53,5 +53,27 @@
   "price": 0.04364,
   "reason": "Oversold RSI (27.6) alone is not a catalyst. Headlines are generic price pages, no SKY-specific news, and the trend is down with rising yields. Evidence is too weak for a buy.",
   "resolved": null
+ },
+ {
+  "id": "2026-12-21T01:53:18.485327+00:00|VVV/USD",
+  "time": "2026-12-21T01:53:18+00:00",
+  "mode": "crypto",
+  "symbol": "VVV/USD",
+  "p_up": 52.0,
+  "horizon_days": 1,
+  "price": 30.583,
+  "reason": "Oversold RSI (29.9) on a falling trend, below SMAs, with thinning volume and no verified catalyst. Risk-on macro is a mild positive, but not enough for a 60+ forecast.",
+  "resolved": null
+ },
+ {
+  "id": "2026-12-21T01:53:32.741319+00:00|XMR/USD",
+  "time": "2026-12-21T01:53:32+00:00",
+  "mode": "crypto",
+  "symbol": "XMR/USD",
+  "p_up": 53.0,
+  "horizon_days": 1,
+  "price": 373.76,
+  "reason": "Oversold RSI and the THORChain Monero vault approval are mild positives, but the trend is down, volume is fading, and yields and the dollar are firm. No edge clears the 60 bar.",
+  "resolved": null
  }
 ]

@@ -1284,5 +1284,69 @@
    "correlation": "buy"
   },
   "ret": null
+ },
+ {
+  "time": "2026-12-21T01:53:18+00:00",
+  "mode": "crypto",
+  "symbol": "VVV/USD",
+  "price": 30.583,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold",
+   "forecaster": "hold"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T01:53:32+00:00",
+  "mode": "crypto",
+  "symbol": "XMR/USD",
+  "price": 373.76,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold",
+   "forecaster": "hold"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T01:53:47+00:00",
+  "mode": "crypto",
+  "symbol": "STRK/USD",
+  "price": 0.054,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T01:53:49+00:00",
+  "mode": "crypto",
+  "symbol": "NEAR/USD",
+  "price": 2.2829,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
  }
 ]
