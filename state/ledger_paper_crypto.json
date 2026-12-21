@@ -8,17 +8,17 @@
   "day": "2026-12-21",
   "day_start_equity": 20.0,
   "trades_today": 0,
-  "last_agent_run": "2026-12-21T02:42:25+00:00",
+  "last_agent_run": "2026-12-21T02:51:54+00:00",
   "last_equity": 20.0,
   "last_prices": {
-    "BTC/USD": 45821.6
+    "BTC/USD": 45664.6
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 45821.6
+    "last": 45664.6
   },
-  "last_note": "Checked: BTC/USD: 3/6 buy votes needed (11 agents), ETH/USD: 4/6 buy votes needed (11 agents), SOL/USD: 3/6 buy votes needed (11 agents), SOFID/USD: 4/6 buy votes needed (11 agents), TRX/USD: 4/6 buy votes needed (11 agents), PEPE/USD: 4/6 buy votes needed (11 agents), AAVE/USD: 4/6 buy votes needed (11 agents)",
+  "last_note": "Checked: BTC/USD: 3/6 buy votes needed (11 agents), ETH/USD: 4/6 buy votes needed (11 agents), SOL/USD: 3/6 buy votes needed (11 agents), ZRO/USD: 4/6 buy votes needed (11 agents), MON/USD: 4/6 buy votes needed (11 agents), ASTER/USD: 4/6 buy votes needed (11 agents), GEN/USD: 4/6 buy votes needed (11 agents), ICP/USD: 4/6 buy votes needed (11 agents), XCN/USD: 4/6 buy votes needed (11 agents), PROS/USD: 4/6 buy votes needed (11 agents)",
   "loss_alert_day": null,
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -26,7 +26,7 @@
   "scout_logged": [],
   "ai_calls": {
     "day": "2026-12-21",
-    "n": 839
+    "n": 893
   },
   "rec_last": {
     "v|SOL/USD": "2026-12-21T01:37:25+00:00",
@@ -85,6 +85,8 @@
     "v|ICNT/USD": "2026-12-21T02:22:25+00:00",
     "f|ICNT/USD": "2026-12-21T02:22:25+00:00",
     "f|ETH/USD": "2026-12-21T02:37:25+00:00",
-    "f|AAVE/USD": "2026-12-21T02:37:25+00:00"
+    "f|AAVE/USD": "2026-12-21T02:37:25+00:00",
+    "f|ASTER/USD": "2026-12-21T02:46:55+00:00",
+    "v|ICP/USD": "2026-12-21T02:51:54+00:00"
   }
 }

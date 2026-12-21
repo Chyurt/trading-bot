@@ -130,5 +130,16 @@
   "price": 93.48,
   "reason": "Oversold RSI 33.2 and falling VIX are supportive, but price is below all SMAs, the trend is down, and no dated catalyst exists. Evidence is not strong enough for a buy.",
   "resolved": null
+ },
+ {
+  "id": "2026-12-21T02:48:06.822708+00:00|ASTER/USD",
+  "time": "2026-12-21T02:48:06+00:00",
+  "mode": "crypto",
+  "symbol": "ASTER/USD",
+  "p_up": 50.0,
+  "horizon_days": 1,
+  "price": 0.38671,
+  "reason": "Oversold RSI (23.2) and a firm S&P 500 are real but weak support. The bearish trend, extreme fear (F&G 14), and no concrete ASTER catalyst keep this near a coin flip.",
+  "resolved": null
  }
 ]
