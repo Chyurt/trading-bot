@@ -1853,5 +1853,63 @@
    "correlation": "buy"
   },
   "ret": null
+ },
+ {
+  "time": "2026-12-21T03:37:29+00:00",
+  "mode": "crypto",
+  "symbol": "CRV/USD",
+  "price": 0.13245,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T03:37:40+00:00",
+  "mode": "crypto",
+  "symbol": "PIEVERSE/USD",
+  "price": 3.7224,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold",
+   "forecaster": "hold"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T03:37:40+00:00",
+  "mode": "crypto",
+  "symbol": "PUMP/USD",
+  "price": 0.002755,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T03:37:49+00:00",
+  "mode": "crypto",
+  "symbol": "BCH/USD",
+  "price": 181.11,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
  }
 ]
