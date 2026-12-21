@@ -1,1 +1,1 @@
-[{"k":"TRUST/USD|relative_strength","t":1797863616.024578,"sym":"TRUST/USD","strategy":"relative_strength","regime":"vol_expansion","entry":0.09303,"variants":{"base":{"stop":0.09015479,"target":0.09964298,"stop_pct":3.091,"rr":2.3},"tight":{"stop":0.09087359,"target":0.09947765,"stop_pct":2.318,"rr":2.99},"wide":{"stop":0.08929223,"target":0.10076718,"stop_pct":4.018,"rr":2.07}},"hz":8,"cost":0.74,"taken":false,"why_not":["passed"],"q":0.8,"ev":0.453,"p":0.42}]
+[]
