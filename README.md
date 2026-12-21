@@ -286,3 +286,10 @@ rules where you live. This is not financial advice.
 | "buy blocked: order would be $x, below the minimum" | Budget too small for that mode's minimum order (see crypto note). |
 | Workflow stopped running | Actions tab > Trading bot > enable it. Keep the repo **Private**. |
 | Anything else | Copy the error from the Actions log and paste it to Claude. Never paste your keys. |
+
+
+## Day-trader style (crypto)
+
+Crypto now trades like a day trader by default (Settings > Trading style). The bot reads 15-minute candles, only convenes the paid AI team when a coin shows a dip or a volume breakout, aims for small quick gains (default +3% target, -1.5% stop), adds a trailing stop once a trade is up 1.5%, and closes every position within 8 hours. A market-wide dump (BTC down more than 3% in 4 hours) blocks new buys. Round-trip trading costs are about 0.6-0.7%, so very small targets can be eaten by fees: that is why the cost check requires the target to be at least 2.5x the costs.
+
+After any update that changes `bot/loop.py`, cancel the running job in GitHub (Actions > the running job > Cancel run) and start a new one (Run workflow, action = run).
