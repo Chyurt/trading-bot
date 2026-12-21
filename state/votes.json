@@ -1497,5 +1497,251 @@
    "correlation": "buy"
   },
   "ret": null
+ },
+ {
+  "time": "2026-12-21T02:12:45+00:00",
+  "mode": "crypto",
+  "symbol": "TRUST/USD",
+  "price": 0.08055,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T02:12:45+00:00",
+  "mode": "crypto",
+  "symbol": "AVAX/USD",
+  "price": 5.938,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T02:12:45+00:00",
+  "mode": "crypto",
+  "symbol": "KAS/USD",
+  "price": 0.02125,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T02:12:52+00:00",
+  "mode": "crypto",
+  "symbol": "ZRO/USD",
+  "price": 0.682,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T02:12:52+00:00",
+  "mode": "crypto",
+  "symbol": "PEARL/USD",
+  "price": 1.5023,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T02:12:52+00:00",
+  "mode": "crypto",
+  "symbol": "MON/USD",
+  "price": 0.00812,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T02:13:02+00:00",
+  "mode": "crypto",
+  "symbol": "SHIB/USD",
+  "price": 3.172e-06,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T02:13:03+00:00",
+  "mode": "crypto",
+  "symbol": "XCN/USD",
+  "price": 0.002542,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T02:13:03+00:00",
+  "mode": "crypto",
+  "symbol": "PROS/USD",
+  "price": 0.6571,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T02:13:03+00:00",
+  "mode": "crypto",
+  "symbol": "GEN/USD",
+  "price": 0.02728,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T02:13:03+00:00",
+  "mode": "crypto",
+  "symbol": "EIGEN/USD",
+  "price": 0.0783,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T02:13:03+00:00",
+  "mode": "crypto",
+  "symbol": "VET/USD",
+  "price": 0.004593,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T02:13:03+00:00",
+  "mode": "crypto",
+  "symbol": "RIVER/USD",
+  "price": 1.1682,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T02:13:15+00:00",
+  "mode": "crypto",
+  "symbol": "FIGHT/USD",
+  "price": 0.03567,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold",
+   "forecaster": "hold"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T02:13:15+00:00",
+  "mode": "crypto",
+  "symbol": "CC/USD",
+  "price": 0.07633,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T02:13:15+00:00",
+  "mode": "crypto",
+  "symbol": "PONS/USD",
+  "price": 0.1527,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T02:13:15+00:00",
+  "mode": "crypto",
+  "symbol": "AKE/USD",
+  "price": 0.00040152,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T02:13:26+00:00",
+  "mode": "crypto",
+  "symbol": "MORPHO/USD",
+  "price": 1.67197,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold",
+   "forecaster": "hold"
+  },
+  "ret": null
  }
 ]

@@ -86,5 +86,27 @@
   "price": 3.735e-05,
   "reason": "No catalyst and price is still falling (20d -1.48%, 5.3% below high). RSI 35 and falling VIX are weak up-signals. Forecast near coin flip; no buy edge.",
   "resolved": null
+ },
+ {
+  "id": "2026-12-21T02:13:15.489917+00:00|FIGHT/USD",
+  "time": "2026-12-21T02:13:15+00:00",
+  "mode": "crypto",
+  "symbol": "FIGHT/USD",
+  "p_up": 50.0,
+  "horizon_days": 1,
+  "price": 0.03567,
+  "reason": "Oversold RSI alone is not an edge. No FIGHT-specific catalyst, price is in a downtrend below key averages, and social data looks like promo noise. Stay out.",
+  "resolved": null
+ },
+ {
+  "id": "2026-12-21T02:18:23.456395+00:00|RIVER/USD",
+  "time": "2026-12-21T02:18:23+00:00",
+  "mode": "crypto",
+  "symbol": "RIVER/USD",
+  "p_up": 52.0,
+  "horizon_days": 1,
+  "price": 1.1468,
+  "reason": "Oversold RSI and falling VIX give mild upside support, but no RIVER-specific catalyst, a downtrend below all SMAs, and Extreme Fear keep the edge near a coin flip.",
+  "resolved": null
  }
 ]
