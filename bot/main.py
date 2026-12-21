@@ -140,6 +140,12 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
         led.save()
         return led
 
+    # 2b) Day trading with the quant engine: scans every coin, scores opportunities, trades, explains.
+    if day and mode == "crypto" and mcfg.get("engine", "quant") == "quant":
+        from . import quant_run
+        led.d["last_agent_run"] = iso(t)
+        return quant_run.run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live, t, today, sell)
+
     # 3) Is it time for the committee to meet?
     last = led.d["last_agent_run"]
     if last and not os.environ.get("BOT_VOTE_EVERY_CHECK") and (t - parse(last)).total_seconds() < mcfg["check_every_hours"] * 3600 - 600:
