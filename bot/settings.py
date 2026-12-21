@@ -126,6 +126,13 @@ def validate(cfg):
                 if not _num(mc.get(k), lo, hi):
                     errs.append(f'Mode "{m}": "{k}" is missing or not a sensible number.')
             if m == "crypto":
+                if mc.get("style", "day") not in ("day", "swing"):
+                    errs.append('Mode "crypto": "style" must be "day" or "swing".')
+                dd = mc.get("day")
+                if dd is not None and (not isinstance(dd, dict) or not all(_num(dd.get(k, DAY_DEFAULTS[k]), lo, hi) for k, lo, hi in (
+                        ("stop_loss_pct", .1, 20), ("take_profit_pct", .1, 50), ("trail_pct", 0, 20), ("trail_arm_pct", 0, 50),
+                        ("max_hold_hours", 0, 720), ("min_cost_ratio", 0, 100)))):
+                    errs.append('Mode "crypto": "day" needs numbers: stop_loss_pct, take_profit_pct, trail_pct, trail_arm_pct, max_hold_hours, min_cost_ratio.')
                 if "universe_size" in mc and not _num(mc["universe_size"], 0, 400):
                     errs.append('Mode "crypto": "universe_size" must be 0 (watchlist only) up to 400.')
                 if "universe_min_volume_usd" in mc and not _num(mc["universe_min_volume_usd"], 0):
@@ -134,6 +141,19 @@ def validate(cfg):
                 if k in mc and not _num(mc[k], 0, 5):
                     errs.append(f'Mode "{m}": "{k}" must be a number from 0 to 5.')
     return errs
+
+
+DAY_DEFAULTS = {"stop_loss_pct": 1.5, "take_profit_pct": 3.0, "trail_pct": 1.0, "trail_arm_pct": 1.5,
+                "max_hold_hours": 8, "min_cost_ratio": 2.5, "interval": 15}
+
+
+def effective_mode(cfg, m):
+    """The mode's settings with the day-trader preset applied (crypto only). Day trading is the default for crypto."""
+    mc = dict(cfg["modes"][m])
+    if m == "crypto" and mc.get("style", "day") == "day":
+        mc.update({**DAY_DEFAULTS, **(mc.get("day") or {})})
+        mc["day_trading"] = True
+    return mc
 
 
 def uses_kraken(cfg):
