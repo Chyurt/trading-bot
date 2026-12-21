@@ -293,3 +293,14 @@ rules where you live. This is not financial advice.
 Crypto now trades like a day trader by default (Settings > Trading style). The bot reads 15-minute candles, only convenes the paid AI team when a coin shows a dip or a volume breakout, aims for small quick gains (default +3% target, -1.5% stop), adds a trailing stop once a trade is up 1.5%, and closes every position within 8 hours. A market-wide dump (BTC down more than 3% in 4 hours) blocks new buys. Round-trip trading costs are about 0.6-0.7%, so very small targets can be eaten by fees: that is why the cost check requires the target to be at least 2.5x the costs.
 
 After any update that changes `bot/loop.py`, cancel the running job in GitHub (Actions > the running job > Cancel run) and start a new one (Run workflow, action = run).
+
+## Quant engine (day trader, crypto)
+
+The day trader no longer relies on a vote of AI agents. Every check it analyses every liquid coin (up to 120) on 15-minute candles, and the best few also on 5-minute, 1-hour and order-book data. It classifies the market (strong up, strong down, sideways, volatility expanding, squeezed, unstable), runs 12 independent strategies, and scores each setup by expected profit after fees, spread and slippage. Correlated signals count once. A trade needs a positive expected net return, a minimum win probability and a target that clears costs.
+
+- **Honest probabilities:** a new strategy starts from a cautious estimate. Every setup, traded or skipped, is checked later against what the market did, and the probabilities move toward those real outcomes.
+- **Practice vs real money:** untested strategies trade at half size in practice mode and are never allowed with real money until they have 30+ outcomes with positive expectancy, and (if you ran one) passed the out-of-sample backtest.
+- **Profiles:** Settings > quant profile (conservative / balanced / aggressive). Aggressive accepts more validated setups, not more risk per trade.
+- **Backtest:** Status > Run self-test row has a backtest action; or Quant tab > Run backtest. It replays real 15-minute history with costs and grades on data it never saw.
+- **The Quant tab** shows what it is analysing, scores, why setups were rejected, missed opportunities, strategy performance and any inactivity diagnosis.
+- Switch back to the old AI-vote style with `"engine": "committee"` under modes > crypto in config.json.
