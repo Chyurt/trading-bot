@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-21T01:55:05+00:00 UTC
+- **Updated:** 2026-12-21T02:03:35+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -18,7 +18,7 @@ None right now.
 
 ## Latest notes
 
-- crypto: Checked: BTC/USD: 3/6 buy votes needed (11 agents), ETH/USD: 3/6 buy votes needed (11 agents), SOL/USD: 4/6 buy votes needed (11 agents), WLFI/USD: 4/6 buy votes needed (11 agents), POL/USD: 4/6 buy votes needed (11 agents), SKY/USD: 4/6 buy votes needed (11 agents), ETC/USD: 4/6 buy votes needed (11 agents), BASED/USD: 4/6 buy votes needed (11 agents), FLR/USD: 4/6 buy votes needed (11 agents), VVV/USD: 4/6 buy votes needed (11 agents), XMR/USD: 4/6 buy votes needed (11 agents), XLM/USD: 4/6 buy votes needed (11 agents), STRK/USD: 4/6 buy votes needed (11 agents), NEAR/USD: 4/6 buy votes needed (11 agents)
+- crypto: Checked: BTC/USD: 3/6 buy votes needed (11 agents), ETH/USD: 3/6 buy votes needed (11 agents), SOL/USD: 4/6 buy votes needed (11 agents), POL/USD: 4/6 buy votes needed (11 agents), SKY/USD: 4/6 buy votes needed (11 agents), ETC/USD: 4/6 buy votes needed (11 agents), BASED/USD: 4/6 buy votes needed (11 agents), LUNA/USD: 4/6 buy votes needed (11 agents), FLR/USD: 4/6 buy votes needed (11 agents), VVV/USD: 4/6 buy votes needed (11 agents), HYPE/USD: 4/6 buy votes needed (11 agents), XMR/USD: 4/6 buy votes needed (11 agents), XLM/USD: 4/6 buy votes needed (11 agents), STRK/USD: 4/6 buy votes needed (11 agents), NEAR/USD: 4/6 buy votes needed (11 agents)
 
 ## Recent trades
 

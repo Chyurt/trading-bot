@@ -1348,5 +1348,37 @@
    "correlation": "buy"
   },
   "ret": null
+ },
+ {
+  "time": "2026-12-21T01:58:01+00:00",
+  "mode": "crypto",
+  "symbol": "LUNA/USD",
+  "price": 3.735e-05,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy",
+   "technical": "hold",
+   "fundamentals": "hold",
+   "research": "hold",
+   "catalyst": "hold",
+   "social": "hold",
+   "forecaster": "hold"
+  },
+  "ret": null
+ },
+ {
+  "time": "2026-12-21T01:58:16+00:00",
+  "mode": "crypto",
+  "symbol": "HYPE/USD",
+  "price": 66.55,
+  "votes": {
+   "regime": "buy",
+   "cost": "buy",
+   "liquidity": "buy",
+   "correlation": "buy"
+  },
+  "ret": null
  }
 ]

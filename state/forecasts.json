@@ -75,5 +75,16 @@
   "price": 373.76,
   "reason": "Oversold RSI and the THORChain Monero vault approval are mild positives, but the trend is down, volume is fading, and yields and the dollar are firm. No edge clears the 60 bar.",
   "resolved": null
+ },
+ {
+  "id": "2026-12-21T01:58:01.186074+00:00|LUNA/USD",
+  "time": "2026-12-21T01:58:01+00:00",
+  "mode": "crypto",
+  "symbol": "LUNA/USD",
+  "p_up": 48.0,
+  "horizon_days": 1,
+  "price": 3.735e-05,
+  "reason": "No catalyst and price is still falling (20d -1.48%, 5.3% below high). RSI 35 and falling VIX are weak up-signals. Forecast near coin flip; no buy edge.",
+  "resolved": null
  }
 ]
