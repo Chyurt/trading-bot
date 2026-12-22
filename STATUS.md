@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-22T06:35:49+00:00 UTC
+- **Updated:** 2026-12-22T06:41:42+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -10,7 +10,7 @@
 
 | Mode | Put in | Value now | Profit/loss | Bot % | Just holding % |
 |---|---|---|---|---|---|
-| crypto | $100.00 | $93.59 | -6.41 | -6.4% | -4.1% (BTC/USD) |
+| crypto | $100.00 | $92.83 | -7.17 | -7.2% | -4.5% (BTC/USD) |
 
 ## Open positions
 
@@ -18,7 +18,7 @@
 
 ## Latest notes
 
-- crypto: Quant scan: 108 coins, 26 setups, 1 passed. Market bear_trend. Bought ZEUS/USD.
+- crypto: Quant scan: 0 coins, 0 setups, 0 passed. Market bear_trend.
 
 ## Recent trades
 
