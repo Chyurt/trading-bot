@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-22T01:17:58+00:00 UTC
+- **Updated:** 2026-12-22T01:25:31+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -10,7 +10,7 @@
 
 | Mode | Put in | Value now | Profit/loss | Bot % | Just holding % |
 |---|---|---|---|---|---|
-| crypto | $100.00 | $100.10 | +0.10 | +0.1% | -4.0% (BTC/USD) |
+| crypto | $100.00 | $99.60 | -0.40 | -0.4% | -4.1% (BTC/USD) |
 
 ## Open positions
 
@@ -18,7 +18,7 @@
 
 ## Latest notes
 
-- crypto: Quant scan: 103 coins, 26 setups, 1 passed. Market bear_trend. Bought ONDO/USD.
+- crypto: Quant scan: 0 coins, 0 setups, 0 passed. Market bear_trend.
 
 ## Recent trades
 
