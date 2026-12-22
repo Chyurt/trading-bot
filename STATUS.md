@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-22T16:19:21+00:00 UTC
+- **Updated:** 2026-12-22T16:29:22+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
