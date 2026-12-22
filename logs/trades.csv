@@ -28,3 +28,4 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-22T05:40:34+00:00,paper,crypto,GEN/USD,sell,372.99616632261865,0.03281,12.2,-0.5,thesis invalid: closed below 0.032848 (trend_continuation setup)
 2026-12-22T06:35:48+00:00,paper,crypto,ZEUS/USD,buy,9476.25,0.004,38.04,,momentum in bull_trend market: +2.30% in the last hour; RSI 62; volume z 2.9
 2026-12-22T06:46:44+00:00,paper,crypto,ZEUS/USD,sell,9476.25,0.0039,36.83,-1.21,thesis invalid: closed below 0.00391181 (momentum setup)
+2026-12-22T06:56:59+00:00,paper,crypto,FET/USD,buy,568.157327586207,0.0812,46.3,,momentum in bull_trend market: +1.88% in the last hour; RSI 59; volume z 0.2
