@@ -21,3 +21,4 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-22T02:55:50+00:00,paper,crypto,ONDO/USD,buy,239.06177754944775,0.15572,37.36,,order_book_imbalance in bear_trend market: 3.0x more buy than sell orders near the price; spread only 0.116%
 2026-12-22T03:20:35+00:00,paper,crypto,ONDO/USD,sell,239.06177754944775,0.15354,36.58,-0.78,thesis invalid: closed below 0.153667 (order_book_imbalance setup)
 2026-12-22T03:50:49+00:00,paper,crypto,GEN/USD,buy,310.2888474770642,0.03488,10.86,,trend_continuation in vol_expansion market: 1h uptrend intact; 15m pullback to the 21-average held; bullish candle after the dip
+2026-12-22T04:10:32+00:00,paper,crypto,GEN/USD,sell,310.2888474770642,0.033,10.2,-0.66,thesis invalid: closed below 0.0330799 (trend_continuation setup)
