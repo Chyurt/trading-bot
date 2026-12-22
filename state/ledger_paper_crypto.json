@@ -11,12 +11,12 @@
   "last_agent_run": "2026-12-22T11:59:21+00:00",
   "last_equity": 90.30202491613285,
   "last_prices": {
-    "BTC/USD": 45312.2
+    "BTC/USD": 45444.4
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 45312.2
+    "last": 45444.4
   },
   "last_note": "Daily loss limit hit. No new trades today.",
   "loss_alert_day": "2026-12-22",
