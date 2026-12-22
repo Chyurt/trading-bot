@@ -38,3 +38,4 @@
 {"time": "2026-12-22T10:16:35+00:00", "subject": "crypto: SOLD FET/USD (-0.95)", "body": "Sold 568.157 FET/USD at 0.08. Reason: stop-loss\nProfit/loss: -0.95 USD (after simulated fees and slippage)"}
 {"time": "2026-12-22T10:23:59+00:00", "subject": "crypto: BOUGHT GTC/USD ($15.00)", "body": "trend_continuation setup in a vol_expansion market.\n- 1h uptrend intact\n- 15m pullback to the 21-average held\n- bullish candle after the dip\nWin chance 44%, expected net +0.30% after costs.\nStop 0.104973, target 0.128184."}
 {"time": "2026-12-22T10:31:32+00:00", "subject": "crypto: daily loss limit hit", "body": "Equity $90.99. No new trades until tomorrow (UTC)."}
+{"time": "2026-12-22T12:19:25+00:00", "subject": "crypto: SOLD GTC/USD (-1.26)", "body": "Sold 133.744 GTC/USD at 0.10. Reason: stop-loss\nProfit/loss: -1.26 USD (after simulated fees and slippage)"}

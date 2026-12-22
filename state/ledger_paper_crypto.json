@@ -3,40 +3,21 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 76.56129537349359,
-  "positions": {
-    "GTC/USD": {
-      "qty": 133.74351520572452,
-      "entry_price": 0.11219228070175435,
-      "stop": 0.10497326,
-      "take_profit": 0.12818418,
-      "opened": "2026-12-22T10:23:59+00:00",
-      "strategy": "trend_continuation",
-      "regime": "vol_expansion",
-      "variant": "base",
-      "risk": 0.006826739999999998,
-      "invalid_below": 0.10427363293892915,
-      "horizon_h": 8,
-      "high": 0.1177,
-      "max_hold_hours": 16,
-      "p": 0.441,
-      "ev": 0.298,
-      "why": "trend_continuation in vol_expansion market: 1h uptrend intact; 15m pullback to the 21-average held; bullish candle after the dip"
-    }
-  },
+  "cash": 90.30202491613285,
+  "positions": {},
   "day": "2026-12-22",
   "day_start_equity": 96.1792152605762,
   "trades_today": 10,
   "last_agent_run": "2026-12-22T11:59:21+00:00",
-  "last_equity": 90.60436447009467,
+  "last_equity": 90.30202491613285,
   "last_prices": {
-    "GTC/USD": 0.105,
-    "BTC/USD": 45351.0
+    "GTC/USD": 0.1031,
+    "BTC/USD": 45407.0
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 45351.0
+    "last": 45407.0
   },
   "last_note": "Daily loss limit hit. No new trades today.",
   "loss_alert_day": "2026-12-22",

@@ -1060,3 +1060,4 @@
 {"time": "2026-12-22T11:51:43+00:00", "kind": "scan", "text": "Scanned 0 of 113 coins (0 stale). Market: range. 0 setups found, 0 passed. Best: none. Holding GTC/USD. Equity $91.67.", "mode": "crypto", "equity": 91.67, "scanned": 0, "total": 113}
 {"time": "2026-12-22T11:58:48+00:00", "kind": "scan", "text": "Scanned 0 of 113 coins (0 stale). Market: range. 0 setups found, 0 passed. Best: none. Holding GTC/USD. Equity $91.61.", "mode": "crypto", "equity": 91.61, "scanned": 0, "total": 113}
 {"time": "2026-12-22T12:01:39+00:00", "kind": "scan", "text": "Scanned 0 of 113 coins (0 stale). Market: range. 0 setups found, 0 passed. Best: none. Holding GTC/USD. Equity $91.61.", "mode": "crypto", "equity": 91.61, "scanned": 0, "total": 113}
+{"time": "2026-12-22T12:19:25+00:00", "kind": "sell", "text": "SOLD GTC/USD at 0.1031: stop-loss (profit/loss -1.26 USD)", "symbol": "GTC/USD", "mode": "crypto"}
