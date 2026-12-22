@@ -22,3 +22,4 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-22T03:20:35+00:00,paper,crypto,ONDO/USD,sell,239.06177754944775,0.15354,36.58,-0.78,thesis invalid: closed below 0.153667 (order_book_imbalance setup)
 2026-12-22T03:50:49+00:00,paper,crypto,GEN/USD,buy,310.2888474770642,0.03488,10.86,,trend_continuation in vol_expansion market: 1h uptrend intact; 15m pullback to the 21-average held; bullish candle after the dip
 2026-12-22T04:10:32+00:00,paper,crypto,GEN/USD,sell,310.2888474770642,0.033,10.2,-0.66,thesis invalid: closed below 0.0330799 (trend_continuation setup)
+2026-12-22T04:17:47+00:00,paper,crypto,GRASS/USD,buy,147.48199381761978,0.3235,47.88,,volatility_expansion in vol_expansion market: volatility squeeze just released upward; range 2.4x normal
