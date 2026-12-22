@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-22T06:25:50+00:00 UTC
+- **Updated:** 2026-12-22T06:32:46+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -18,7 +18,7 @@ None right now.
 
 ## Latest notes
 
-- crypto: Quant scan: 108 coins, 29 setups, 0 passed. Market bear_trend.
+- crypto: Quant scan: 108 coins, 25 setups, 1 passed. Market bear_trend.
 
 ## Recent trades
 
