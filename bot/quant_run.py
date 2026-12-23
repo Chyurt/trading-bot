@@ -1,316 +1,552 @@
-"""One check of the quant day-trading engine: scan -> classify -> score -> decide -> trade -> record -> explain."""
-import json
-import time
-from datetime import timezone
+"""One check of the trading engine: read the market, grade old ideas, manage orders, look for new setups, explain everything.
 
+Shadow book: EVERY setup from every strategy is followed to its real outcome with no money, using the same code as the lab.
+Practice/real account: only trades a strategy version that has earned it, either in the lab (years of history, final test
+passed) or forward in the shadow book. Until one does, the account waits and the shadow book keeps testing.
+"""
+import json
+import math
+import time
+from datetime import timedelta
+
+import numpy as np
 import pandas as pd
 
-from . import notify, quant, risk
-from .ledger import iso, log_activity, log_trade, parse
+from . import notify, quant, strategies as S
+from .ledger import iso, log_activity, log_trade
+from .settings import ROOT
 
-STATE = quant.STATE
-
-
-def _patch(df, price, iv_min):
-    """Put the live price into the newest (still forming) candle so signals see what is happening right now."""
-    df = df.copy()
-    if price:
-        df.iloc[-1, df.columns.get_loc("close")] = price
-        df.iloc[-1, df.columns.get_loc("high")] = max(float(df["high"].iloc[-1]), price)
-        df.iloc[-1, df.columns.get_loc("low")] = min(float(df["low"].iloc[-1]), price)
-    return df
-
-
-def _stale(df, iv_min, now_ts):
-    last = df.index[-1].timestamp()
-    return now_ts - last > iv_min * 60 * 3.2
+STATE = ROOT / "state"
+RISK = {"risk_pct": 0.25, "max_risk_pct": 0.50, "max_open_risk_pct": 1.0, "daily_loss_pct": 2.0, "weekly_loss_pct": 5.0, "max_drawdown_pct": 8.0,
+        "max_correlation": 0.85, "max_spread_pct": 0.35, "max_positions": 4}
+RISK_LIMITS = {"risk_pct": (0.05, 2), "max_risk_pct": (0.05, 3), "max_open_risk_pct": (0.1, 6), "daily_loss_pct": (0.5, 10), "weekly_loss_pct": (1, 20),
+               "max_drawdown_pct": (2, 50), "max_correlation": (0.1, 1), "max_spread_pct": (0.02, 2), "max_positions": (1, 10)}
+# evidence needed for a strategy to be promoted on shadow results alone, and for real money
+FORWARD = {"n": 80, "blocks": 30}
+LIVE = {"n": 500, "days": 30}
+STAGES = ["coins_watched", "market_updates", "setups_found", "rejected_data", "rejected_strategy", "rejected_ml", "rejected_costs", "rejected_risk",
+          "rejected_exchange", "orders_submitted", "orders_filled", "orders_expired", "orders_rejected"]
 
 
+def _load(name, default):
+    try:
+        return json.loads((STATE / name).read_text())
+    except Exception:
+        return default
+
+
+def _save(name, obj):
+    STATE.mkdir(exist_ok=True)
+    tmp = STATE / (name + ".tmp")
+    tmp.write_text(json.dumps(obj, separators=(",", ":"), default=str))
+    tmp.replace(STATE / name)
+
+
+# ------------------------------------------------------------------ evidence
+def cell_stats(c):
+    """Average result with an honest error bar: trades in the same 3 hours count as one piece of evidence."""
+    n = c["n"]
+    if not n:
+        return {"n": 0, "blocks": 0}
+    b = np.array(list(c["blocks"].values()), float)            # [sum, count] per 3-hour block
+    mean = c["sum"] / n
+    k = len(b)
+    se = math.sqrt(((b[:, 0] - mean * b[:, 1]) ** 2).sum() * k / max(k - 1, 1)) / n if k > 1 else None
+    return {"n": n, "blocks": k, "net_pct": round(mean, 3), "gross_pct": round(c["gross"] / n, 3), "win": round(c["w"] / n, 3), "se": round(se, 3) if se else None,
+            "pf": round(c["pos"] / c["neg"], 2) if c["neg"] else None, "low": round(mean - 1.65 * se, 3) if se else None, "high": round(mean + 1.65 * se, 3) if se else None,
+            "days": round((c["t1"] - c["t0"]) / 86400, 1)}
+
+
+def add_result(stats, key, regime, t, r):
+    c = stats["cells"].setdefault(key, {"n": 0, "w": 0, "sum": 0.0, "gross": 0.0, "pos": 0.0, "neg": 0.0, "blocks": {}, "reg": {}, "t0": t, "t1": t})
+    x = r["net"]
+    c["n"] += 1
+    c["w"] += int(x > 0)
+    c["sum"] += x
+    c["gross"] += r["gross"]
+    c["pos" if x > 0 else "neg"] += abs(x)
+    c["t0"], c["t1"] = min(c["t0"], t), max(c["t1"], t)
+    b = c["blocks"].setdefault(str(int(t // 10800)), [0.0, 0])
+    b[0] = round(b[0] + x, 4)
+    b[1] += 1
+    g = c["reg"].setdefault(regime, [0, 0.0])
+    g[0] += 1
+    g[1] = round(g[1] + x, 4)
+
+
+def status_of(key, stats, lab):
+    """(status, expected net % per trade, reason). Status: approved | testing | suspended."""
+    fw = cell_stats(stats["cells"].get(key) or {"n": 0})
+    ok = lab.get("approved", {}).get(key) if not lab.get("synthetic") else None
+    if ok:
+        if fw["n"] >= 40 and fw["blocks"] >= 12 and (fw["high"] or 0) < 0:
+            return "suspended", fw["net_pct"], "passed the lab but is losing on live data"
+        exp = (60 * ok["net_pct"] * 0.5 + fw["n"] * fw.get("net_pct", 0)) / (60 + fw["n"])      # lab results are halved: real life is usually worse
+        return "approved", round(exp, 3), "passed the lab's final test"
+    if fw["n"] >= FORWARD["n"] and fw["blocks"] >= FORWARD["blocks"]:
+        if fw["low"] > 0:
+            return "approved", round(fw["net_pct"] - fw["se"], 3), "proved itself in the shadow book"
+        if fw["high"] < 0:
+            return "suspended", fw["net_pct"], "losing in the shadow book"
+    return "testing", fw.get("net_pct"), "not proven yet"
+
+
+def live_ready(key, stats):
+    fw = cell_stats(stats["cells"].get(key) or {"n": 0})
+    return fw["n"] >= LIVE["n"] and fw["days"] >= LIVE["days"] and (fw["low"] or -1) > 0
+
+
+# ------------------------------------------------------------------ following shadow trades
+def follow(p, df):
+    """('wait' | 'unfilled' | 'lost' | 'done', result). Runs the lab's own simulator on the live candles."""
+    i = int(df.index.searchsorted(pd.Timestamp(p["bar"], unit="s", tz="UTC")))
+    if i >= len(df) or int(df.index[i].timestamp()) != p["bar"]:
+        return ("lost" if i == 0 else "wait"), None
+    a = [df[k].to_numpy(float) for k in ("open", "high", "low", "close")]
+    if p["entry"] == "maker" and len(df) - 1 - i >= 3 and not (a[2][i + 1:i + 4] < a[3][i] * 0.9998).any():
+        return "unfilled", None
+    r = S.simulate(*a, i, p["atr"], p["params"], p["cost"], p["entry"])
+    return ("done", r) if r else ("wait", None)
+
+
+def closed(df, minutes, now_ts):
+    """Only finished candles."""
+    return df.iloc[:-1] if df.index[-1].timestamp() + minutes * 60 > now_ts else df
+
+
+def ml_probability(model, f, name):
+    x = {c: float(f[c].iloc[-1]) if c in f and f[c].iloc[-1] == f[c].iloc[-1] else 0.0 for c in model["cols"]}
+    if "is_" + name in x:
+        x["is_" + name] = 1.0
+    p = np.clip(model["model"].predict_proba(pd.DataFrame([x])[model["cols"]])[0, 1], 1e-4, 1 - 1e-4)
+    p = float(model["cal"].predict_proba([[math.log(p / (1 - p))]])[0, 1])
+    if not 0 <= p <= 1:
+        raise ValueError("invalid prediction")
+    return p
+
+
+def size(equity, cash, stop_pct, cost_pct, rk, min_order, max_pos_pct):
+    """RiskBudget / (stop distance + costs). Returns (usd, reason)."""
+    loss = (stop_pct + cost_pct) / 100
+    usd = min(equity * rk["risk_pct"] / 100 / loss, equity * max_pos_pct / 100, cash * 0.98)
+    if usd < min_order:
+        if min_order <= min(equity * max_pos_pct / 100, cash * 0.98) and min_order * loss <= equity * rk["max_risk_pct"] / 100:
+            return min_order, ""
+        return 0.0, f"the ${min_order:g} minimum order would risk ${min_order * loss:.2f}, over the {rk['max_risk_pct']:g}% limit"
+    return math.floor(usd * 100) / 100, ""
+
+
+# ------------------------------------------------------------------ the check
 def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live, t, today, sell_fn, allow_new=True):
-    qc = quant.qcfg(mcfg)
-    prof = quant.PROFILES.get(qc["profile"], quant.PROFILES["balanced"])
+    t_start = time.perf_counter()
     now_ts = t.timestamp()
-    stats = quant.load_stats()
-    pending = quant._load("quant_pending.json", [])
-    errors = []
-    bsym = mcfg.get("benchmark") or mcfg["watchlist"][0]
-    held = list(led.d["positions"])
-    can_buy = allow_new and len(held) < mcfg["max_open_positions"]
-
-    # ---- universe
-    uni = []
-    usize = int(mcfg.get("universe_size", 120) or 0)
-    if usize:
+    rk = {**RISK, **(mcfg.get("risk") or {})}
+    stats = _load("shadow_stats.json", {"cells": {}, "recent": [], "since": now_ts})
+    pend = _load("shadow_pending.json", [])
+    marks = _load("shadow_marks.json", {})
+    fun_all = _load("funnel.json", {})
+    fun = fun_all.setdefault(today, {k: 0 for k in STAGES})
+    lab = _load("lab_report.json", {})
+    errors, timing = [], {}
+    if live and led.d.get("fee_day") != today:
         try:
-            allowed = broker.tradable_symbols() if hasattr(broker, "tradable_symbols") else None
-            uni = [s for s, _ in market.universe(usize, float(mcfg.get("universe_min_volume_usd", 150000)), must_have=mcfg["watchlist"], allowed=allowed)]
+            led.d["fees"], led.d["fee_day"] = list(broker.fee_tier()), today
         except Exception as e:
-            errors.append(f"coin list: {str(e)[:120]}")
-            log_activity("error", f"Could not load the coin list from Kraken: {str(e)[:160]}. Using your watchlist only.", mode=mode)
-    seen = set()
-    syms = [s for s in held + [bsym] + mcfg["watchlist"] + uni if not (s in seen or seen.add(s))]
+            errors.append(f"could not read your Kraken fee tier: {str(e)[:80]}")
+    if led.d.get("fees") and live:
+        mcfg = dict(mcfg, maker_fee_pct=led.d["fees"][0], taker_fee_pct=led.d["fees"][1])
+    model = None
+    if (lab.get("ml") or {}).get("approved"):
+        try:
+            import joblib
+            model = joblib.load(STATE / "ml_model.joblib")
+        except Exception as e:
+            errors.append(f"machine-learning model could not be loaded, continuing without it: {type(e).__name__}")
 
-    # ---- data (15-minute candles for everything, cached; stale feeds are skipped, never traded)
-    f15, frames, stale, failed = {}, {}, [], []
+    # ---- coins and candles
+    bsym = mcfg.get("benchmark") or mcfg["watchlist"][0]
+    try:
+        allowed = broker.tradable_symbols() if hasattr(broker, "tradable_symbols") else None
+        uni = [s for s, _ in market.universe(int(mcfg.get("universe_size", 120) or 0), float(mcfg.get("universe_min_volume_usd", 150000)), must_have=mcfg["watchlist"], allowed=allowed)] if int(mcfg.get("universe_size", 120) or 0) else []
+    except Exception as e:
+        uni = []
+        errors.append(f"coin list: {str(e)[:120]}")
+    syms = list(dict.fromkeys(list(led.d["positions"]) + [bsym] + mcfg["watchlist"] + uni))
+    frames, bad = {}, []
+    t0 = time.perf_counter()
     for s in syms:
         try:
-            df = market.bars(s, mode, interval=15)
-            px = prices.get(s) or market.price(s, mode)
-            if _stale(df, 15, now_ts):
-                stale.append(s)
+            d = market.bars(s, mode, interval=15)
+            if now_ts - d.index[-1].timestamp() > 15 * 60 * 3.2:
+                bad.append(s)
                 continue
-            df = _patch(df, px, 15)
-            frames[s] = df
-            f15[s] = quant.feats(df)
-            prices.setdefault(s, px)
+            frames[(s, "15m")] = closed(d, 15, now_ts)
         except Exception as e:
-            failed.append(s)
+            bad.append(s)
             if len(errors) < 6:
-                errors.append(f"{s}: {type(e).__name__}: {str(e)[:100]}")
-    total = len(syms)
-    halted = ""
-    if total and (len(stale) + len(failed)) / total > qc["stale_halt_frac"] and total >= 6:
-        halted = f"market data unreliable ({len(stale)} stale, {len(failed)} failed of {total}); new trades halted"
-    if bsym not in f15:
-        halted = halted or f"benchmark {bsym} has no fresh data; new trades halted"
+                errors.append(f"{s}: {str(e)[:100]}")
+    timing["load_candles_ms"] = (time.perf_counter() - t0) * 1000
+    good = [s for s in syms if (s, "15m") in frames]
+    halt = ""
+    if len(syms) >= 6 and len(bad) / len(syms) > 0.5:
+        halt = f"market data is unreliable ({len(bad)} of {len(syms)} coins stale or failing)"
+    elif bsym not in good:
+        halt = f"no fresh data for {bsym}"
+    fun["coins_watched"] = max(fun["coins_watched"], len(good))
+    live_h = (getattr(market, "live", None) or {}).get("health") or {}
+    micro = (getattr(market, "live", None) or {}).get("micro") or {}
 
-    # ---- market regime from the benchmark
-    mreg = {"regime": "abnormal", "why": "no data"}
-    btc = f15.get(bsym)
-    btc1h = None
-    if btc is not None:
+    def bars(s, tf):
+        if (s, tf) not in frames:
+            m = S.TIMEFRAMES[tf]
+            frames[(s, tf)] = closed(market.bars(s, mode, interval=m), m, now_ts)
+        return frames[(s, tf)]
+
+    # ---- finish shadow trades whose outcome is now known
+    still, research = [], []
+    for p in pend:
         try:
-            btc1h = quant.feats(market.bars(bsym, mode, interval=60))
+            st, r = follow(p, bars(p["sym"], p["tf"]))
         except Exception:
-            btc1h = None
-        mreg = quant.classify(btc, btc1h)
-    mkt_ret_4h = (float(btc["c"].iloc[-1]) / float(btc["c"].iloc[-17]) - 1) * 100 if btc is not None and len(btc["c"]) > 17 else 0.0
-
-    # ---- score previously recorded candidates against what really happened
-    def get_df(sym):
-        return frames[sym] if sym in frames else market.bars(sym, mode, interval=15)
-    pending, n_done = quant.resolve(stats, pending, get_df, now_ts)
-    quant.select_champions(stats, iso(t))
-
-    # ---- manage open positions (beyond the fixed stop/target already checked)
-    cost_rt = quant.costs_pct(cfg, mcfg)
-    min_order = float(mcfg.get("min_order_usd", cfg.get("min_order_usd", 10)))
-    for sym in list(led.d["positions"]):
-        pos = led.d["positions"][sym]
-        if sym not in f15 or not pos.get("strategy"):
+            st, r = ("lost" if now_ts - p["bar"] > 8 * 86400 else "wait"), None
+        if st == "wait" and now_ts - p["bar"] < (p["params"]["bars"] + 12) * S.TIMEFRAMES[p["tf"]] * 60:
+            still.append(p)
             continue
+        if st == "done":
+            add_result(stats, p["key"], p["regime"], p["bar"], r)
+            stats["recent"] = (stats["recent"] + [{"t": p["bar"], "sym": p["sym"], "key": p["key"], "regime": p["regime"], "net": round(r["net"], 3), "why": r["why"], "taken": p.get("taken", False), "no": p.get("no", "")[:90]}])[-300:]
+        if st in ("done", "unfilled"):
+            research.append({k: p.get(k) for k in ("bar", "sym", "key", "regime", "taken", "no", "ev", "ml", "v")} | ({"st": st} if not r else {"st": r["why"], "in": r["entry"], "out": r["exit"], "net": round(r["net"], 3), "mfe": round(r["mfe"], 2), "mae": round(r["mae"], 2)}))
+    pend = still
+    # ---- resting orders
+    cost_model = lambda s: S.costs(mcfg, spread_of(s) / 2)
+
+    def spread_of(s):
+        q = market.quote(s) if hasattr(market, "quote") and s in getattr(market, "_ba", {}) else None
+        return (q[1] - q[0]) / ((q[0] + q[1]) / 2) * 100 if q else 0.12
+    orders = led.d.setdefault("orders", {})
+    for s in list(orders):
+        o = orders[s]
         try:
-            for act in quant.manage(pos, prices[sym], f15[sym], t, min_order, cost_rt):
-                if act[0] == "stop":
-                    pos["stop"] = act[1]
-                    log_activity("scan", f"{sym}: trailing stop raised to {act[1]:,.6g} (locking in profit)", symbol=sym, mode=mode)
-                elif act[0] == "partial" and sym in led.d["positions"]:
-                    _partial(mode, trading, led, broker, sym, prices[sym], act[1], act[2], sim)
-                    pos["stop"] = max(pos["stop"], pos["entry_price"] * (1 + cost_rt / 100))
-                    pos["partial_done"] = True
-                elif act[0] == "sell" and sym in led.d["positions"]:
-                    if sell_fn(mode, trading, led, broker, sym, prices[sym], act[1], sim=sim):
-                        led.d["last_trade_ts"] = now_ts
-                    break
+            _manage_order(s, o, orders, led, broker, market, mode, trading, live, mcfg, now_ts, fun, halt, allow_new)
         except Exception as e:
-            errors.append(f"manage {sym}: {type(e).__name__}: {str(e)[:100]}")
-    held = list(led.d["positions"])
-    can_buy = allow_new and len(held) < mcfg["max_open_positions"] and not halted
+            errors.append(f"order {s}: {type(e).__name__}: {str(e)[:80]}")
 
-    # ---- drawdown guard
+    # ---- trailing stops (identical rule to the lab; hard stops, targets and time limits were already checked by main)
+    for s, pos in led.d["positions"].items():
+        if pos.get("params") and s in good:
+            since = frames[(s, "15m")]
+            hi = since[since.index > pd.Timestamp(pos["opened"])]["high"].max()
+            pos["high"] = max(pos.get("high") or pos["entry_price"], prices.get(s, 0), hi if hi == hi else 0)
+            new = S.trail_stop(pos["stop"], pos["high"], pos["atr"], pos["params"])
+            if new > pos["stop"] * 1.0005:
+                pos["stop"] = new
+                log_activity("scan", f"{s}: stop raised to {new:,.6g}", symbol=s, mode=mode)
+
+    # ---- account limits
+    for s in led.d["positions"]:
+        prices.setdefault(s, market.price(s, mode))
     equity = led.equity(prices)
-    peak = led.d["peak_equity"] = max(led.d.get("peak_equity", 0.0), equity)
-    dd = (1 - equity / peak) * 100 if peak > 0 else 0.0
-    dd_limit = float(qc["max_drawdown_pct"])
-    if dd >= dd_limit:
-        can_buy = False
-        if led.d.get("dd_alert_day") != today:
-            led.d["dd_alert_day"] = today
-            notify.send(f"{mode}: drawdown limit reached", f"Account is {dd:.1f}% below its peak (limit {dd_limit:g}%). New buys are stopped until you raise the limit or add money.")
+    wk = "%d-W%02d" % t.isocalendar()[:2]
+    if led.d.get("risk_epoch") != S.VERSION:                # new engine, new practice period: measure drawdown from here
+        led.d.update(risk_epoch=S.VERSION, peak_equity=equity, epoch_start=iso(t), epoch_equity=equity, week=wk, week_start_equity=equity, last_trade_ts=now_ts)
+    if led.d.get("week") != wk:
+        led.d["week"], led.d["week_start_equity"] = wk, equity
+    peak = led.d["peak_equity"] = max(led.d.get("peak_equity") or equity, equity)
+    dd = (1 - equity / peak) * 100 if peak else 0.0
+    block = ""
+    if not allow_new:
+        block = "new buys are paused in your settings"
+    elif halt:
+        block = halt
+    elif equity <= led.d["day_start_equity"] * (1 - rk["daily_loss_pct"] / 100):
+        block = f"daily loss limit ({rk['daily_loss_pct']:g}%) reached"
+    elif equity <= led.d["week_start_equity"] * (1 - rk["weekly_loss_pct"] / 100):
+        block = f"weekly loss limit ({rk['weekly_loss_pct']:g}%) reached"
+    elif dd >= rk["max_drawdown_pct"]:
+        block = f"account is {dd:.1f}% below its peak (limit {rk['max_drawdown_pct']:g}%)"
+    if block and allow_new and led.d.get("block_alert") != today + block[:12]:
+        led.d["block_alert"] = today + block[:12]
+        notify.send(f"{mode}: no new buys", f"Reason: {block}. Open positions are still protected and the shadow book keeps testing.")
 
-    # ---- stage 1: score every coin on 15-minute data
-    scan = {"total": total, "scanned": 0, "stale": len(stale) + len(failed), "signals": 0, "passed": 0, "reasons": {}, "total_cost_blocked": 0,
-            "market_regime": mreg["regime"], "market_regime_why": mreg.get("why", "")}
-    cands = {}     # sym -> (all signals, ranked)
-    regimes = {}
-    ranks = {}
-    for s in f15:
-        ranks[s] = quant.rank_score(f15[s])
-    book_of, extra = {}, {}
-
-    def build_x(s, with_extra):
-        x = {"f15": f15[s], "price": prices[s], "f1h": extra.get(s, {}).get("f1h"), "f5": extra.get(s, {}).get("f5"),
-             "btc": btc, "book": book_of.get(s), "regime": regimes[s]["regime"]}
-        return x
-
-    for s in f15:
+    # ---- new setups, once per finished candle
+    rows, checked, sig_ms = [], 0, []
+    regimes = marks.setdefault("regimes", {})
+    btc_x = None
+    for tf, m in S.TIMEFRAMES.items():
+        bar_now = int(now_ts // (m * 60)) * m * 60 - m * 60             # start time of the newest finished candle
+        todo = [s for s in good if marks.get(f"{s}|{tf}", 0) < bar_now]
+        if not todo:
+            continue
         try:
-            regimes[s] = quant.classify(f15[s], extra.get(s, {}).get("f1h"))
-        except Exception:
-            regimes[s] = {"regime": "abnormal", "why": "classification failed"}
-    if can_buy:
-        order = sorted(f15, key=lambda s: -ranks[s])
-        for s in f15:
-            if s in held:
-                continue
-            allsig, ranked = quant.evaluate(s, build_x(s, False), stats, cfg, mcfg, qc)
-            cands[s] = (allsig, ranked)
-        # ---- stage 2: the most promising coins get 5-minute and 1-hour candles plus the order book
-        want = [s for s in order if s not in held][:qc["finalists"]]
-        for s, (allsig, ranked) in cands.items():
-            if ranked and s not in want:
-                want.append(s)
-        want = want[:qc["finalists"] + 3]
-        for s in want:
+            btc = bars(bsym, tf)
+        except Exception as e:
+            errors.append(f"{bsym} {tf}: {str(e)[:80]}")
+            continue
+        for s in todo:
             try:
-                extra[s] = {"f1h": quant.feats(market.bars(s, mode, interval=60)), "f5": quant.feats(market.bars(s, mode, interval=5))}
+                d = bars(s, tf)
+                last = int(d.index[-1].timestamp())
+                if last <= marks.get(f"{s}|{tf}", 0):
+                    continue
+                q0 = time.perf_counter()
+                sigs, reg, f = S.latest_signals(d, None if s == bsym else btc, tf)
+                sig_ms.append((time.perf_counter() - q0) * 1000)
             except Exception as e:
-                errors.append(f"{s} extra timeframes: {str(e)[:80]}")
-            try:
-                book_of[s] = market.depth(s)
-            except Exception:
-                pass
-            try:
-                regimes[s] = quant.classify(f15[s], extra.get(s, {}).get("f1h"))
-                cands[s] = quant.evaluate(s, build_x(s, True), stats, cfg, mcfg, qc)
-            except Exception as e:
-                errors.append(f"{s} evaluate: {str(e)[:80]}")
-
-    # ---- decisions
-    rows, passing = [], []
-    for s, (allsig, ranked) in cands.items():
-        scan["scanned"] += 1
-        for sg in allsig:
-            scan["signals"] += 1
-        if not ranked:
-            continue
-        primary = ranked[0]
-        take, why, dist = quant.decide(primary, prof, live)
-        if mreg["regime"] == "abnormal" or regimes[s]["regime"] == "abnormal":
-            take, why = False, why + [f"abnormal/unstable market ({regimes[s].get('why', mreg.get('why', ''))})"]
-        if mkt_ret_4h <= -3.0 and s != bsym:
-            take, why = False, why + [f"market is dumping ({bsym} {mkt_ret_4h:+.1f}% in 4h)"]
-        for r in why:
-            k = r.split(" below ")[0].split(" is ")[0][:60]
-            scan["reasons"][k] = scan["reasons"].get(k, 0) + 1
-            if "trading cost" in r:
-                scan["total_cost_blocked"] += 1
-        row = {"symbol": s, "strategy": primary["strategy"], "regime": primary["regime"], "quality": primary.get("quality_total", primary["quality"]),
-               "p": primary["p"], "p_n": primary["p_n"], "calibrated": primary["calibrated"], "ev_net_pct": primary["ev_net_pct"],
-               "stop_pct": primary["stop_pct"], "target_pct": primary["target_pct"], "cost_pct": primary["cost_pct"], "status": primary["status"],
-               "confluence": primary.get("confluence", []), "reasons": primary["reasons"], "take": take, "why_not": why, "distance": dist,
-               "signals": [x["strategy"] for x in allsig]}
-        rows.append(row)
-        for sg in allsig:
-            ok_s, why_s, _ = quant.decide(sg, prof, live)
-            quant.record(pending, s, sg, taken=False, why_not=why_s or ["passed"], now_ts=now_ts, qc=qc)
-        if take:
-            scan["passed"] += 1
-            passing.append((primary, row))
-
-    # ---- execute
-    bought = []
-    passing.sort(key=lambda pr: -pr[0]["ev_net_pct"])
-    for sg, row in passing:
-        if len(led.d["positions"]) >= mcfg["max_open_positions"] or risk.trade_limit_hit(cfg, led):
-            row["why_not"] = ["no free position slot or daily trade limit reached"]
-            row["take"] = False
-            continue
-        sym = sg["symbol"]
-        # correlated exposure
-        corr = _max_corr(frames, sym, list(led.d["positions"]))
-        if corr is not None and corr[0] > qc["corr_limit"]:
-            row["why_not"], row["take"] = [f"moves {corr[0]:.2f} like {corr[1]}, which you already hold"], False
-            continue
-        # 1-minute timing check: do not buy into a candle-by-candle drop
-        try:
-            m1 = market.bars(sym, mode, interval=1).tail(5)
-            if len(m1) >= 4 and float(m1["close"].iloc[-1]) < float(m1["close"].iloc[-4]) * 0.996:
-                row["why_not"], row["take"] = ["1-minute chart is still falling fast: waiting for it to steady"], False
+                if len(errors) < 8:
+                    errors.append(f"{s} {tf}: {type(e).__name__}: {str(e)[:80]}")
                 continue
-        except Exception:
-            pass
-        px_now = prices[sym]
-        usd, rej = quant.size_usd(equity, led.d["cash"] if not live else min(led.d["cash"], broker.cash() or led.d["cash"]), sg, prof, mcfg, min_order, sg["status"])
-        if not usd:
-            row["why_not"], row["take"] = [rej], False
-            continue
-        fill = broker.buy(sym, mode, usd)
-        if not fill:
-            notify.send(f"{mode}: BUY FAILED {sym}", "Order did not fill. Nothing was bought.")
-            errors.append(f"buy {sym}: order did not fill")
-            continue
-        px, qty = fill
-        stop = sg["stop"] * px / sg["price"]
-        tp = sg["target"] * px / sg["price"]
-        cost = qty * px * (1 + sim[0])
-        qty = qty * (1 - sim[1])
-        led.open(sym, qty, cost / qty, stop, tp, cost=cost)
-        led.d["positions"][sym].update({"strategy": sg["strategy"], "regime": sg["regime"], "variant": sg["variant"], "risk": px - stop,
-                                        "invalid_below": sg.get("invalid_below"), "horizon_h": sg["horizon_h"], "high": px,
-                                        "max_hold_hours": sg["horizon_h"] * 2, "p": sg["p"], "ev": sg["ev_net_pct"],
-                                        "why": f"{sg['strategy']} in {sg['regime']} market: " + "; ".join(sg["reasons"])})
-        led.d["trades_today"] = led.d.get("trades_today", 0) + 1
-        led.d["last_trade_ts"] = now_ts
-        prices[sym] = px
-        led.save()
-        log_trade({"time": iso(), "trading": trading, "mode": mode, "symbol": sym, "side": "buy", "qty": qty, "price": px,
-                   "usd": round(cost, 2), "pnl_usd": "", "reason": led.d["positions"][sym]["why"][:400]})
-        log_activity("buy", f"BOUGHT {sym} (${cost:.2f}) with the {sg['strategy']} strategy: {'; '.join(sg['reasons'])}. "
-                            f"Win chance {sg['p'] * 100:.0f}%, expected net {sg['ev_net_pct']:+.2f}%, stop {stop:,.6g}, target {tp:,.6g}.", symbol=sym, mode=mode)
-        notify.send(f"{mode}: BOUGHT {sym} (${cost:.2f})",
-                    f"{sg['strategy']} setup in a {sg['regime']} market.\n" + "\n".join("- " + r for r in sg["reasons"]) +
-                    f"\nWin chance {sg['p'] * 100:.0f}%, expected net {sg['ev_net_pct']:+.2f}% after costs.\nStop {stop:.6g}, target {tp:.6g}.")
-        row["bought"] = True
-        bought.append(sym)
-        equity = led.equity(prices)
+            marks[f"{s}|{tf}"] = last
+            checked += 1
+            fun["market_updates"] += 1
+            if tf == "1h":
+                regimes[s] = reg
+            if last < bar_now - m * 60:
+                continue                                                 # an old gap, not a fresh signal
+            c = cost_model(s)
+            if tf == "15m":
+                sigs += _older(s, d, f, reg, btc, micro.get(s), cfg, mcfg)
+            for g in sigs:
+                fun["setups_found"] += 1
+                entry = (lab.get("approved", {}).get(g["key"]) or {}).get("entry", "maker")
+                g.update(sym=s, cost=c, entry=entry, rt=S.round_trip(c, entry))
+                stage, why = _judge(g, f, spread_of(s), stats, lab, model, rk, live, micro.get(s))
+                rows.append((g, stage, why))
+    timing["signal_ms_p50"], timing["signal_ms_p95"], timing["signal_ms_p99"] = (round(float(np.percentile(sig_ms, q)), 2) if sig_ms else None for q in (50, 95, 99))
 
-    # mark the ones actually bought in the journal (every candidate was recorded above, taken or not)
-    for p in pending:
-        if p["t"] == now_ts and p["sym"] in bought and p["strategy"] == led.d["positions"].get(p["sym"], {}).get("strategy"):
-            p["taken"], p["why_not"] = True, []
+    if sig_ms:
+        marks["sig_timing"] = {k: timing[k] for k in ("signal_ms_p50", "signal_ms_p95", "signal_ms_p99")}
+    timing.update(marks.get("sig_timing") or {})
 
-    # ---- explain: write the live picture
-    rows.sort(key=lambda r: (not r.get("bought"), not r["take"], -r["ev_net_pct"]))
-    last_trade = led.d.get("last_trade_ts") or led.d.setdefault("quant_started", now_ts)
-    diag = quant.diagnose(scan, stats, last_trade, now_ts, qc, qc["profile"])
-    if diag["triggered"] and led.d.get("idle_alert_day") != today and not bought and can_buy:
-        led.d["idle_alert_day"] = today
-        notify.send(f"{mode}: no trades for {diag['idle_hours']}h - here is why", "\n".join("- " + x for x in diag["findings"]))
-    strat_rows = []
-    for name in quant.STRATEGIES:
-        ch = stats["champion"].get(name, "base")
-        status, sm = quant.validation_status(stats, name, ch, qc, live)
-        strat_rows.append({"strategy": name, "family": quant.STRATEGIES[name][0], "variant": ch, "status": status, **sm})
-    out = {"time": iso(t), "mode": mode, "profile": qc["profile"], "market": {"symbol": bsym, "regime": mreg["regime"], "why": mreg.get("why", ""),
-                                                                              "ret_4h_pct": round(mkt_ret_4h, 2)},
-           "halted": halted, "drawdown_pct": round(dd, 2), "scan": scan, "candidates": rows[:30], "strategies": strat_rows,
-           "diagnostic": diag, "missed_avoided": quant.missed_and_avoided(stats, 1.0, now_ts), "resolved_now": n_done,
-           "pending": len(pending), "events": stats["events"][-8:], "errors": errors[:8],
-           "regime_counts": _count([r["regime"] for r in regimes.values()])}
-    quant._save("quant_scan.json", out)
-    quant._save("quant_stats.json", stats)
-    quant._save("quant_pending.json", pending)
+    # ---- decide: best expected return first
+    acted = []
+    rows.sort(key=lambda r: -(r[0].get("ev") if r[0].get("ev") is not None else -99))
+    for g, stage, why in rows:
+        q0 = time.perf_counter()
+        s = g["sym"]
+        if not stage:
+            held = set(led.d["positions"]) | set(orders)
+            open_risk = sum(max(0.0, p["entry_price"] - p["stop"]) * p["qty"] for p in led.d["positions"].values()) + sum(o["usd"] * o["stop_pct"] / 100 for o in orders.values())
+            stop_pct = g["params"]["stop"] * g["atr"] / g["close"] * 100
+            usd, rej = size(equity, led.d["cash"] - sum(o["usd"] * 1.01 for o in orders.values()), stop_pct, g["rt"], rk,
+                            float(mcfg.get("min_order_usd", 10)), float(mcfg.get("max_position_pct", 50)))
+            twin = _twin(frames, s, held, rk["max_correlation"])
+            if block:
+                stage, why = "rejected_risk", block
+            elif s in held:
+                stage, why = "rejected_risk", "already holding or ordering this coin"
+            elif len(held) >= rk["max_positions"]:
+                stage, why = "rejected_risk", f"{rk['max_positions']} positions already open"
+            elif twin:
+                stage, why = "rejected_risk", twin
+            elif not usd:
+                stage, why = "rejected_exchange", rej
+            elif open_risk + usd * (stop_pct + g["rt"]) / 100 > equity * rk["max_open_risk_pct"] / 100:
+                stage, why = "rejected_risk", f"total open risk would pass {rk['max_open_risk_pct']:g}%"
+            else:
+                try:
+                    if _enter(g, usd, stop_pct, led, orders, broker, market, mode, trading, live, mcfg, now_ts, fun):
+                        acted.append(s)
+                        g["taken"] = True
+                    else:
+                        stage, why = "orders_rejected", "the exchange did not accept the order"
+                except Exception as e:
+                    stage, why = "orders_rejected", f"order error: {type(e).__name__}: {str(e)[:80]}"
+                    errors.append(f"{s}: {why}")
+            timing["decision_to_order_ms"] = round((time.perf_counter() - q0) * 1000, 2)
+        if stage:
+            fun[stage] += 1
+        g["stage"], g["no"] = stage or "taken", why or ""
+        pend.append({"key": g["key"], "sym": s, "tf": g["tf"], "bar": g["bar"], "atr": g["atr"], "params": g["params"], "entry": g["entry"], "cost": g["cost"], "regime": g["regime"],
+                     "taken": bool(g.get("taken")), "no": g["no"], "ev": g.get("ev"), "ml": g.get("ml"), "v": S.VERSION})
+        if g.get("x"):
+            research.append({"st": "seen", "bar": g["bar"], "sym": s, "key": g["key"], "stage": g["stage"], "x": g["x"]})
+    pend = pend[-4000:]
+    if research:
+        p_ = ROOT / "logs" / "research" / f"{today[:7]}.jsonl"
+        p_.parent.mkdir(parents=True, exist_ok=True)
+        with open(p_, "a") as fh:
+            fh.writelines(json.dumps(r, separators=(",", ":"), default=str) + "\n" for r in research)
 
-    top = rows[0] if rows else None
-    near = "; ".join(f"{r['symbol']} {r['strategy']} (EV {r['ev_net_pct']:+.2f}%)" for r in rows[:3]) or "none"
-    log_activity("scan", f"Scanned {scan['scanned']} of {total} coins ({scan['stale']} stale). Market: {mreg['regime']}. {scan['signals']} setups found, "
-                         f"{scan['passed']} passed. Best: {near}. Holding {', '.join(led.d['positions']) or 'nothing'}. Equity ${equity:.2f}."
-                         + (f" HALTED: {halted}" if halted else ""), mode=mode, equity=round(equity, 2), scanned=scan["scanned"], total=total)
-    for r in rows[:3]:
-        if r["take"] or r.get("bought"):
-            continue
-        log_activity("vote", f"{r['strategy']} on {r['symbol']}: quality {r['quality']:.2f}, win chance {r['p'] * 100:.0f}%, expected {r['ev_net_pct']:+.2f}% net. "
-                             f"Skipped: {'; '.join(r['why_not'][:2])[:200]}", symbol=r["symbol"], mode=mode, buys=0, need=1, held=False)
-    if diag["triggered"] and not bought:
-        log_activity("scan", "Idle check: " + " ".join(diag["findings"][:3])[:380], mode=mode)
+
+    # ---- explain
+    recent = marks.setdefault("latest", [])
+    recent[:0] = [{"t": now_ts, "sym": g["sym"], "strategy": g["strategy"], "tf": g["tf"], "regime": g["regime"], "ev": g.get("ev"), "status": g.get("status"), "ml": g.get("ml"), "cost_pct": round(g["rt"], 2),
+                   "stop_pct": round(g["params"]["stop"] * g["atr"] / g["close"] * 100, 2), "stage": g["stage"], "no": g["no"]} for g, *_ in rows[:40]]
+    del recent[60:]
+    for k in sorted(fun_all)[:-21]:
+        del fun_all[k]
+    strat = []
+    for key in _all_keys(stats):
+        st, exp, why = status_of(key, stats, lab)
+        strat.append({"key": key, "status": st, "expected": exp, "why": why, **cell_stats(stats["cells"].get(key) or {"n": 0})})
+    strat.sort(key=lambda r: ({"approved": 0, "testing": 1, "suspended": 2}[r["status"]], -(r.get("net_pct") if r.get("net_pct") is not None else -99)))
+    idle_h = (now_ts - (led.d.get("last_trade_ts") or now_ts)) / 3600
+    ap = [r["key"] for r in strat if r["status"] == "approved"]
+    timing["whole_check_ms"] = round((time.perf_counter() - t_start) * 1000)
+    timing["load_candles_ms"] = round(timing["load_candles_ms"])
+    out = {"v": 2, "time": iso(t), "mode": mode, "regime": regimes.get(bsym, "unknown"), "regime_counts": _count(regimes.get(s) for s in good if s in regimes), "coins": len(good), "bad": len(bad), "block": block,
+           "drawdown_pct": round(dd, 2), "epoch": {"start": led.d.get("epoch_start"), "equity": led.d.get("epoch_equity")}, "risk": rk, "fees": S.fees(mcfg), "funnel": fun, "funnel_days": fun_all, "latest": recent, "strategies": strat, "open_shadow": len(pend),
+           "shadow": _shadow_summary(stats, now_ts), "idle": _idle(idle_h, ap, block, fun, fun_all, lab, stats) if idle_h >= 4 else None, "orders": {s: {k: o[k] for k in ("limit", "usd", "key", "exp")} for s, o in orders.items()},
+           "timing": timing, "feed": live_h.get("connected", False), "errors": errors[:8]}
+    _save("quant_scan.json", out)
+    _save("shadow_stats.json", stats)
+    _save("shadow_pending.json", pend)
+    _save("shadow_marks.json", marks)
+    _save("funnel.json", fun_all)
+    if checked:
+        log_activity("scan", f"Checked {checked} finished candles on {len(good)} coins. Market: {out['regime'].replace('_', ' ')}. {len(rows)} setups found, {len(acted)} ordered. {len(pend)} shadow trades running. Equity ${equity:.2f}."
+                     + (f" No new buys: {block}." if block else "" if ap else " No strategy has proven itself yet, so the account is waiting."), mode=mode, equity=round(equity, 2), scanned=len(good), total=len(syms))
+    for g, *_ in rows[:3]:
+        if not g.get("taken"):
+            log_activity("vote", f"{g['strategy'].replace('_', ' ')} setup on the {g['tf']} chart. Shadow trade only: {g['no'][:180]}", symbol=g["sym"], mode=mode, buys=0, need=1, held=False, price=g["close"])
     for e in errors[:3]:
         log_activity("error", e[:200], mode=mode)
-    led.d["last_equity"] = led.equity(prices)
-    led.d["last_prices"] = prices
-    led.d["last_note"] = f"Quant scan: {scan['scanned']} coins, {scan['signals']} setups, {scan['passed']} passed. Market {mreg['regime']}." + (f" Bought {', '.join(bought)}." if bought else "")
+    led.d["last_equity"], led.d["last_prices"] = led.equity(prices), prices
+    led.d["last_note"] = (f"No new buys: {block}." if block else f"Watching {len(good)} coins. " + (f"Trading: {', '.join(ap)}." if ap else "No strategy has proven itself yet; testing in the shadow book."))
     led.save()
     return led
+
+
+def _judge(g, f, spread, stats, lab, model, rk, live, mic):
+    """Everything that can stop a setup before account risk is considered. Returns (stage, reason); ('', '') means go."""
+    st, exp, why = status_of(g["key"], stats, lab)
+    g["status"], g["ev"] = st, exp
+    g["x"] = {k: round(float(f[k].iloc[-1]), 3) for k in S.ML_FEATURES if f[k].iloc[-1] == f[k].iloc[-1]} if not g["key"].startswith("old_") else None
+    if spread > rk["max_spread_pct"]:
+        return "rejected_data", f"spread is {spread:.2f}% (limit {rk['max_spread_pct']}%): too thin to trade"
+    dv = float(f["dollar_vol"].iloc[-1]) * (1440 / S.TIMEFRAMES[g["tf"]])
+    if dv < 250000:
+        return "rejected_data", f"only ${dv:,.0f} traded a day: too thin to trade"
+    if g["regime"] == "shock":
+        return "rejected_data", "abnormal price spike"
+    if st != "approved":
+        return "rejected_strategy", why
+    if live and not live_ready(g["key"], stats):
+        return "rejected_strategy", f"real money needs {LIVE['n']} shadow trades over {LIVE['days']} days first"
+    by = (lab.get("approved", {}).get(g["key"]) or {}).get("by_regime", {}).get(g["regime"])
+    if by and by["trades"] >= 30 and by["net_pct"] < 0:
+        return "rejected_strategy", f"loses money in a {g['regime'].replace('_', ' ')} market"
+    if model:
+        try:
+            g["ml"] = round(ml_probability(model, f, g["strategy"]), 3)
+        except Exception as e:
+            return "rejected_ml", f"model returned an invalid prediction ({type(e).__name__})"
+        if g["ml"] < model["cut"]:
+            return "rejected_ml", f"model gives {g['ml'] * 100:.0f}%, needs {model['cut'] * 100:.0f}%"
+    extra = max(0.0, g["rt"] - (lab.get("costs_pct") or {}).get("round_trip_maker_entry", g["rt"]))      # this coin is dearer than the lab assumed
+    g["ev"] = round((exp or 0) - extra, 3)
+    if g["ev"] <= 0.05:
+        return "rejected_costs", f"expected {g['ev']:+.2f}% after costs, needs more than +0.05%"
+    return "", ""
+
+
+def _older(s, d, f, reg, btc, mic, cfg, mcfg):
+    """The 12 strategies from the previous version, still followed in the shadow book for comparison."""
+    x = {"f15": quant.feats(d.tail(300)), "price": float(d["close"].iloc[-1]), "f1h": None, "f5": None, "btc": quant.feats(btc.tail(300)), "regime": "range" if reg in ("range", "compression") else "bull_trend",
+         "book": {"imbalance": (1 + mic["imbalance_10"]) / max(1e-6, 1 - mic["imbalance_10"]), "spread_pct": mic["spread_pct"]} if mic else None}
+    out, a = [], float(f["atr"].iloc[-1])
+    for name, fn in quant.FUNCS.items():
+        try:
+            g = fn(x)
+        except Exception:
+            g = None
+        if g and a > 0:
+            _, k, rr, hrs = quant.STRATEGIES[name]
+            out.append({"key": f"old_{name}|15m|0", "strategy": "old " + name, "tf": "15m", "variant": 0, "params": {"stop": k, "rr": rr, "trail": None, "bars": int(hrs * 4)}, "regime": reg, "atr": a,
+                        "close": x["price"], "bar": int(d.index[-1].timestamp())})
+    return out
+
+
+def _enter(g, usd, stop_pct, led, orders, broker, market, mode, trading, live, mcfg, now_ts, fun):
+    s = g["sym"]
+    fun["orders_submitted"] += 1
+    keep = {k: g[k] for k in ("key", "strategy", "tf", "regime", "params", "atr", "ev")}
+    if g["entry"] == "maker":
+        life = 3 * S.TIMEFRAMES[g["tf"]] * 60
+        q = market.quote(s) if hasattr(market, "quote") else None
+        lim = min(g["close"], q[0]) if q else g["close"]                  # never above the best bid, so it rests instead of crossing
+        txid = None
+        if live:
+            txid = broker.place_limit(s, usd, lim, life)
+            if not txid:
+                return False
+        orders[s] = {**keep, "limit": lim, "usd": usd, "stop_pct": stop_pct, "t": now_ts, "exp": now_ts + life, "txid": txid}
+        led.save()
+        log_activity("scan", f"ORDER: buy {s} at {lim:,.6g} (${usd:.2f}), {g['strategy'].replace('_', ' ')} on the {g['tf']} chart. Waits up to {life / 3600:g}h to fill.", symbol=s, mode=mode)
+        return True
+    r = broker.buy(s, mode, usd)
+    if not r:
+        return False
+    px, qty = r
+    if not live:
+        eff = px * (1 + float(mcfg["slip_pct"] if "slip_pct" in mcfg else S.DEFAULT_SLIP_PCT) / 100) * (1 + S.fees(mcfg)[1] / 100)
+        px, qty = eff, usd / eff
+    _opened(s, keep, px, qty, led, mode, trading, now_ts, fun, "market order", ref=px if live else r[0])
+    return True
+
+
+def _opened(s, o, eff, qty, led, mode, trading, now_ts, fun, how, ref):
+    """Book a filled buy. eff = price including fees (what we really paid), ref = the fill price stops are measured from."""
+    p = o["params"]
+    stop, target = S.plan(ref, o["atr"], p)
+    led.open(s, qty, eff, stop, target, cost=qty * eff)
+    why = f"{o['strategy'].replace('_', ' ')} on the {o['tf']} chart, {o['regime'].replace('_', ' ')} market ({how})"
+    led.d["positions"][s].update(params=p, atr=o["atr"], high=ref, max_hold_hours=p["bars"] * S.TIMEFRAMES[o["tf"]] / 60, strategy=o["strategy"], key=o["key"], regime=o["regime"], why=why, ref=ref)
+    led.d["trades_today"] = led.d.get("trades_today", 0) + 1
+    led.d["last_trade_ts"] = now_ts
+    led.save()
+    fun["orders_filled"] += 1
+    log_trade({"time": iso(), "trading": trading, "mode": mode, "symbol": s, "side": "buy", "qty": qty, "price": ref, "usd": round(qty * eff, 2), "pnl_usd": "", "reason": why})
+    txt = f"Stop {stop:,.6g}, " + (f"target {target:,.6g}" if target else "trailing exit, no fixed target") + f", expected {o['ev']:+.2f}% after costs."
+    log_activity("buy", f"BOUGHT {s} (${qty * eff:.2f}): {why}. {txt}", symbol=s, mode=mode)
+    notify.send(f"{mode}: BOUGHT {s} (${qty * eff:.2f})", f"{why}\n{txt}")
+
+
+def _manage_order(s, o, orders, led, broker, market, mode, trading, live, mcfg, now_ts, fun, halt, allow_new):
+    """Has it filled, expired, or should it be pulled? An order is never assumed filled."""
+    over = now_ts >= o["exp"] or bool(halt) or not allow_new
+    if live:
+        st, eff, qty = broker.limit_status(s, o["txid"])
+        if st == "open" and over:
+            broker.cancel(o["txid"])
+            st, eff, qty = broker.limit_status(s, o["txid"])               # it may have filled while we were cancelling
+        if st == "open":
+            return
+        orders.pop(s)
+        if qty > 0:
+            _opened(s, o, eff, qty, led, mode, trading, now_ts, fun, "resting order", ref=o["limit"])
+        else:
+            fun["orders_expired"] += 1
+        led.save()
+        return
+    m1 = market.bars(s, mode, interval=1)
+    m1 = m1[(m1.index >= pd.Timestamp(o["t"], unit="s", tz="UTC").ceil("min")) & (m1.index < pd.Timestamp(o["exp"], unit="s", tz="UTC"))]
+    if len(m1) and float(m1["low"].min()) < o["limit"] * 0.9998:            # same trade-through rule as the lab
+        orders.pop(s)
+        eff = o["limit"] * (1 + S.fees(mcfg)[0] / 100)
+        _opened(s, o, eff, o["usd"] / eff, led, mode, trading, now_ts, fun, "resting order", ref=o["limit"])
+    elif over:
+        orders.pop(s)
+        fun["orders_expired"] += 1
+        led.save()
+        log_activity("scan", f"{s}: buy order at {o['limit']:,.6g} cancelled, the price never came to it.", symbol=s, mode=mode)
+
+
+def _twin(frames, s, held, limit):
+    a = frames.get((s, "15m"))
+    for h in held:
+        b = frames.get((h, "15m"))
+        if a is None or b is None or h == s:
+            continue
+        j = pd.concat([a["close"].pct_change().tail(96), b["close"].pct_change().tail(96)], axis=1, join="inner").dropna()
+        if len(j) > 30 and j.corr().iloc[0, 1] > limit:
+            return f"moves almost exactly like {h}, which is already open"
+    return ""
+
+
+def _all_keys(stats):
+    return list(dict.fromkeys([f"{n}|{tf}|{k}" for n, sp in S.STRATEGIES.items() for tf in S.TIMEFRAMES for k in range(len(sp["params"]))] + list(stats["cells"])))
 
 
 def _count(xs):
@@ -320,38 +556,26 @@ def _count(xs):
     return out
 
 
-def _max_corr(frames, sym, others):
-    if sym not in frames:
-        return None
-    mine = frames[sym]["close"].pct_change().dropna().tail(80)
-    best = None
-    for o in others:
-        if o == sym or o not in frames:
-            continue
-        j = pd.concat([mine, frames[o]["close"].pct_change().dropna().tail(80)], axis=1, join="inner").dropna()
-        if len(j) >= 30:
-            c = float(j.iloc[:, 0].corr(j.iloc[:, 1]))
-            if c == c and (best is None or c > best[0]):
-                best = (c, o)
-    return best
+def _shadow_summary(stats, now_ts):
+    r = [x for x in stats["recent"] if x["t"] > now_ts - 86400]
+    miss = sorted((x for x in r if x["net"] > 0 and not x["taken"]), key=lambda x: -x["net"])[:5]
+    return {"last_24h": len(r), "wins": sum(x["net"] > 0 for x in r), "avg_net_pct": round(sum(x["net"] for x in r) / len(r), 3) if r else None, "total": sum(c["n"] for c in stats["cells"].values()), "best_missed": miss, "newest": stats["recent"][-12:][::-1]}
 
 
-def _partial(mode, trading, led, broker, sym, price, frac, why, sim):
-    pos = led.d["positions"][sym]
-    qty = pos["qty"] * frac
-    try:
-        res = broker.sell(sym, qty)
-    except Exception as e:
-        notify.send(f"{mode}: PARTIAL SELL ERROR {sym}", f"{type(e).__name__}: {e}")
-        return False
-    if not res or res == "missing":
-        return False
-    fill, q = res
-    net = fill * (1 - sim[0]) * (1 - sim[2])
-    pnl = led.reduce(sym, q, net)
-    led.save()
-    log_trade({"time": iso(), "trading": trading, "mode": mode, "symbol": sym, "side": "sell", "qty": q, "price": fill,
-               "usd": round(q * net, 2), "pnl_usd": round(pnl, 2), "reason": "partial: " + why})
-    log_activity("sell", f"SOLD HALF of {sym} at {fill:,.6g}: {why} ({pnl:+.2f} USD)", symbol=sym, mode=mode)
-    notify.send(f"{mode}: took profit on half of {sym} ({pnl:+.2f})", why)
-    return True
+def _idle(h, approved, block, fun, days, lab, stats):
+    past = [d["setups_found"] for k, d in sorted(days.items())[:-1]][-7:]
+    out = [f"The bot is working: it checked {fun['market_updates']} candles and found {fun['setups_found']} setups today" + (f" (usual day: {sum(past) / len(past):.0f})." if past else ".")]
+    if block:
+        out.append(f"New buys are blocked: {block}.")
+    if not lab:
+        out.append("The strategies have not been tested on history yet. Press Run backtest below, or wait: it starts by itself.")
+    elif not approved:
+        out.append("No strategy has shown a profit after Kraken's fees, in the lab or the shadow book. Not trading is currently the better result.")
+    else:
+        top = sorted(((k, v) for k, v in fun.items() if k.startswith("rejected_") and v), key=lambda x: -x[1])[:2]
+        out.append("Main reasons setups were skipped: " + ", ".join(f"{k[9:]} ({v})" for k, v in top) + ".")
+    c = [cell_stats(x) for x in stats["cells"].values()]
+    n = sum(x["n"] for x in c)
+    if n >= 50:
+        out.append(f"If it had taken all {n} shadow trades, the average would be {sum(x['net_pct'] * x['n'] for x in c if x['n']) / n:+.2f}% each after costs.")
+    return {"hours": round(h, 1), "findings": out}
