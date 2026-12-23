@@ -8,17 +8,17 @@
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 1,
-  "last_agent_run": "2026-12-23T03:11:43+00:00",
+  "last_agent_run": "2026-12-23T03:20:59+00:00",
   "last_equity": 89.10034112999011,
   "last_prices": {
-    "BTC/USD": 47144.7
+    "BTC/USD": 47080.8
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47144.7
+    "last": 47080.8
   },
-  "last_note": "liquidate_now is on: everything sold.",
+  "last_note": "Watching 185 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -97,7 +97,30 @@
   "peak_equity": 89.10034112999011,
   "last_trade_ts": 1797991628.160277,
   "idle_alert_day": "2026-12-23",
-  "orders": {},
+  "orders": {
+    "SUSHI/USD": {
+      "key": "volatility_breakout|4h|1",
+      "strategy": "volatility_breakout",
+      "tf": "4h",
+      "regime": "bear_weak",
+      "params": {
+        "sq": 0.2,
+        "stop": 2.0,
+        "rr": 3.0,
+        "trail": null,
+        "bars": 48
+      },
+      "atr": 0.0028804138869908064,
+      "ev": -0.745,
+      "explore": true,
+      "limit": 0.1285,
+      "usd": 10.0,
+      "stop_pct": 4.424598904747782,
+      "t": 1797996059.838978,
+      "exp": 1798039259.838978,
+      "txid": null
+    }
+  },
   "risk_epoch": "2.0",
   "epoch_start": "2026-12-23T02:07:08+00:00",
   "epoch_equity": 89.10034112999011,

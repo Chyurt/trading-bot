@@ -1,16 +1,16 @@
 # Trading bot status
 
-- **Updated:** 2026-12-23T03:18:43+00:00 UTC
+- **Updated:** 2026-12-23T03:27:34+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
-- **State:** SELLING EVERYTHING, then idle (liquidate_now is on)
+- **State:** running
 - **Votes needed to buy:** 50% of the 11 agents on the committee
 
 ## Accounts
 
 | Mode | Put in | Value now | Profit/loss | Bot % | Just holding % |
 |---|---|---|---|---|---|
-| crypto | $100.00 | $89.10 | -10.90 | -10.9% | +0.8% (BTC/USD) |
+| crypto | $100.00 | $89.10 | -10.90 | -10.9% | +0.7% (BTC/USD) |
 
 ## Open positions
 
@@ -18,7 +18,7 @@ None right now.
 
 ## Latest notes
 
-- crypto: liquidate_now is on: everything sold.
+- crypto: Watching 185 coins. Active practice: trading unproven strategies in small amounts.
 
 ## Recent trades
 

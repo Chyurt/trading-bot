@@ -1,10 +1,10 @@
 {
-  "time": "2026-12-23T03:18:43+00:00",
+  "time": "2026-12-23T03:27:34+00:00",
   "version": "3.0",
   "ok": true,
   "trading": "paper",
   "mode": "crypto",
-  "paused": true,
-  "liquidating": true,
+  "paused": false,
+  "liquidating": false,
   "errors": []
 }
