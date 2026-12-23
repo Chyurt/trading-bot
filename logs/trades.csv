@@ -67,3 +67,4 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-23T15:46:30+00:00,paper,crypto,ZIG/USD,sell,370.6795445682843,0.02623,9.64,-0.36,stop-loss
 2026-12-23T16:12:06+00:00,paper,crypto,SKY/USD,sell,232.33401825401916,0.04431,10.21,0.21,take-profit
 2026-12-23T16:35:16+00:00,paper,crypto,CAP/USD,buy,108.65937342444023,0.09166406034428236,10.0,,"mean reversion on the 15m chart, range market (resting order); practice trade, strategy not proven"
+2026-12-23T16:39:31+00:00,paper,crypto,ASTER/USD,sell,24.563873341594654,0.40074,9.76,-0.24,stop-loss

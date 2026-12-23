@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 17.5558037418308,
+  "cash": 27.315898043523113,
   "positions": {
     "BASED/USD": {
       "qty": 165.97499354357277,
@@ -101,30 +101,6 @@
       "explore": true,
       "low": 0.1793
     },
-    "ASTER/USD": {
-      "qty": 24.563873341594654,
-      "entry_price": 0.40710192,
-      "stop": 0.40102363115267253,
-      "take_profit": 0.4166209221183187,
-      "opened": "2026-12-23T14:57:14+00:00",
-      "params": {
-        "trend": 2.5,
-        "stop": 2.0,
-        "rr": 2.5,
-        "trail": null,
-        "bars": 36
-      },
-      "atr": 0.0022281844236637315,
-      "high": 0.40599,
-      "max_hold_hours": 9.0,
-      "strategy": "momentum_pullback",
-      "key": "momentum_pullback|15m|1",
-      "regime": "bull_strong",
-      "why": "momentum pullback on the 15m chart, bull strong market (resting order); practice trade, strategy not proven",
-      "ref": 0.40548,
-      "explore": true,
-      "low": 0.40174
-    },
     "SYRUP/USD": {
       "qty": 154.37320772705831,
       "entry_price": 0.06477807999999999,
@@ -172,30 +148,30 @@
       "why": "mean reversion on the 15m chart, range market (resting order); practice trade, strategy not proven",
       "ref": 0.09166406034428236,
       "explore": true,
-      "low": 0.09203071658565949
+      "low": 0.089936
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 21,
-  "last_agent_run": "2026-12-23T16:35:05+00:00",
-  "last_equity": 87.0597363991246,
+  "last_agent_run": "2026-12-23T16:39:29+00:00",
+  "last_equity": 86.84231973678152,
   "last_prices": {
-    "MON/USD": 0.00844,
-    "SYRUP/USD": 0.06433,
-    "BTC/USD": 46797.6,
-    "STX/USD": 0.1802,
+    "ASTER/USD": 0.40074,
+    "CAP/USD": 0.089936,
     "BASED/USD": 0.06065,
-    "ASTER/USD": 0.40195,
-    "SHX/USD": 0.002732,
-    "CAP/USD": 0.091021
+    "SYRUP/USD": 0.06436,
+    "STX/USD": 0.1803,
+    "SHX/USD": 0.002733,
+    "BTC/USD": 46808.2,
+    "MON/USD": 0.00844
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46797.6
+    "last": 46808.2
   },
-  "last_note": "Watching 168 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 169 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -311,19 +287,34 @@
       "pnl": 0.2073,
       "why": "take-profit",
       "seen": true
+    },
+    {
+      "t": 1798043969.539773,
+      "sym": "ASTER/USD",
+      "strategy": "momentum_pullback",
+      "pnl": -0.2399,
+      "why": "stop-loss",
+      "seen": true
     }
   ],
   "block_alert": "2026-12-23daily loss l",
   "fee_days": {
     "2026-12-23": {
       "maker": 0.03984,
-      "taker": 0.08236,
+      "taker": 0.16111,
       "maker_usd": 9.96,
-      "taker_usd": 10.29
+      "taker_usd": 20.13
     }
   },
   "loss_run": {
-    "mean_reversion": 0
+    "mean_reversion": 0,
+    "momentum_pullback": 1
   },
-  "daily_reset": "2026-12-23 11:15"
+  "daily_reset": "2026-12-23 11:15",
+  "cool": {
+    "ASTER/USD": {
+      "until": 1798065569.539773,
+      "after": 1798043969.539773
+    }
+  }
 }
