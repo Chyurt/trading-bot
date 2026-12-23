@@ -158,21 +158,21 @@
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 28,
-  "last_agent_run": "2026-12-23T23:38:32+00:00",
-  "last_equity": 86.02932541510924,
+  "last_agent_run": "2026-12-23T23:44:32+00:00",
+  "last_equity": 86.0483352606209,
   "last_prices": {
-    "MON/USD": 0.00838,
+    "TAO/USD": 167.8688,
+    "KAS/USD": 0.02272,
+    "WLD/USD": 0.2569,
+    "MON/USD": 0.00837,
     "CT/USD": 0.1531,
-    "LTC/USD": 42.3,
-    "KAS/USD": 0.02269,
-    "WLD/USD": 0.2567,
-    "BTC/USD": 46990.4,
-    "TAO/USD": 167.9809
+    "LTC/USD": 42.37,
+    "BTC/USD": 46995.5
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46990.4
+    "last": 46995.5
   },
   "last_note": "Watching 155 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
