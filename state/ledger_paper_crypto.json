@@ -91,7 +91,7 @@
         "bars": 24
       },
       "atr": 0.0008313057282145831,
-      "high": 0.1804,
+      "high": 0.1807,
       "max_hold_hours": 6.0,
       "strategy": "mean_reversion",
       "key": "mean_reversion|15m|0",
@@ -140,7 +140,7 @@
         "bars": 48
       },
       "atr": 0.0027299513936128433,
-      "high": 0.2577,
+      "high": 0.2589,
       "max_hold_hours": 12.0,
       "strategy": "momentum_breakout",
       "key": "momentum_breakout|15m|1",
@@ -165,7 +165,7 @@
         "bars": 48
       },
       "atr": 1.1203745504622178,
-      "high": 164.7317,
+      "high": 165.0327,
       "max_hold_hours": 12.0,
       "strategy": "momentum_breakout",
       "key": "momentum_breakout|15m|1",
@@ -179,24 +179,24 @@
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 23,
-  "last_agent_run": "2026-12-23T17:04:00+00:00",
-  "last_equity": 86.44457574453288,
+  "last_agent_run": "2026-12-23T17:10:00+00:00",
+  "last_equity": 86.5460070522532,
   "last_prices": {
-    "WLD/USD": 0.2566,
-    "BTC/USD": 46741.4,
-    "STX/USD": 0.1804,
-    "TAO/USD": 164.7317,
+    "STX/USD": 0.1807,
+    "MON/USD": 0.00841,
+    "BTC/USD": 46835.6,
     "BASED/USD": 0.06065,
-    "SYRUP/USD": 0.06404,
     "SHX/USD": 0.002712,
-    "MON/USD": 0.00839
+    "SYRUP/USD": 0.06417,
+    "TAO/USD": 165.0327,
+    "WLD/USD": 0.2572
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46741.4
+    "last": 46835.6
   },
-  "last_note": "Watching 161 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 162 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
