@@ -221,6 +221,56 @@ class KrakenBroker:
             return None
         return self._fill("buy", symbol, self._place("buy", p, vol), rate)
 
+    # ---------- resting (maker) orders ----------
+    def place_limit(self, symbol, usd, price, expire_s):
+        """Post-only buy order that expires by itself. Returns the order id, or None if it is below Kraken's minimum."""
+        p = self.pair(symbol)
+        rate = self.rate(symbol)
+        px = round(price * rate, int(p["pair_decimals"]))
+        dec = int(p["lot_decimals"])
+        vol = math.floor(usd * rate / px * 10 ** dec) / 10 ** dec
+        if vol < float(p.get("ordermin", 0)) or vol * px < float(p.get("costmin", 0) or 0):
+            return None
+        ref = int(time.time()) % 2_000_000_000
+        data = {"pair": p["key"], "type": "buy", "ordertype": "limit", "price": f"{px:.{int(p['pair_decimals'])}f}",
+                "volume": f"{vol:.{dec}f}", "oflags": "post", "expiretm": f"+{int(expire_s)}", "userref": str(ref)}
+        try:
+            return self._private("AddOrder", data, retries=1)["txid"][0]
+        except KrakenError as e:
+            if "Post only" in str(e):
+                return None
+            raise
+        except Exception:                       # no answer: look for the order before assuming anything
+            time.sleep(3)
+            for ep, key in (("OpenOrders", "open"), ("ClosedOrders", "closed")):
+                found = self._private(ep, {"userref": str(ref)}).get(key)
+                if found:
+                    return next(iter(found))
+            raise
+
+    def limit_status(self, symbol, txid):
+        """('open' | 'done', effective price in USD incl. fee, quantity filled so far)."""
+        info = self._private("QueryOrders", {"txid": txid})[txid]
+        vol = float(info.get("vol_exec") or 0)
+        px = (float(info["cost"]) + float(info.get("fee") or 0)) / vol / self.rate(symbol) if vol > 0 else 0.0
+        return ("open" if info["status"] in ("open", "pending") else "done"), px, vol
+
+    def cancel(self, txid):
+        try:
+            self._private("CancelOrder", {"txid": txid}, retries=1)
+        except KrakenError as e:
+            if "Unknown order" not in str(e):
+                raise
+
+    def fee_tier(self, symbol="BTC/USD"):
+        """Your account's real (maker %, taker %)."""
+        p = self.pair(symbol)
+        r = self._private("TradeVolume", {"pair": p["key"]})
+        tk, mk = r.get("fees") or {}, r.get("fees_maker") or {}
+        t = next(iter(tk.values())) if tk else {}
+        m = next(iter(mk.values())) if mk else t
+        return float(m["fee"]), float(t["fee"])
+
     def sell(self, symbol, qty):
         """Sell up to qty. Returns (effective_price_in_usd, qty_sold), None on failure, or "missing"."""
         p = self.pair(symbol)
