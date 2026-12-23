@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-23T14:45:45+00:00 UTC
+- **Updated:** 2026-12-23T14:46:40+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -10,7 +10,7 @@
 
 | Mode | Put in | Value now | Profit/loss | Bot % | Just holding % |
 |---|---|---|---|---|---|
-| crypto | $100.00 | $87.35 | -12.65 | -12.6% | -0.6% (BTC/USD) |
+| crypto | $100.00 | $87.31 | -12.69 | -12.7% | -0.5% (BTC/USD) |
 
 ## Open positions
 
@@ -19,6 +19,7 @@
 - **MON/USD** (crypto): 1159.51 bought at 0.01, stop 0.008134, target 0.009959
 - **SHX/USD** (crypto): 3628.47 bought at 0.00, stop 0.002711, target 0.002786
 - **STX/USD** (crypto): 55.7368 bought at 0.18, stop 0.1766, target 0.1812
+- **ZIG/USD** (crypto): 370.68 bought at 0.03, stop 0.0263, no fixed target
 
 ## Latest notes
 
@@ -28,6 +29,7 @@
 
 | Time | Mode | Symbol | Side | USD | P/L | Why |
 |---|---|---|---|---|---|---|
+| 2026-12-23T14:46 | crypto | ZIG/USD | buy | 10.0 |  | volatility breakout on the 15m chart, range market (resting  |
 | 2026-12-23T14:35 | crypto | XPL/USD | sell | 9.85 | -0.15 | stop-loss |
 | 2026-12-23T14:34 | crypto | BTC/USD | sell | 9.92 | -0.22 | stop-loss |
 | 2026-12-23T14:20 | crypto | STX/USD | buy | 10.0 |  | mean reversion on the 15m chart, range market (resting order |
@@ -35,7 +37,6 @@
 | 2026-12-23T13:57 | crypto | SHX/USD | buy | 10.0 |  | mean reversion on the 15m chart, range market (resting order |
 | 2026-12-23T13:39 | crypto | EURC/USD | sell | 15.73 | -0.22 | stop-loss |
 | 2026-12-23T13:36 | crypto | PAXG/USD | sell | 13.83 | -0.23 | stop-loss |
-| 2026-12-23T13:04 | crypto | MON/USD | buy | 10.0 |  | momentum breakout on the 1h chart, range market (resting ord |
 
 Full history: `logs/trades.csv` (trades) and `logs/decisions.jsonl` (every agent vote and reason).
 Help: see `QUICK_REFERENCE.md`.
