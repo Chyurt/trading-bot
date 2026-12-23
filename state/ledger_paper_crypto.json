@@ -101,20 +101,19 @@
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 12,
-  "last_agent_run": "2026-12-23T12:31:24+00:00",
-  "last_equity": 88.44503920545817,
+  "last_agent_run": "2026-12-23T12:37:24+00:00",
+  "last_equity": 88.45951086569659,
   "last_prices": {
-    "BTC/USD": 47331.9,
-    "XPL/USD": 0.02409,
-    "EURC/USD": 1.06747,
-    "PAXG/USD": 3576.19,
+    "XPL/USD": 0.02414,
+    "PAXG/USD": 3574.46,
     "BASED/USD": 0.06022,
-    "MON/USD": 0.00869
+    "EURC/USD": 1.06749,
+    "BTC/USD": 47306.7
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47331.9
+    "last": 47306.7
   },
   "last_note": "Watching 175 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
