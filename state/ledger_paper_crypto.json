@@ -123,7 +123,7 @@
       "why": "momentum pullback on the 15m chart, bull strong market (resting order); practice trade, strategy not proven",
       "ref": 0.40548,
       "explore": true,
-      "low": 0.40228
+      "low": 0.40203
     },
     "SYRUP/USD": {
       "qty": 154.37320772705831,
@@ -153,23 +153,23 @@
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 20,
-  "last_agent_run": "2026-12-23T16:24:05+00:00",
-  "last_equity": 87.28256260584307,
+  "last_agent_run": "2026-12-23T16:30:05+00:00",
+  "last_equity": 87.28859594050816,
   "last_prices": {
-    "BTC/USD": 46761.3,
-    "SHX/USD": 0.002748,
-    "SYRUP/USD": 0.06443,
-    "STX/USD": 0.1802,
+    "MON/USD": 0.00847,
     "BASED/USD": 0.06077,
-    "ASTER/USD": 0.40228,
-    "MON/USD": 0.00845
+    "STX/USD": 0.1802,
+    "ASTER/USD": 0.40221,
+    "BTC/USD": 46788.1,
+    "SYRUP/USD": 0.06433,
+    "SHX/USD": 0.002748
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46761.3
+    "last": 46788.1
   },
-  "last_note": "Watching 169 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 170 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -248,7 +248,52 @@
   "peak_equity": 89.2018705779019,
   "last_trade_ts": 1798040430.806335,
   "idle_alert_day": "2026-12-23",
-  "orders": {},
+  "orders": {
+    "CAP/USD": {
+      "key": "mean_reversion|15m|0",
+      "strategy": "mean_reversion",
+      "tf": "15m",
+      "regime": "range",
+      "params": {
+        "z": -2.0,
+        "stop": 2.5,
+        "rr": 1.2,
+        "trail": null,
+        "bars": 24
+      },
+      "atr": 0.0008038793114352807,
+      "ev": -1.287,
+      "explore": true,
+      "limit": 0.09166406034428236,
+      "usd": 10.0,
+      "stop_pct": 2.1828886652925097,
+      "t": 1798043405.316197,
+      "exp": 1798048805.316197,
+      "txid": null
+    },
+    "LIGHTER/USD": {
+      "key": "momentum_breakout|15m|1",
+      "strategy": "momentum_breakout",
+      "tf": "15m",
+      "regime": "range",
+      "params": {
+        "rvol": 2.5,
+        "stop": 2.5,
+        "rr": 3.0,
+        "trail": null,
+        "bars": 48
+      },
+      "atr": 0.01798124890198701,
+      "ev": -1.478,
+      "explore": true,
+      "limit": 2.2850093755490066,
+      "usd": 10.0,
+      "stop_pct": 1.9595955647326735,
+      "t": 1798043405.316197,
+      "exp": 1798048805.316197,
+      "txid": null
+    }
+  },
   "risk_epoch": "2.0",
   "epoch_start": "2026-12-23T02:07:08+00:00",
   "epoch_equity": 89.10034112999011,
