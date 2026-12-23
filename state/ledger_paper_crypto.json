@@ -101,21 +101,21 @@
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 9,
-  "last_agent_run": "2026-12-23T11:15:49+00:00",
-  "last_equity": 88.17343757641439,
+  "last_agent_run": "2026-12-23T11:21:48+00:00",
+  "last_equity": 88.18544719287864,
   "last_prices": {
+    "EURC/USD": 1.06825,
+    "MON/USD": 0.00834,
+    "BTC/USD": 47160.8,
     "XPL/USD": 0.02388,
-    "BTC/USD": 47142.2,
-    "XRP/USD": 0.76582,
-    "EURC/USD": 1.0685,
-    "MON/USD": 0.00833
+    "XRP/USD": 0.76609
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47142.2
+    "last": 47160.8
   },
-  "last_note": "Watching 171 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 167 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -215,28 +215,6 @@
       "stop_pct": 4.424598904747782,
       "t": 1797996059.838978,
       "exp": 1798039259.838978,
-      "txid": null
-    },
-    "JASMY/USD": {
-      "key": "momentum_breakout|15m|1",
-      "strategy": "momentum_breakout",
-      "tf": "15m",
-      "regime": "bull_strong",
-      "params": {
-        "rvol": 2.5,
-        "stop": 2.5,
-        "rr": 3.0,
-        "trail": null,
-        "bars": 48
-      },
-      "atr": 4.835152624775114e-06,
-      "ev": -1.437,
-      "explore": true,
-      "limit": 0.00272,
-      "usd": 11.95,
-      "stop_pct": 0.44359198392432236,
-      "t": 1798021858.819839,
-      "exp": 1798024558.819839,
       "txid": null
     },
     "PAXG/USD": {
