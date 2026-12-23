@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-23T13:04:51+00:00 UTC
+- **Updated:** 2026-12-23T13:10:19+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -10,11 +10,11 @@
 
 | Mode | Put in | Value now | Profit/loss | Bot % | Just holding % |
 |---|---|---|---|---|---|
-| crypto | $100.00 | $88.62 | -11.38 | -11.4% | +1.0% (BTC/USD) |
+| crypto | $100.00 | $88.71 | -11.29 | -11.3% | +1.1% (BTC/USD) |
 
 ## Open positions
 
-- **XPL/USD** (crypto): 418.67 bought at 0.02, stop 0.02367, no fixed target
+- **XPL/USD** (crypto): 418.67 bought at 0.02, stop 0.02375, no fixed target
 - **EURC/USD** (crypto): 14.8674 bought at 1.07, stop 1.067, no fixed target
 - **PAXG/USD** (crypto): 0.00390705 bought at 3598.63, stop 3573, no fixed target
 - **BASED/USD** (crypto): 165.975 bought at 0.06, stop 0.05868, target 0.06161
@@ -23,7 +23,7 @@
 
 ## Latest notes
 
-- crypto: Watching 162 coins. Active practice: trading unproven strategies in small amounts.
+- crypto: Watching 167 coins. Active practice: trading unproven strategies in small amounts.
 
 ## Recent trades
 
