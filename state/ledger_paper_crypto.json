@@ -156,23 +156,23 @@
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 24,
-  "last_agent_run": "2026-12-23T18:59:20+00:00",
-  "last_equity": 86.58078367771766,
+  "last_agent_run": "2026-12-23T19:05:20+00:00",
+  "last_equity": 86.63040681349429,
   "last_prices": {
-    "SHX/USD": 0.002728,
-    "TAO/USD": 167.4061,
-    "MON/USD": 0.00829,
-    "BTC/USD": 46874.6,
-    "LTC/USD": 42.73,
-    "WLD/USD": 0.2552,
-    "SYRUP/USD": 0.06516
+    "LTC/USD": 42.78,
+    "MON/USD": 0.00828,
+    "WLD/USD": 0.2562,
+    "SHX/USD": 0.002726,
+    "BTC/USD": 46933.3,
+    "TAO/USD": 167.5754,
+    "SYRUP/USD": 0.06521
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46874.6
+    "last": 46933.3
   },
-  "last_note": "Watching 167 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 165 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -252,28 +252,6 @@
   "last_trade_ts": 1798049130.401788,
   "idle_alert_day": "2026-12-23",
   "orders": {
-    "RENDER/USD": {
-      "key": "volatility_breakout|15m|1",
-      "strategy": "volatility_breakout",
-      "tf": "15m",
-      "regime": "range",
-      "params": {
-        "sq": 0.2,
-        "stop": 2.0,
-        "rr": 3.0,
-        "trail": null,
-        "bars": 48
-      },
-      "atr": 0.005445187451561917,
-      "ev": -1.549,
-      "explore": true,
-      "limit": 1.013,
-      "usd": 10.0,
-      "stop_pct": 1.069781424668353,
-      "t": 1798047000.817399,
-      "exp": 1798052400.817399,
-      "txid": null
-    },
     "LDO/USD": {
       "key": "relative_strength|15m|0",
       "strategy": "relative_strength",
@@ -294,6 +272,28 @@
       "stop_pct": 0.7469595241381376,
       "t": 1798047910.59828,
       "exp": 1798053310.59828,
+      "txid": null
+    },
+    "ARKM/USD": {
+      "key": "relative_strength|15m|0",
+      "strategy": "relative_strength",
+      "tf": "15m",
+      "regime": "bull_weak",
+      "params": {
+        "rs": 1.5,
+        "stop": 2.5,
+        "rr": null,
+        "trail": 3.5,
+        "bars": 96
+      },
+      "atr": 0.00016202585917367895,
+      "ev": -1.069,
+      "explore": true,
+      "limit": 0.05817,
+      "usd": 10.7,
+      "stop_pct": 0.694555294811724,
+      "t": 1798052420.491388,
+      "exp": 1798057820.491388,
       "txid": null
     }
   },
