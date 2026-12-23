@@ -57,3 +57,4 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-23T13:36:57+00:00,paper,crypto,PAXG/USD,sell,0.003907045485645699,3570.96,13.83,-0.23,stop-loss
 2026-12-23T13:39:58+00:00,paper,crypto,EURC/USD,sell,14.867439855566408,1.06677,15.73,-0.22,stop-loss
 2026-12-23T13:57:07+00:00,paper,crypto,SHX/USD,buy,3628.473356120146,0.002745,10.0,,"mean reversion on the 15m chart, range market (resting order); practice trade, strategy not proven"
+2026-12-23T14:04:06+00:00,paper,crypto,BTC/USD,buy,0.00021562376638325963,46839.0,10.14,,"mean reversion on the 15m chart, bull weak market (resting order); practice trade, strategy not proven"

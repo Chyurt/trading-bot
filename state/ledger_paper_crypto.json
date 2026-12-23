@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 38.080140566626454,
+  "cash": 27.940140566626454,
   "positions": {
     "XPL/USD": {
       "qty": 418.6700026292476,
@@ -119,25 +119,48 @@
       "why": "mean reversion on the 15m chart, range market (resting order); practice trade, strategy not proven",
       "ref": 0.002745,
       "explore": true
+    },
+    "BTC/USD": {
+      "qty": 0.00021562376638325963,
+      "entry_price": 47026.356,
+      "stop": 46408.81345967647,
+      "take_profit": 47355.22384838823,
+      "opened": "2026-12-23T14:04:06+00:00",
+      "params": {
+        "z": -2.0,
+        "stop": 2.5,
+        "rr": 1.2,
+        "trail": null,
+        "bars": 24
+      },
+      "atr": 172.0746161294111,
+      "high": 46839.0,
+      "max_hold_hours": 6.0,
+      "strategy": "mean_reversion",
+      "key": "mean_reversion|15m|0",
+      "regime": "bull_weak",
+      "why": "mean reversion on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
+      "ref": 46839.0,
+      "explore": true
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
-  "trades_today": 15,
-  "last_agent_run": "2026-12-23T14:02:56+00:00",
-  "last_equity": 88.02129852816913,
+  "trades_today": 16,
+  "last_agent_run": "2026-12-23T14:03:56+00:00",
+  "last_equity": 88.0440181280509,
   "last_prices": {
-    "MON/USD": 0.00849,
-    "BTC/USD": 46851.0,
+    "BTC/USD": 46828.6,
     "SHX/USD": 0.002752,
-    "BASED/USD": 0.06074,
-    "XPL/USD": 0.02398,
-    "SKY/USD": 0.043
+    "SKY/USD": 0.043,
+    "BASED/USD": 0.06067,
+    "MON/USD": 0.00856,
+    "XPL/USD": 0.02397
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46851.0
+    "last": 46828.6
   },
   "last_note": "Watching 172 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
@@ -216,7 +239,7 @@
     "f|ICP/USD": "2026-12-21T03:26:54+00:00"
   },
   "peak_equity": 89.2018705779019,
-  "last_trade_ts": 1798034216.075593,
+  "last_trade_ts": 1798034636.090728,
   "idle_alert_day": "2026-12-23",
   "orders": {
     "SUSHI/USD": {
@@ -239,28 +262,6 @@
       "stop_pct": 4.424598904747782,
       "t": 1797996059.838978,
       "exp": 1798039259.838978,
-      "txid": null
-    },
-    "BTC/USD": {
-      "key": "mean_reversion|15m|0",
-      "strategy": "mean_reversion",
-      "tf": "15m",
-      "regime": "bull_weak",
-      "params": {
-        "z": -2.0,
-        "stop": 2.5,
-        "rr": 1.2,
-        "trail": null,
-        "bars": 24
-      },
-      "atr": 172.0746161294111,
-      "ev": -1.279,
-      "explore": true,
-      "limit": 46839.0,
-      "usd": 10.14,
-      "stop_pct": 0.918436645367168,
-      "t": 1798034456.130249,
-      "exp": 1798037156.130249,
       "txid": null
     },
     "STX/USD": {
