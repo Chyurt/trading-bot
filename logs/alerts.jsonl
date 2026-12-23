@@ -70,3 +70,4 @@
 {"time": "2026-12-23T14:34:09+00:00", "subject": "crypto: SOLD BTC/USD (-0.22)", "body": "Sold 0.000215624 BTC/USD at 46407.80. Reason: stop-loss\nProfit/loss: -0.22 USD (after simulated fees and slippage)"}
 {"time": "2026-12-23T14:35:14+00:00", "subject": "crypto: SOLD XPL/USD (-0.15)", "body": "Sold 418.67 XPL/USD at 0.02. Reason: stop-loss\nProfit/loss: -0.15 USD (after simulated fees and slippage)"}
 {"time": "2026-12-23T14:46:39+00:00", "subject": "crypto: BOUGHT ZIG/USD ($10.00)", "body": "volatility breakout on the 15m chart, range market (resting order); practice trade, strategy not proven\nStop 0.0262999, trailing exit, no fixed target, expected -1.54% after costs."}
+{"time": "2026-12-23T14:57:14+00:00", "subject": "crypto: BOUGHT ASTER/USD ($10.00)", "body": "momentum pullback on the 15m chart, bull strong market (resting order); practice trade, strategy not proven\nStop 0.401024, target 0.416621, expected -1.58% after costs."}
