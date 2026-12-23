@@ -126,13 +126,14 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
         led.d["last_note"] = "liquidate_now is on: " + (f"still holding {', '.join(left)}, will retry." if left else "everything sold.")
         led.save()
         return led
-    if not allow_new:
+    quant_on = day and mode == "crypto" and mcfg.get("engine", "quant") == "quant"
+    if not allow_new and not quant_on:
         led.d["last_note"] = "Paused: no new buys. Stop-loss and take-profit still active."
         led.save()
         return led
 
     # 2) Daily loss limit
-    if risk.daily_loss_hit(cfg, equity, led.d["day_start_equity"]):
+    if not quant_on and risk.daily_loss_hit(cfg, equity, led.d["day_start_equity"]):
         led.d["last_note"] = "Daily loss limit hit. No new trades today."
         if led.d.get("loss_alert_day") != today:
             led.d["loss_alert_day"] = today
@@ -141,10 +142,10 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
         return led
 
     # 2b) Day trading with the quant engine: scans every coin, scores opportunities, trades, explains.
-    if day and mode == "crypto" and mcfg.get("engine", "quant") == "quant":
+    if quant_on:
         from . import quant_run
         led.d["last_agent_run"] = iso(t)
-        return quant_run.run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live, t, today, sell)
+        return quant_run.run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live, t, today, sell, allow_new=allow_new)
 
     # 3) Is it time for the committee to meet?
     last = led.d["last_agent_run"]
@@ -460,7 +461,7 @@ def main():
     ledgers = {m: Ledger(m, trading) for m in modes}
 
     # Paused with nothing open: nothing to protect, so do nothing (no keys needed).
-    if paused and not any(l.d["positions"] for l in ledgers.values()):
+    if paused and not any(l.d["positions"] for l in ledgers.values()) and not (cfg.get("paused") and "crypto" in modes):
         print("Paused in config.json and nothing is held. Doing nothing.")
         report.write_status(cfg, trading, ledgers)
         write_heartbeat(ok=True, trading=trading, mode=cfg.get("mode"), paused=True, errors=[])
