@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 6.241399936256887,
+  "cash": 16.138523659941384,
   "positions": {
     "MON/USD": {
       "qty": 1159.5063285855413,
@@ -28,30 +28,6 @@
       "ref": 0.00859,
       "explore": true,
       "low": 0.00819
-    },
-    "SHX/USD": {
-      "qty": 3628.473356120146,
-      "entry_price": 0.00275598,
-      "stop": 0.0027105370751188927,
-      "take_profit": 0.002786355509857329,
-      "opened": "2026-12-23T13:57:07+00:00",
-      "params": {
-        "z": -2.0,
-        "stop": 2.5,
-        "rr": 1.2,
-        "trail": null,
-        "bars": 24
-      },
-      "atr": 1.3785169952442955e-05,
-      "high": 0.002771,
-      "max_hold_hours": 6.0,
-      "strategy": "mean_reversion",
-      "key": "mean_reversion|15m|0",
-      "regime": "range",
-      "why": "mean reversion on the 15m chart, range market (resting order); practice trade, strategy not proven",
-      "ref": 0.002745,
-      "explore": true,
-      "low": 0.002712
     },
     "SYRUP/USD": {
       "qty": 154.37320772705831,
@@ -204,25 +180,25 @@
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 26,
-  "last_agent_run": "2026-12-23T19:51:20+00:00",
-  "last_equity": 86.58877787668641,
+  "last_agent_run": "2026-12-23T19:57:20+00:00",
+  "last_equity": 86.49607177035816,
   "last_prices": {
-    "TAO/USD": 167.8525,
-    "LTC/USD": 42.72,
-    "SYRUP/USD": 0.06524,
+    "SYRUP/USD": 0.06531,
+    "WLD/USD": 0.2544,
+    "MON/USD": 0.00828,
+    "LTC/USD": 42.65,
     "ARKM/USD": 0.05811,
     "RAY/USD": 1.236,
-    "SHX/USD": 0.002753,
-    "BTC/USD": 47057.7,
-    "WLD/USD": 0.2538,
-    "MON/USD": 0.00827
+    "TAO/USD": 167.3594,
+    "BTC/USD": 47065.5,
+    "SHX/USD": 0.002751
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47057.7
+    "last": 47065.5
   },
-  "last_note": "Watching 168 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 169 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -347,19 +323,27 @@
       "pnl": -0.0307,
       "why": "time-stop (held 6.0h, day-trade limit 6.",
       "seen": true
+    },
+    {
+      "t": 1798055840.513102,
+      "sym": "SHX/USD",
+      "strategy": "mean_reversion",
+      "pnl": -0.1029,
+      "why": "time-stop (held 6.0h, day-trade limit 6.",
+      "seen": true
     }
   ],
   "block_alert": "2026-12-23daily loss l",
   "fee_days": {
     "2026-12-23": {
       "maker": 0.24183,
-      "taker": 0.40015,
+      "taker": 0.48001,
       "maker_usd": 60.46,
-      "taker_usd": 50.0
+      "taker_usd": 59.98
     }
   },
   "loss_run": {
-    "mean_reversion": 1,
+    "mean_reversion": 2,
     "momentum_pullback": 1
   },
   "daily_reset": "2026-12-23 11:15",
@@ -375,6 +359,10 @@
     "BASED/USD": {
       "until": 1798068840.833625,
       "after": 1798047240.833625
+    },
+    "SHX/USD": {
+      "until": 1798077440.513102,
+      "after": 1798055840.513102
     }
   }
 }
