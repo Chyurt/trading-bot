@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 48.080140566626454,
+  "cash": 38.080140566626454,
   "positions": {
     "XPL/USD": {
       "qty": 418.6700026292476,
@@ -96,26 +96,50 @@
       "why": "momentum breakout on the 1h chart, range market (resting order); practice trade, strategy not proven",
       "ref": 0.00859,
       "explore": true
+    },
+    "SHX/USD": {
+      "qty": 3628.473356120146,
+      "entry_price": 0.00275598,
+      "stop": 0.0027105370751188927,
+      "take_profit": 0.002786355509857329,
+      "opened": "2026-12-23T13:57:07+00:00",
+      "params": {
+        "z": -2.0,
+        "stop": 2.5,
+        "rr": 1.2,
+        "trail": null,
+        "bars": 24
+      },
+      "atr": 1.3785169952442955e-05,
+      "high": 0.002745,
+      "max_hold_hours": 6.0,
+      "strategy": "mean_reversion",
+      "key": "mean_reversion|15m|0",
+      "regime": "range",
+      "why": "mean reversion on the 15m chart, range market (resting order); practice trade, strategy not proven",
+      "ref": 0.002745,
+      "explore": true
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
-  "trades_today": 14,
-  "last_agent_run": "2026-12-23T13:51:56+00:00",
-  "last_equity": 88.02220857948323,
+  "trades_today": 15,
+  "last_agent_run": "2026-12-23T13:56:56+00:00",
+  "last_equity": 87.9775586491302,
   "last_prices": {
-    "SKY/USD": 0.04287,
-    "BTC/USD": 46881.3,
-    "XPL/USD": 0.024,
+    "SKY/USD": 0.04302,
+    "XPL/USD": 0.02399,
+    "BTC/USD": 46842.6,
+    "BASED/USD": 0.06062,
     "MON/USD": 0.00849,
-    "BASED/USD": 0.06079
+    "SHX/USD": 0.002743
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46881.3
+    "last": 46842.6
   },
-  "last_note": "Watching 169 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 170 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -192,7 +216,7 @@
     "f|ICP/USD": "2026-12-21T03:26:54+00:00"
   },
   "peak_equity": 89.2018705779019,
-  "last_trade_ts": 1798031042.879691,
+  "last_trade_ts": 1798034216.075593,
   "idle_alert_day": "2026-12-23",
   "orders": {
     "SUSHI/USD": {
@@ -215,28 +239,6 @@
       "stop_pct": 4.424598904747782,
       "t": 1797996059.838978,
       "exp": 1798039259.838978,
-      "txid": null
-    },
-    "SHX/USD": {
-      "key": "mean_reversion|15m|0",
-      "strategy": "mean_reversion",
-      "tf": "15m",
-      "regime": "range",
-      "params": {
-        "z": -2.0,
-        "stop": 2.5,
-        "rr": 1.2,
-        "trail": null,
-        "bars": 24
-      },
-      "atr": 1.3785169952442955e-05,
-      "ev": -1.279,
-      "explore": true,
-      "limit": 0.002745,
-      "usd": 10.0,
-      "stop_pct": 1.2473009367031267,
-      "t": 1798033556.068255,
-      "exp": 1798036256.068255,
       "txid": null
     }
   },

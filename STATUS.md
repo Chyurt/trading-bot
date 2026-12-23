@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-23T13:52:05+00:00 UTC
+- **Updated:** 2026-12-23T13:57:07+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -10,7 +10,7 @@
 
 | Mode | Put in | Value now | Profit/loss | Bot % | Just holding % |
 |---|---|---|---|---|---|
-| crypto | $100.00 | $88.02 | -11.98 | -12.0% | +0.2% (BTC/USD) |
+| crypto | $100.00 | $87.98 | -12.02 | -12.0% | +0.2% (BTC/USD) |
 
 ## Open positions
 
@@ -18,15 +18,17 @@
 - **BASED/USD** (crypto): 165.975 bought at 0.06, stop 0.05868, target 0.06161
 - **SKY/USD** (crypto): 232.334 bought at 0.04, stop 0.04165, target 0.04433
 - **MON/USD** (crypto): 1159.51 bought at 0.01, stop 0.008134, target 0.009959
+- **SHX/USD** (crypto): 3628.47 bought at 0.00, stop 0.002711, target 0.002786
 
 ## Latest notes
 
-- crypto: Watching 169 coins. Active practice: trading unproven strategies in small amounts.
+- crypto: Watching 170 coins. Active practice: trading unproven strategies in small amounts.
 
 ## Recent trades
 
 | Time | Mode | Symbol | Side | USD | P/L | Why |
 |---|---|---|---|---|---|---|
+| 2026-12-23T13:57 | crypto | SHX/USD | buy | 10.0 |  | mean reversion on the 15m chart, range market (resting order |
 | 2026-12-23T13:39 | crypto | EURC/USD | sell | 15.73 | -0.22 | stop-loss |
 | 2026-12-23T13:36 | crypto | PAXG/USD | sell | 13.83 | -0.23 | stop-loss |
 | 2026-12-23T13:04 | crypto | MON/USD | buy | 10.0 |  | momentum breakout on the 1h chart, range market (resting ord |
@@ -34,7 +36,6 @@
 | 2026-12-23T12:31 | crypto | MON/USD | sell | 10.44 | 0.44 | take-profit |
 | 2026-12-23T12:03 | crypto | ASTER/USD | sell | 12.82 | 0.06 | stop-loss |
 | 2026-12-23T11:43 | crypto | ASTER/USD | buy | 12.76 |  | relative strength on the 15m chart, bull strong market (rest |
-| 2026-12-23T11:33 | crypto | BASED/USD | buy | 10.0 |  | mean reversion on the 15m chart, bull strong market (resting |
 
 Full history: `logs/trades.csv` (trades) and `logs/decisions.jsonl` (every agent vote and reason).
 Help: see `QUICK_REFERENCE.md`.
