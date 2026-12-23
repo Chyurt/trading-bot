@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 36.96389052930972,
+  "cash": 26.963890529309722,
   "positions": {
     "BASED/USD": {
       "qty": 165.97499354357277,
@@ -124,25 +124,51 @@
       "ref": 0.06452,
       "explore": true,
       "low": 0.06419
+    },
+    "WLD/USD": {
+      "qty": 38.75020297156464,
+      "entry_price": 0.25806316440040633,
+      "stop": 0.25021014581916146,
+      "take_profit": null,
+      "opened": "2026-12-23T16:52:11+00:00",
+      "maker_tp": 0.2775096597552899,
+      "params": {
+        "rvol": 2.5,
+        "stop": 2.5,
+        "rr": 3.0,
+        "trail": null,
+        "bars": 48
+      },
+      "atr": 0.0027299513936128433,
+      "high": 0.2570350243031936,
+      "max_hold_hours": 12.0,
+      "strategy": "momentum_breakout",
+      "key": "momentum_breakout|15m|1",
+      "regime": "bull_weak",
+      "why": "momentum breakout on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
+      "ref": 0.2570350243031936,
+      "explore": true,
+      "low": 0.25806316440040633
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
-  "trades_today": 21,
-  "last_agent_run": "2026-12-23T16:51:00+00:00",
-  "last_equity": 86.66557137398492,
+  "trades_today": 22,
+  "last_agent_run": "2026-12-23T16:52:00+00:00",
+  "last_equity": 86.60881346127718,
   "last_prices": {
-    "BASED/USD": 0.06065,
-    "MON/USD": 0.00838,
-    "SHX/USD": 0.002742,
+    "BTC/USD": 46837.6,
     "STX/USD": 0.1803,
     "SYRUP/USD": 0.06426,
-    "BTC/USD": 46861.7
+    "SHX/USD": 0.002742,
+    "BASED/USD": 0.06065,
+    "MON/USD": 0.0084,
+    "WLD/USD": 0.256
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46861.7
+    "last": 46837.6
   },
   "last_note": "Watching 167 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
@@ -221,7 +247,7 @@
     "f|ICP/USD": "2026-12-21T03:26:54+00:00"
   },
   "peak_equity": 89.2018705779019,
-  "last_trade_ts": 1798043705.264328,
+  "last_trade_ts": 1798044720.765174,
   "idle_alert_day": "2026-12-23",
   "orders": {
     "LIGHTER/USD": {
@@ -267,28 +293,6 @@
       "t": 1798044300.842172,
       "exp": 1798049700.842172,
       "txid": null
-    },
-    "WLD/USD": {
-      "key": "momentum_breakout|15m|1",
-      "strategy": "momentum_breakout",
-      "tf": "15m",
-      "regime": "bull_weak",
-      "params": {
-        "rvol": 2.5,
-        "stop": 2.5,
-        "rr": 3.0,
-        "trail": null,
-        "bars": 48
-      },
-      "atr": 0.0027299513936128433,
-      "ev": -1.451,
-      "explore": true,
-      "limit": 0.2570350243031936,
-      "usd": 10.0,
-      "stop_pct": 2.6412068436656764,
-      "t": 1798044300.842172,
-      "exp": 1798049700.842172,
-      "txid": null
     }
   },
   "risk_epoch": "2.0",
@@ -325,9 +329,9 @@
   "block_alert": "2026-12-23daily loss l",
   "fee_days": {
     "2026-12-23": {
-      "maker": 0.03984,
+      "maker": 0.07968,
       "taker": 0.23896,
-      "maker_usd": 9.96,
+      "maker_usd": 19.92,
       "taker_usd": 29.86
     }
   },

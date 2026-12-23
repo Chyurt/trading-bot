@@ -69,3 +69,4 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-23T16:35:16+00:00,paper,crypto,CAP/USD,buy,108.65937342444023,0.09166406034428236,10.0,,"mean reversion on the 15m chart, range market (resting order); practice trade, strategy not proven"
 2026-12-23T16:39:31+00:00,paper,crypto,ASTER/USD,sell,24.563873341594654,0.40074,9.76,-0.24,stop-loss
 2026-12-23T16:39:46+00:00,paper,crypto,CAP/USD,sell,108.65937342444023,0.089552,9.65,-0.35,stop-loss
+2026-12-23T16:52:11+00:00,paper,crypto,WLD/USD,buy,38.75020297156464,0.2570350243031936,10.0,,"momentum breakout on the 15m chart, bull weak market (resting order); practice trade, strategy not proven"
