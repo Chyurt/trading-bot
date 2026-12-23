@@ -8,15 +8,15 @@
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 1,
-  "last_agent_run": "2026-12-23T03:59:43+00:00",
+  "last_agent_run": "2026-12-23T04:04:58+00:00",
   "last_equity": 89.10034112999011,
   "last_prices": {
-    "BTC/USD": 46975.1
+    "BTC/USD": 46958.5
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46975.1
+    "last": 46958.5
   },
   "last_note": "Watching 189 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
@@ -118,6 +118,50 @@
       "stop_pct": 4.424598904747782,
       "t": 1797996059.838978,
       "exp": 1798039259.838978,
+      "txid": null
+    },
+    "TAO/USD": {
+      "key": "mean_reversion|1h|0",
+      "strategy": "mean_reversion",
+      "tf": "1h",
+      "regime": "expansion",
+      "params": {
+        "z": -2.0,
+        "stop": 2.5,
+        "rr": 1.2,
+        "trail": null,
+        "bars": 24
+      },
+      "atr": 2.66439985197052,
+      "ev": -1.405,
+      "explore": true,
+      "limit": 158.4135,
+      "usd": 10.0,
+      "stop_pct": 4.190757576473811,
+      "t": 1797998444.018121,
+      "exp": 1798009244.018121,
+      "txid": null
+    },
+    "GWEI/USD": {
+      "key": "momentum_pullback|15m|0",
+      "strategy": "momentum_pullback",
+      "tf": "15m",
+      "regime": "bull_strong",
+      "params": {
+        "trend": 1.5,
+        "stop": 2.0,
+        "rr": null,
+        "trail": 3.0,
+        "bars": 72
+      },
+      "atr": 7.323134611767776e-05,
+      "ev": -1.485,
+      "explore": true,
+      "limit": 0.012299,
+      "usd": 10.0,
+      "stop_pct": 1.187374886383101,
+      "t": 1797998444.018121,
+      "exp": 1798001144.018121,
       "txid": null
     }
   },
