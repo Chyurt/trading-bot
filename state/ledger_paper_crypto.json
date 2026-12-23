@@ -100,7 +100,7 @@
       "why": "momentum breakout on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
       "ref": 0.2570350243031936,
       "explore": true,
-      "low": 0.255
+      "low": 0.2543
     },
     "TAO/USD": {
       "qty": 0.060470145424019954,
@@ -156,23 +156,23 @@
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 24,
-  "last_agent_run": "2026-12-23T19:05:20+00:00",
-  "last_equity": 86.63040681349429,
+  "last_agent_run": "2026-12-23T19:11:20+00:00",
+  "last_equity": 86.50825275554587,
   "last_prices": {
-    "LTC/USD": 42.78,
-    "MON/USD": 0.00828,
-    "WLD/USD": 0.2562,
+    "TAO/USD": 167.3456,
+    "MON/USD": 0.00825,
     "SHX/USD": 0.002726,
-    "BTC/USD": 46933.3,
-    "TAO/USD": 167.5754,
-    "SYRUP/USD": 0.06521
+    "WLD/USD": 0.2543,
+    "LTC/USD": 42.82,
+    "BTC/USD": 46951.6,
+    "SYRUP/USD": 0.06515
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46933.3
+    "last": 46951.6
   },
-  "last_note": "Watching 165 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 167 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
