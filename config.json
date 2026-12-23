@@ -65,6 +65,8 @@
       "watchlist": ["BTC/USD", "ETH/USD", "SOL/USD"],
       "benchmark": "BTC/USD",
       "active_practice": true,
+      "reset_daily_loss": "2026-12-23 11:15",
+      "active": {"max_positions": 8, "max_open_risk_pct": 3.0},
       "universe_size": 300,
       "universe_min_volume_usd": 50000,
       "paper_fee_pct": 0.25,

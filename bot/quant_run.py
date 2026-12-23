@@ -275,6 +275,10 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live
     wk = "%d-W%02d" % t.isocalendar()[:2]
     if led.d.get("risk_epoch") != S.VERSION:                # new engine, new practice period: measure drawdown from here
         led.d.update(risk_epoch=S.VERSION, peak_equity=equity, epoch_start=iso(t), epoch_equity=equity, week=wk, week_start_equity=equity, last_trade_ts=now_ts)
+    mark = str(mcfg.get("reset_daily_loss") or "")
+    if mark and trading == "paper" and led.d.get("daily_reset") != mark:      # practice only, once per request: today's loss limit counts from here
+        led.d["daily_reset"], led.d["day_start_equity"] = mark, equity
+        log_activity("scan", f"Today's loss limit was reset at your request. It now counts from ${equity:.2f}.", mode=mode)
     if led.d.get("week") != wk:
         led.d["week"], led.d["week_start_equity"] = wk, equity
     peak = led.d["peak_equity"] = max(led.d.get("peak_equity") or equity, equity)
