@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 59.10034112999011,
+  "cash": 44.740341129990114,
   "positions": {
     "PEAQ/USD": {
       "qty": 607.6973375564248,
@@ -73,23 +73,47 @@
       "why": "momentum pullback on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
       "ref": 0.0082,
       "explore": true
+    },
+    "TRX/USD": {
+      "qty": 50.39866679101145,
+      "entry_price": 0.28492817200000004,
+      "stop": 0.2829706254040502,
+      "take_profit": null,
+      "opened": "2026-12-23T04:56:20+00:00",
+      "params": {
+        "sq": 0.1,
+        "stop": 2.0,
+        "rr": null,
+        "trail": 3.0,
+        "bars": 60
+      },
+      "atr": 0.00041118729797488937,
+      "high": 0.283793,
+      "max_hold_hours": 15.0,
+      "strategy": "volatility_breakout",
+      "key": "volatility_breakout|15m|0",
+      "regime": "bull_weak",
+      "why": "volatility breakout on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
+      "ref": 0.283793,
+      "explore": true
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
-  "trades_today": 4,
-  "last_agent_run": "2026-12-23T04:54:08+00:00",
-  "last_equity": 88.9385196048029,
+  "trades_today": 5,
+  "last_agent_run": "2026-12-23T04:56:08+00:00",
+  "last_equity": 88.84731734959362,
   "last_prices": {
-    "ATOM/USD": 0.9771,
+    "BTC/USD": 47172.1,
+    "ATOM/USD": 0.9744,
+    "MON/USD": 0.00817,
     "PEAQ/USD": 0.01634,
-    "BTC/USD": 47190.0,
-    "MON/USD": 0.00817
+    "TRX/USD": 0.283666
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47190.0
+    "last": 47172.1
   },
   "last_note": "Watching 174 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
@@ -168,7 +192,7 @@
     "f|ICP/USD": "2026-12-21T03:26:54+00:00"
   },
   "peak_equity": 89.10034112999011,
-  "last_trade_ts": 1798001648.391093,
+  "last_trade_ts": 1798001768.351153,
   "idle_alert_day": "2026-12-23",
   "orders": {
     "SUSHI/USD": {
@@ -213,28 +237,6 @@
       "stop_pct": 4.190757576473811,
       "t": 1797998444.018121,
       "exp": 1798009244.018121,
-      "txid": null
-    },
-    "TRX/USD": {
-      "key": "volatility_breakout|15m|0",
-      "strategy": "volatility_breakout",
-      "tf": "15m",
-      "regime": "bull_weak",
-      "params": {
-        "sq": 0.1,
-        "stop": 2.0,
-        "rr": null,
-        "trail": 3.0,
-        "bars": 60
-      },
-      "atr": 0.00041118729797488937,
-      "ev": -1.39,
-      "explore": true,
-      "limit": 0.283793,
-      "usd": 14.36,
-      "stop_pct": 0.28965725273227316,
-      "t": 1798001108.320414,
-      "exp": 1798003808.320414,
       "txid": null
     }
   },
