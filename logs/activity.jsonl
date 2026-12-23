@@ -1402,3 +1402,4 @@
 {"time": "2026-12-23T16:15:22+00:00", "kind": "vote", "text": "mean reversion setup on the 15m chart. Shadow trade only: daily loss limit (1.5%) reached", "symbol": "AKT/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 0.3522}
 {"time": "2026-12-23T16:15:22+00:00", "kind": "vote", "text": "momentum breakout setup on the 15m chart. Shadow trade only: daily loss limit (1.5%) reached", "symbol": "LIGHTER/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 2.284}
 {"time": "2026-12-23T16:15:22+00:00", "kind": "vote", "text": "momentum breakout setup on the 15m chart. Shadow trade only: daily loss limit (1.5%) reached", "symbol": "DRV/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 0.31933}
+{"time": "2026-12-23T16:19:15+00:00", "kind": "scan", "text": "Today's loss limit was reset at your request. It now counts from $87.17.", "mode": "crypto"}

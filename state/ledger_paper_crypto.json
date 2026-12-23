@@ -123,7 +123,7 @@
       "why": "momentum pullback on the 15m chart, bull strong market (resting order); practice trade, strategy not proven",
       "ref": 0.40548,
       "explore": true,
-      "low": 0.40242
+      "low": 0.40228
     },
     "SYRUP/USD": {
       "qty": 154.37320772705831,
@@ -151,25 +151,25 @@
     }
   },
   "day": "2026-12-23",
-  "day_start_equity": 90.30202491613285,
+  "day_start_equity": 87.17264513823365,
   "trades_today": 20,
-  "last_agent_run": "2026-12-23T16:18:05+00:00",
-  "last_equity": 87.12626488509022,
+  "last_agent_run": "2026-12-23T16:24:05+00:00",
+  "last_equity": 87.28256260584307,
   "last_prices": {
-    "BTC/USD": 46665.6,
+    "BTC/USD": 46761.3,
+    "SHX/USD": 0.002748,
+    "SYRUP/USD": 0.06443,
     "STX/USD": 0.1802,
-    "SHX/USD": 0.002744,
-    "MON/USD": 0.00839,
-    "BASED/USD": 0.06037,
-    "SYRUP/USD": 0.06437,
-    "ASTER/USD": 0.40242
+    "BASED/USD": 0.06077,
+    "ASTER/USD": 0.40228,
+    "MON/USD": 0.00845
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46665.6
+    "last": 46761.3
   },
-  "last_note": "No new buys: daily loss limit (1.5%) reached.",
+  "last_note": "Watching 169 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -275,5 +275,6 @@
   },
   "loss_run": {
     "mean_reversion": 0
-  }
+  },
+  "daily_reset": "2026-12-23 11:15"
 }
