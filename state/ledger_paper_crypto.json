@@ -180,23 +180,22 @@
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 26,
-  "last_agent_run": "2026-12-23T19:57:20+00:00",
-  "last_equity": 86.49607177035816,
+  "last_agent_run": "2026-12-23T20:01:35+00:00",
+  "last_equity": 86.54333244004945,
   "last_prices": {
-    "SYRUP/USD": 0.06531,
-    "WLD/USD": 0.2544,
-    "MON/USD": 0.00828,
-    "LTC/USD": 42.65,
-    "ARKM/USD": 0.05811,
+    "TAO/USD": 167.4909,
+    "WLD/USD": 0.2562,
+    "LTC/USD": 42.53,
+    "MON/USD": 0.00829,
     "RAY/USD": 1.236,
-    "TAO/USD": 167.3594,
-    "BTC/USD": 47065.5,
-    "SHX/USD": 0.002751
+    "SYRUP/USD": 0.06528,
+    "ARKM/USD": 0.05806,
+    "BTC/USD": 47140.5
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47065.5
+    "last": 47140.5
   },
   "last_note": "Watching 169 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
@@ -277,7 +276,30 @@
   "peak_equity": 89.2018705779019,
   "last_trade_ts": 1798054100.470968,
   "idle_alert_day": "2026-12-23",
-  "orders": {},
+  "orders": {
+    "CT/USD": {
+      "key": "momentum_breakout|1h|1",
+      "strategy": "momentum_breakout",
+      "tf": "1h",
+      "regime": "range",
+      "params": {
+        "rvol": 2.5,
+        "stop": 2.5,
+        "rr": 3.0,
+        "trail": null,
+        "bars": 48
+      },
+      "atr": 0.0017041275858009183,
+      "ev": -0.941,
+      "explore": true,
+      "limit": 0.15344793620709954,
+      "usd": 10.0,
+      "stop_pct": 2.761062193455798,
+      "t": 1798056020.555712,
+      "exp": 1798077620.555712,
+      "txid": null
+    }
+  },
   "risk_epoch": "2.0",
   "epoch_start": "2026-12-23T02:07:08+00:00",
   "epoch_equity": 89.10034112999011,
