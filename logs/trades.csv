@@ -79,3 +79,4 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-23T19:57:21+00:00,paper,crypto,SHX/USD,sell,3628.473356120146,0.002751,9.9,-0.1,"time-stop (held 6.0h, day-trade limit 6.0h)"
 2026-12-23T20:30:55+00:00,paper,crypto,CT/USD,buy,64.90904738599525,0.15344793620709954,10.0,,"momentum breakout on the 1h chart, range market (resting order); practice trade, strategy not proven"
 2026-12-23T21:18:35+00:00,paper,crypto,ARKM/USD,sell,183.21077046464305,0.05772,10.49,-0.21,stop-loss
+2026-12-23T21:33:51+00:00,paper,crypto,KAS/USD,buy,438.5803330052752,0.02271,10.0,,"momentum pullback on the 15m chart, bull weak market (resting order); practice trade, strategy not proven"
