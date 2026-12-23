@@ -26,7 +26,8 @@
       "regime": "bull_strong",
       "why": "mean reversion on the 15m chart, bull strong market (resting order); practice trade, strategy not proven",
       "ref": 0.06001,
-      "explore": true
+      "explore": true,
+      "low": 0.05971
     },
     "SKY/USD": {
       "qty": 232.33401825401916,
@@ -42,14 +43,15 @@
         "bars": 24
       },
       "atr": 0.0004866486902144376,
-      "high": 0.04359,
+      "high": 0.04367,
       "max_hold_hours": 6.0,
       "strategy": "mean_reversion",
       "key": "mean_reversion|15m|0",
       "regime": "range",
       "why": "mean reversion on the 15m chart, range market (resting order); practice trade, strategy not proven",
       "ref": 0.04287,
-      "explore": true
+      "explore": true,
+      "low": 0.04304148
     },
     "MON/USD": {
       "qty": 1159.5063285855413,
@@ -72,7 +74,8 @@
       "regime": "range",
       "why": "momentum breakout on the 1h chart, range market (resting order); practice trade, strategy not proven",
       "ref": 0.00859,
-      "explore": true
+      "explore": true,
+      "low": 0.00841
     },
     "SHX/USD": {
       "qty": 3628.473356120146,
@@ -95,7 +98,8 @@
       "regime": "range",
       "why": "mean reversion on the 15m chart, range market (resting order); practice trade, strategy not proven",
       "ref": 0.002745,
-      "explore": true
+      "explore": true,
+      "low": 0.002739
     },
     "STX/USD": {
       "qty": 55.73676196166649,
@@ -118,7 +122,8 @@
       "regime": "range",
       "why": "mean reversion on the 15m chart, range market (resting order); practice trade, strategy not proven",
       "ref": 0.1787,
-      "explore": true
+      "explore": true,
+      "low": 0.17941479999999999
     },
     "ASTER/USD": {
       "qty": 24.563873341594654,
@@ -141,7 +146,8 @@
       "regime": "bull_strong",
       "why": "momentum pullback on the 15m chart, bull strong market (resting order); practice trade, strategy not proven",
       "ref": 0.40548,
-      "explore": true
+      "explore": true,
+      "low": 0.40343
     },
     "SYRUP/USD": {
       "qty": 154.37320772705831,
@@ -164,30 +170,31 @@
       "regime": "bull_weak",
       "why": "mean reversion on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
       "ref": 0.06452,
-      "explore": true
+      "explore": true,
+      "low": 0.06437
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 20,
-  "last_agent_run": "2026-12-23T15:51:44+00:00",
-  "last_equity": 86.8639078636311,
+  "last_agent_run": "2026-12-23T15:56:44+00:00",
+  "last_equity": 87.04496132412794,
   "last_prices": {
-    "SKY/USD": 0.04348,
-    "BTC/USD": 46458.3,
-    "ASTER/USD": 0.40283,
-    "STX/USD": 0.1796,
-    "SYRUP/USD": 0.06428,
-    "SHX/USD": 0.002738,
+    "SYRUP/USD": 0.06447,
     "BASED/USD": 0.05971,
-    "MON/USD": 0.0084
+    "ASTER/USD": 0.40343,
+    "BTC/USD": 46525.3,
+    "SHX/USD": 0.002754,
+    "SKY/USD": 0.04367,
+    "STX/USD": 0.1796,
+    "MON/USD": 0.00843
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46458.3
+    "last": 46525.3
   },
-  "last_note": "Watching 170 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "No new buys: daily loss limit (1.5%) reached.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -271,5 +278,7 @@
   "epoch_start": "2026-12-23T02:07:08+00:00",
   "epoch_equity": 89.10034112999011,
   "week": "2026-W52",
-  "week_start_equity": 89.10034112999011
+  "week_start_equity": 89.10034112999011,
+  "exits": [],
+  "block_alert": "2026-12-23daily loss l"
 }
