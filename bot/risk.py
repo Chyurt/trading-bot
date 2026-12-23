@@ -11,7 +11,7 @@ def exit_reason(pos, price, now=None):
         stop = max(stop, high * (1 - trail / 100))                 # the stop follows the price up
     if price <= stop:
         return "trailing-stop (locked in gains)" if stop > pos["stop"] else "stop-loss"
-    if price >= pos["take_profit"]:
+    if pos.get("take_profit") and price >= pos["take_profit"]:
         return "take-profit"
     hold = pos.get("max_hold_hours")
     if hold and now and pos.get("opened"):
