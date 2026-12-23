@@ -81,3 +81,4 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-23T21:18:35+00:00,paper,crypto,ARKM/USD,sell,183.21077046464305,0.05772,10.49,-0.21,stop-loss
 2026-12-23T21:33:51+00:00,paper,crypto,KAS/USD,buy,438.5803330052752,0.02271,10.0,,"momentum pullback on the 15m chart, bull weak market (resting order); practice trade, strategy not proven"
 2026-12-23T21:40:08+00:00,paper,crypto,RAY/USD,sell,8.099801708674008,1.219,9.79,-0.21,stop-loss
+2026-12-23T21:41:24+00:00,paper,crypto,SYRUP/USD,sell,154.37320772705831,0.065,9.95,-0.05,"time-stop (held 6.0h, day-trade limit 6.0h)"

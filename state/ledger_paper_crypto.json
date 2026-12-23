@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 16.413376444760228,
+  "cash": 26.36238388678383,
   "positions": {
     "MON/USD": {
       "qty": 1159.5063285855413,
@@ -28,30 +28,6 @@
       "ref": 0.00859,
       "explore": true,
       "low": 0.00819
-    },
-    "SYRUP/USD": {
-      "qty": 154.37320772705831,
-      "entry_price": 0.06477807999999999,
-      "stop": 0.06371848757193671,
-      "take_profit": 0.06548181491367593,
-      "opened": "2026-12-23T15:40:40+00:00",
-      "params": {
-        "z": -2.0,
-        "stop": 2.5,
-        "rr": 1.2,
-        "trail": null,
-        "bars": 24
-      },
-      "atr": 0.0003206049712253115,
-      "high": 0.06547,
-      "max_hold_hours": 6.0,
-      "strategy": "mean_reversion",
-      "key": "mean_reversion|15m|0",
-      "regime": "bull_weak",
-      "why": "mean reversion on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
-      "ref": 0.06452,
-      "explore": true,
-      "low": 0.06404
     },
     "WLD/USD": {
       "qty": 38.75020297156464,
@@ -176,29 +152,28 @@
       "why": "momentum pullback on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
       "ref": 0.02271,
       "explore": true,
-      "low": 0.02268
+      "low": 0.02264
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 28,
-  "last_agent_run": "2026-12-23T21:40:07+00:00",
-  "last_equity": 85.95545356836323,
+  "last_agent_run": "2026-12-23T21:41:23+00:00",
+  "last_equity": 85.85145466764081,
   "last_prices": {
-    "MON/USD": 0.00833,
-    "RAY/USD": 1.219,
-    "KAS/USD": 0.02271,
-    "CT/USD": 0.1534,
-    "WLD/USD": 0.2547,
-    "BTC/USD": 46859.1,
     "SYRUP/USD": 0.06506,
-    "LTC/USD": 42.13,
-    "TAO/USD": 167.6313
+    "MON/USD": 0.00833,
+    "LTC/USD": 42.15,
+    "TAO/USD": 167.5198,
+    "CT/USD": 0.1534,
+    "WLD/USD": 0.2553,
+    "BTC/USD": 46867.3,
+    "KAS/USD": 0.02264
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46859.1
+    "last": 46867.3
   },
   "last_note": "Watching 166 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
@@ -349,19 +324,27 @@
       "pnl": -0.2102,
       "why": "stop-loss",
       "seen": true
+    },
+    {
+      "t": 1798062083.289163,
+      "sym": "SYRUP/USD",
+      "strategy": "mean_reversion",
+      "pnl": -0.051,
+      "why": "time-stop (held 6.0h, day-trade limit 6.",
+      "seen": true
     }
   ],
   "block_alert": "2026-12-23daily loss l",
   "fee_days": {
     "2026-12-23": {
       "maker": 0.32151,
-      "taker": 0.6436,
+      "taker": 0.72387,
       "maker_usd": 80.38,
-      "taker_usd": 80.42
+      "taker_usd": 90.45
     }
   },
   "loss_run": {
-    "mean_reversion": 2,
+    "mean_reversion": 0,
     "momentum_pullback": 1,
     "relative_strength": 2
   },
@@ -390,6 +373,13 @@
     "RAY/USD": {
       "until": 1798083607.873998,
       "after": 1798062007.873998
+    },
+    "SYRUP/USD": {
+      "until": 1798083683.289163,
+      "after": 1798062083.289163
     }
+  },
+  "rest": {
+    "mean_reversion": 1798105283.287454
   }
 }

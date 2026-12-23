@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-23T21:40:19+00:00 UTC
+- **Updated:** 2026-12-23T21:41:35+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -10,12 +10,11 @@
 
 | Mode | Put in | Value now | Profit/loss | Bot % | Just holding % |
 |---|---|---|---|---|---|
-| crypto | $100.00 | $85.96 | -14.04 | -14.0% | +0.2% (BTC/USD) |
+| crypto | $100.00 | $85.85 | -14.15 | -14.1% | +0.2% (BTC/USD) |
 
 ## Open positions
 
 - **MON/USD** (crypto): 1159.51 bought at 0.01, stop 0.008134, target 0.009959
-- **SYRUP/USD** (crypto): 154.373 bought at 0.06, stop 0.06372, target 0.06548
 - **WLD/USD** (crypto): 38.7502 bought at 0.26, stop 0.2502, no fixed target
 - **TAO/USD** (crypto): 0.0604701 bought at 165.37, stop 161.9, no fixed target
 - **LTC/USD** (crypto): 0.235374 bought at 42.49, stop 41.75, no fixed target
@@ -30,6 +29,7 @@
 
 | Time | Mode | Symbol | Side | USD | P/L | Why |
 |---|---|---|---|---|---|---|
+| 2026-12-23T21:41 | crypto | SYRUP/USD | sell | 9.95 | -0.05 | time-stop (held 6.0h, day-trade limit 6.0h) |
 | 2026-12-23T21:40 | crypto | RAY/USD | sell | 9.79 | -0.21 | stop-loss |
 | 2026-12-23T21:33 | crypto | KAS/USD | buy | 10.0 |  | momentum pullback on the 15m chart, bull weak market (restin |
 | 2026-12-23T21:18 | crypto | ARKM/USD | sell | 10.49 | -0.21 | stop-loss |
@@ -37,7 +37,6 @@
 | 2026-12-23T19:57 | crypto | SHX/USD | sell | 9.9 | -0.1 | time-stop (held 6.0h, day-trade limit 6.0h) |
 | 2026-12-23T19:28 | crypto | RAY/USD | buy | 10.0 |  | relative strength on the 15m chart, bull strong market (rest |
 | 2026-12-23T19:13 | crypto | ARKM/USD | buy | 10.7 |  | relative strength on the 15m chart, bull weak market (restin |
-| 2026-12-23T18:05 | crypto | LTC/USD | buy | 10.0 |  | momentum breakout on the 15m chart, range market (resting or |
 
 Full history: `logs/trades.csv` (trades) and `logs/decisions.jsonl` (every agent vote and reason).
 Help: see `QUICK_REFERENCE.md`.
