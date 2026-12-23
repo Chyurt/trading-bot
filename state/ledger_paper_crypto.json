@@ -150,7 +150,7 @@
       "why": "relative strength on the 15m chart, bull strong market (resting order); practice trade, strategy not proven",
       "ref": 1.2296794070753057,
       "explore": true,
-      "low": 1.229
+      "low": 1.225
     },
     "CT/USD": {
       "qty": 64.90904738599525,
@@ -181,24 +181,24 @@
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 27,
-  "last_agent_run": "2026-12-23T21:24:34+00:00",
-  "last_equity": 86.1055481333843,
+  "last_agent_run": "2026-12-23T21:29:41+00:00",
+  "last_equity": 86.14796848085035,
   "last_prices": {
-    "WLD/USD": 0.2554,
-    "TAO/USD": 167.6433,
-    "LTC/USD": 42.09,
     "CT/USD": 0.1525,
-    "RAY/USD": 1.229,
-    "MON/USD": 0.00834,
+    "LTC/USD": 42.16,
+    "RAY/USD": 1.226,
+    "MON/USD": 0.00837,
+    "BTC/USD": 46884.7,
     "SYRUP/USD": 0.06489,
-    "BTC/USD": 46810.8
+    "TAO/USD": 168.0271,
+    "WLD/USD": 0.2552
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46810.8
+    "last": 46884.7
   },
-  "last_note": "Watching 167 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 169 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
