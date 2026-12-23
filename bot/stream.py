@@ -146,6 +146,7 @@ class Stream:
         self.micro = Micro()
         self.positions, self._pos_t = {}, 0.0
         self.crossed_at = None
+        self.flushed = 0
 
     # ---- message handling (pure, so it can be tested without a network)
     def handle(self, raw, now=None):
@@ -231,6 +232,7 @@ class Stream:
         if not self.up or now - self.last_msg > 15:
             return
         have = {k for k, q in self.bars.items() if len(q) >= 100}
+        self.flushed = sum(k[1] == 15 for k in have)
         for k in have:
             f = data.cache_file(*k)
             if k in self.dirty or now - (os.path.getmtime(f) if os.path.exists(f) else 0) > 120:
@@ -271,6 +273,7 @@ class Stream:
                     async for raw in ws:
                         back = 1
                         self.handle(raw)
+                        await asyncio.sleep(0)
                         if self.stop_:
                             return
             except Exception as e:
@@ -288,11 +291,12 @@ class Stream:
         import websockets
         return websockets.connect(URL, max_size=2 ** 25, ping_interval=20, ping_timeout=20)
 
-    def ready(self, wait=75):
+    def ready(self, wait=120):
         """Give the feed a moment to deliver its candles, so the first check doesn't have to request them one by one."""
         end = time.time() + wait
         while time.time() < end:
-            if sum(len(q) >= 100 for q in list(self.bars.values())) >= 0.95 * 3 * len(self.symbols) and os.path.exists(QUOTES) and time.time() - os.path.getmtime(QUOTES) < 10:
+            # young coins have few 4h candles, so count feeds that have delivered anything, and check the files are really there
+            if len(self.bars) >= 0.95 * 3 * len(self.symbols) and self.flushed >= 0.95 * len(self.symbols) and os.path.exists(QUOTES) and time.time() - os.path.getmtime(QUOTES) < 10:
                 return True
             time.sleep(1)
         return False
@@ -322,9 +326,13 @@ class Stream:
             back = min(back * 2, 60)
 
     async def _read(self, ws):
+        n = 0
         async for raw in ws:
             for r in self.handle(raw):
                 await ws.send(json.dumps(r))
+            n += 1
+            if n % 20 == 0:
+                await asyncio.sleep(0)             # a busy feed must not starve the once-a-second work
             if self.stop_:
                 break
         raise ConnectionError("feed closed")

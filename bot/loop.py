@@ -152,7 +152,9 @@ def run():
     feed = start_feed(wake)
     maybe_start_lab()
     if feed:
-        print("live feed ready" if feed.ready() else "live feed still filling; the first check may be slow", flush=True)
+        t0, good = time.time(), feed.ready()
+        print(f"live feed {'ready' if good else 'still filling, the first check may be slow'} after {time.time() - t0:.0f}s "
+              f"({len(feed.bars)} candle feeds, {feed.flushed} coins saved, {feed.n} messages{', problem: ' + feed.err if feed.err else ''})", flush=True)
     print(f"always-on: a check every {every / 60:g} min for {run_for / 3600:g} h")
     while True:
         tick = time.time()
