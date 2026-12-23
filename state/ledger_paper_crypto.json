@@ -170,22 +170,22 @@
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 19,
-  "last_agent_run": "2026-12-23T15:20:40+00:00",
-  "last_equity": 87.08098020895896,
+  "last_agent_run": "2026-12-23T15:25:40+00:00",
+  "last_equity": 87.01464863609169,
   "last_prices": {
-    "STX/USD": 0.1782,
-    "BTC/USD": 46153.6,
-    "ZIG/USD": 0.02641,
-    "SKY/USD": 0.04282,
-    "BASED/USD": 0.05971,
+    "MON/USD": 0.00848,
+    "ASTER/USD": 0.40417,
+    "SKY/USD": 0.04288,
+    "ZIG/USD": 0.02632,
+    "BTC/USD": 46236.8,
     "SHX/USD": 0.002744,
-    "MON/USD": 0.00855,
-    "ASTER/USD": 0.40391
+    "BASED/USD": 0.05971,
+    "STX/USD": 0.1787
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46153.6
+    "last": 46236.8
   },
   "last_note": "Watching 171 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
@@ -266,30 +266,7 @@
   "peak_equity": 89.2018705779019,
   "last_trade_ts": 1798037824.882149,
   "idle_alert_day": "2026-12-23",
-  "orders": {
-    "SUSHI/USD": {
-      "key": "volatility_breakout|4h|1",
-      "strategy": "volatility_breakout",
-      "tf": "4h",
-      "regime": "bear_weak",
-      "params": {
-        "sq": 0.2,
-        "stop": 2.0,
-        "rr": 3.0,
-        "trail": null,
-        "bars": 48
-      },
-      "atr": 0.0028804138869908064,
-      "ev": -0.745,
-      "explore": true,
-      "limit": 0.1285,
-      "usd": 10.0,
-      "stop_pct": 4.424598904747782,
-      "t": 1797996059.838978,
-      "exp": 1798039259.838978,
-      "txid": null
-    }
-  },
+  "orders": {},
   "risk_epoch": "2.0",
   "epoch_start": "2026-12-23T02:07:08+00:00",
   "epoch_equity": 89.10034112999011,
