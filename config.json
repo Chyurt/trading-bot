@@ -1,6 +1,6 @@
 {
-  "paused": false,
-  "liquidate_now": false,
+  "paused": true,
+  "liquidate_now": true,
   "trading": "paper",
   "live_confirmed": false,
   "live_crypto_broker": "kraken",
