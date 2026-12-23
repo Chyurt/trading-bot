@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-23T03:00:37+00:00 UTC
+- **Updated:** 2026-12-23T03:06:03+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -18,7 +18,7 @@ None right now.
 
 ## Latest notes
 
-- crypto: Watching 106 coins. No strategy has proven itself yet; testing in the shadow book.
+- crypto: Watching 107 coins. No strategy has proven itself yet; testing in the shadow book.
 
 ## Recent trades
 
