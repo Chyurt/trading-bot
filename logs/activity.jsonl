@@ -1242,3 +1242,4 @@
 {"time": "2026-12-23T11:16:05+00:00", "kind": "vote", "text": "old mean reversion setup on the 15m chart. Shadow trade only: not proven yet", "symbol": "ETH/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 1516.1}
 {"time": "2026-12-23T11:16:05+00:00", "kind": "vote", "text": "old mean reversion setup on the 15m chart. Shadow trade only: not proven yet", "symbol": "XMR/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 353.3}
 {"time": "2026-12-23T11:16:58+00:00", "kind": "scan", "text": "JASMY/USD: buy order at 0.00272 cancelled, the price never came to it.", "symbol": "JASMY/USD", "mode": "crypto"}
+{"time": "2026-12-23T11:26:03+00:00", "kind": "sell", "text": "SOLD XRP/USD at 0.7654: stop-loss (profit/loss -0.21 USD)", "symbol": "XRP/USD", "mode": "crypto"}

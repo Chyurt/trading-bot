@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 42.017636597193,
+  "cash": 52.07975244934823,
   "positions": {
     "MON/USD": {
       "qty": 1214.6535807987561,
@@ -73,49 +73,26 @@
       "why": "relative strength on the 15m chart, bear weak market (resting order); practice trade, strategy not proven",
       "ref": 1.06854,
       "explore": true
-    },
-    "XRP/USD": {
-      "qty": 13.259039333927833,
-      "entry_price": 0.77456592,
-      "stop": 0.7654367031358517,
-      "take_profit": null,
-      "opened": "2026-12-23T10:34:04+00:00",
-      "params": {
-        "trend": 1.5,
-        "stop": 2.0,
-        "rr": null,
-        "trail": 3.0,
-        "bars": 72
-      },
-      "atr": 0.003021648432074184,
-      "high": 0.77148,
-      "max_hold_hours": 18.0,
-      "strategy": "momentum_pullback",
-      "key": "momentum_pullback|15m|0",
-      "regime": "bull_weak",
-      "why": "momentum pullback on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
-      "ref": 0.77148,
-      "explore": true
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 9,
-  "last_agent_run": "2026-12-23T11:21:48+00:00",
-  "last_equity": 88.18544719287864,
+  "last_agent_run": "2026-12-23T11:26:01+00:00",
+  "last_equity": 88.12697990672328,
   "last_prices": {
-    "EURC/USD": 1.06825,
-    "MON/USD": 0.00834,
-    "BTC/USD": 47160.8,
     "XPL/USD": 0.02388,
-    "XRP/USD": 0.76609
+    "XRP/USD": 0.76539,
+    "MON/USD": 0.00837,
+    "BTC/USD": 47161.7,
+    "EURC/USD": 1.06829
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47160.8
+    "last": 47161.7
   },
-  "last_note": "Watching 167 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 171 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
