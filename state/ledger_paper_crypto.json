@@ -3,31 +3,8 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 28.079806938918452,
+  "cash": 38.521381712992884,
   "positions": {
-    "MON/USD": {
-      "qty": 1214.6535807987561,
-      "entry_price": 0.0082328,
-      "stop": 0.008010167574747958,
-      "take_profit": 0.008674581063130108,
-      "opened": "2026-12-23T04:54:20+00:00",
-      "params": {
-        "trend": 2.5,
-        "stop": 2.0,
-        "rr": 2.5,
-        "trail": null,
-        "bars": 36
-      },
-      "atr": 9.49162126260214e-05,
-      "high": 0.00866,
-      "max_hold_hours": 9.0,
-      "strategy": "momentum_pullback",
-      "key": "momentum_pullback|15m|1",
-      "regime": "bull_weak",
-      "why": "momentum pullback on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
-      "ref": 0.0082,
-      "explore": true
-    },
     "XPL/USD": {
       "qty": 418.6700026292476,
       "entry_price": 0.02388516,
@@ -124,22 +101,22 @@
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 12,
-  "last_agent_run": "2026-12-23T12:28:32+00:00",
-  "last_equity": 88.50309098359662,
+  "last_agent_run": "2026-12-23T12:31:24+00:00",
+  "last_equity": 88.44503920545817,
   "last_prices": {
-    "XPL/USD": 0.02408,
-    "EURC/USD": 1.0677,
-    "MON/USD": 0.00863,
-    "BTC/USD": 47330.9,
-    "PAXG/USD": 3580.78,
-    "BASED/USD": 0.06022
+    "BTC/USD": 47331.9,
+    "XPL/USD": 0.02409,
+    "EURC/USD": 1.06747,
+    "PAXG/USD": 3576.19,
+    "BASED/USD": 0.06022,
+    "MON/USD": 0.00869
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47330.9
+    "last": 47331.9
   },
-  "last_note": "Watching 177 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 175 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
