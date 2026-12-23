@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-23T12:43:36+00:00 UTC
+- **Updated:** 2026-12-23T12:48:36+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -10,14 +10,15 @@
 
 | Mode | Put in | Value now | Profit/loss | Bot % | Just holding % |
 |---|---|---|---|---|---|
-| crypto | $100.00 | $88.55 | -11.45 | -11.4% | +1.2% (BTC/USD) |
+| crypto | $100.00 | $88.52 | -11.48 | -11.5% | +1.1% (BTC/USD) |
 
 ## Open positions
 
-- **XPL/USD** (crypto): 418.67 bought at 0.02, stop 0.02363, no fixed target
+- **XPL/USD** (crypto): 418.67 bought at 0.02, stop 0.02367, no fixed target
 - **EURC/USD** (crypto): 14.8674 bought at 1.07, stop 1.067, no fixed target
 - **PAXG/USD** (crypto): 0.00390705 bought at 3598.63, stop 3573, no fixed target
 - **BASED/USD** (crypto): 165.975 bought at 0.06, stop 0.05868, target 0.06161
+- **SKY/USD** (crypto): 232.334 bought at 0.04, stop 0.04165, target 0.04433
 
 ## Latest notes
 
@@ -27,6 +28,7 @@
 
 | Time | Mode | Symbol | Side | USD | P/L | Why |
 |---|---|---|---|---|---|---|
+| 2026-12-23T12:48 | crypto | SKY/USD | buy | 10.0 |  | mean reversion on the 15m chart, range market (resting order |
 | 2026-12-23T12:31 | crypto | MON/USD | sell | 10.44 | 0.44 | take-profit |
 | 2026-12-23T12:03 | crypto | ASTER/USD | sell | 12.82 | 0.06 | stop-loss |
 | 2026-12-23T11:43 | crypto | ASTER/USD | buy | 12.76 |  | relative strength on the 15m chart, bull strong market (rest |
@@ -34,7 +36,6 @@
 | 2026-12-23T11:29 | crypto | PAXG/USD | buy | 14.06 |  | relative strength on the 15m chart, range market (resting or |
 | 2026-12-23T11:26 | crypto | XRP/USD | sell | 10.06 | -0.21 | stop-loss |
 | 2026-12-23T10:57 | crypto | BASED/USD | sell | 9.7 | -0.3 | stop-loss |
-| 2026-12-23T10:34 | crypto | XRP/USD | buy | 10.27 |  | momentum pullback on the 15m chart, bull weak market (restin |
 
 Full history: `logs/trades.csv` (trades) and `logs/decisions.jsonl` (every agent vote and reason).
 Help: see `QUICK_REFERENCE.md`.
