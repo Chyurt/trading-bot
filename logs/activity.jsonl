@@ -1411,3 +1411,4 @@
 {"time": "2026-12-23T16:30:22+00:00", "kind": "vote", "text": "old order book imbalance setup on the 15m chart. Shadow trade only: barely moves (normal swing 0.56%), so fees would eat any gain", "symbol": "DOGE/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 0.0487857}
 {"time": "2026-12-23T16:35:16+00:00", "kind": "buy", "text": "BOUGHT CAP/USD ($10.00): mean reversion on the 15m chart, range market (resting order); practice trade, strategy not proven. Stop 0.0896544, target 0.0940757, expected -1.29% after costs.", "symbol": "CAP/USD", "mode": "crypto"}
 {"time": "2026-12-23T16:39:31+00:00", "kind": "sell", "text": "SOLD ASTER/USD at 0.4007: stop-loss (profit/loss -0.24 USD)", "symbol": "ASTER/USD", "mode": "crypto"}
+{"time": "2026-12-23T16:39:46+00:00", "kind": "sell", "text": "SOLD CAP/USD at 0.0896: stop-loss (profit/loss -0.35 USD)", "symbol": "CAP/USD", "mode": "crypto"}

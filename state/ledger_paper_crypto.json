@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 27.315898043523113,
+  "cash": 36.96389052930972,
   "positions": {
     "BASED/USD": {
       "qty": 165.97499354357277,
@@ -124,52 +124,26 @@
       "ref": 0.06452,
       "explore": true,
       "low": 0.06421
-    },
-    "CAP/USD": {
-      "qty": 108.65937342444023,
-      "entry_price": 0.09203071658565949,
-      "stop": 0.08965436206569416,
-      "take_profit": null,
-      "opened": "2026-12-23T16:35:16+00:00",
-      "maker_tp": 0.0940756982785882,
-      "params": {
-        "z": -2.0,
-        "stop": 2.5,
-        "rr": 1.2,
-        "trail": null,
-        "bars": 24
-      },
-      "atr": 0.0008038793114352807,
-      "high": 0.09166406034428236,
-      "max_hold_hours": 6.0,
-      "strategy": "mean_reversion",
-      "key": "mean_reversion|15m|0",
-      "regime": "range",
-      "why": "mean reversion on the 15m chart, range market (resting order); practice trade, strategy not proven",
-      "ref": 0.09166406034428236,
-      "explore": true,
-      "low": 0.089936
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 21,
-  "last_agent_run": "2026-12-23T16:39:29+00:00",
-  "last_equity": 86.84231973678152,
+  "last_agent_run": "2026-12-23T16:39:45+00:00",
+  "last_equity": 86.7157938846152,
   "last_prices": {
-    "ASTER/USD": 0.40074,
-    "CAP/USD": 0.089936,
-    "BASED/USD": 0.06065,
-    "SYRUP/USD": 0.06436,
     "STX/USD": 0.1803,
-    "SHX/USD": 0.002733,
-    "BTC/USD": 46808.2,
-    "MON/USD": 0.00844
+    "SYRUP/USD": 0.06436,
+    "BTC/USD": 46813.2,
+    "BASED/USD": 0.06065,
+    "SHX/USD": 0.002742,
+    "CAP/USD": 0.089532,
+    "MON/USD": 0.00841
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46808.2
+    "last": 46813.2
   },
   "last_note": "Watching 169 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
@@ -295,19 +269,27 @@
       "pnl": -0.2399,
       "why": "stop-loss",
       "seen": true
+    },
+    {
+      "t": 1798043985.3905,
+      "sym": "CAP/USD",
+      "strategy": "mean_reversion",
+      "pnl": -0.352,
+      "why": "stop-loss",
+      "seen": true
     }
   ],
   "block_alert": "2026-12-23daily loss l",
   "fee_days": {
     "2026-12-23": {
       "maker": 0.03984,
-      "taker": 0.16111,
+      "taker": 0.23896,
       "maker_usd": 9.96,
-      "taker_usd": 20.13
+      "taker_usd": 29.86
     }
   },
   "loss_run": {
-    "mean_reversion": 0,
+    "mean_reversion": 1,
     "momentum_pullback": 1
   },
   "daily_reset": "2026-12-23 11:15",
@@ -315,6 +297,10 @@
     "ASTER/USD": {
       "until": 1798065569.539773,
       "after": 1798043969.539773
+    },
+    "CAP/USD": {
+      "until": 1798065585.3905,
+      "after": 1798043985.3905
     }
   }
 }

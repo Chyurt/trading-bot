@@ -77,3 +77,4 @@
 {"time": "2026-12-23T16:12:06+00:00", "subject": "crypto: SOLD SKY/USD (+0.21)", "body": "Sold 232.334 SKY/USD at 0.04. Reason: take-profit\nProfit/loss: +0.21 USD (after simulated fees and slippage)"}
 {"time": "2026-12-23T16:35:16+00:00", "subject": "crypto: BOUGHT CAP/USD ($10.00)", "body": "mean reversion on the 15m chart, range market (resting order); practice trade, strategy not proven\nStop 0.0896544, target 0.0940757, expected -1.29% after costs."}
 {"time": "2026-12-23T16:39:31+00:00", "subject": "crypto: SOLD ASTER/USD (-0.24)", "body": "Sold 24.5639 ASTER/USD at 0.40. Reason: stop-loss\nProfit/loss: -0.24 USD (after simulated fees and slippage)"}
+{"time": "2026-12-23T16:39:46+00:00", "subject": "crypto: SOLD CAP/USD (-0.35)", "body": "Sold 108.659 CAP/USD at 0.09. Reason: stop-loss\nProfit/loss: -0.35 USD (after simulated fees and slippage)"}
