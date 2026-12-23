@@ -257,18 +257,55 @@ class Stream:
 
     # ---- network
     async def _run(self):
-        connect = self.connect
-        if connect is None:
-            import websockets
-            connect = lambda: websockets.connect(URL, max_size=2 ** 25, ping_interval=20, ping_timeout=20)
+        # Kraken allows one candle length per coin on each connection, so 1h and 4h candles get their own
+        await asyncio.gather(self._main(), *(self._candles(iv) for iv in (60, 240)))
+
+    async def _candles(self, iv):
         back = 1
         while not self.stop_:
             try:
-                async with connect() as ws:
+                async with self._connect() as ws:
+                    for i in range(0, len(self.symbols), 50):
+                        await ws.send(json.dumps({"method": "subscribe", "params": {"channel": "ohlc", "symbol": self.symbols[i:i + 50], "interval": iv}}))
+                        await asyncio.sleep(0.2)
+                    async for raw in ws:
+                        back = 1
+                        self.handle(raw)
+                        if self.stop_:
+                            return
+            except Exception as e:
+                self.err = f"{iv}-minute candles: {type(e).__name__}: {str(e)[:80]}"
+            for k in [k for k in self.bars if k[1] == iv]:         # don't keep serving candles that stopped updating
+                del self.bars[k]
+            if self.stop_:
+                return
+            await asyncio.sleep(back)
+            back = min(back * 2, 60)
+
+    def _connect(self):
+        if self.connect:
+            return self.connect()
+        import websockets
+        return websockets.connect(URL, max_size=2 ** 25, ping_interval=20, ping_timeout=20)
+
+    def ready(self, wait=75):
+        """Give the feed a moment to deliver its candles, so the first check doesn't have to request them one by one."""
+        end = time.time() + wait
+        while time.time() < end:
+            if sum(len(q) >= 100 for q in list(self.bars.values())) >= 0.95 * 3 * len(self.symbols) and os.path.exists(QUOTES) and time.time() - os.path.getmtime(QUOTES) < 10:
+                return True
+            time.sleep(1)
+        return False
+
+    async def _main(self):
+        back = 1
+        while not self.stop_:
+            try:
+                async with self._connect() as ws:
                     self.up, self.books, back = True, {}, 1
                     for i in range(0, len(self.symbols), 50):
                         part = self.symbols[i:i + 50]
-                        subs = [{"channel": "ticker", "symbol": part}] + [{"channel": "ohlc", "symbol": part, "interval": iv} for iv in (15, 60, 240)]
+                        subs = [{"channel": "ticker", "symbol": part}] + [{"channel": "ohlc", "symbol": part, "interval": 15}]
                         for p in subs:
                             await ws.send(json.dumps({"method": "subscribe", "params": p}))
                             await asyncio.sleep(0.2)

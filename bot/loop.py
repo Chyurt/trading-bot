@@ -151,6 +151,8 @@ def run():
     wake = threading.Event()
     feed = start_feed(wake)
     maybe_start_lab()
+    if feed:
+        print("live feed ready" if feed.ready() else "live feed still filling; the first check may be slow", flush=True)
     print(f"always-on: a check every {every / 60:g} min for {run_for / 3600:g} h")
     while True:
         tick = time.time()
