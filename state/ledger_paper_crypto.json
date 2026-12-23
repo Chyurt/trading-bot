@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 32.317986595891014,
+  "cash": 42.017636597193,
   "positions": {
     "MON/USD": {
       "qty": 1214.6535807987561,
@@ -49,29 +49,6 @@
       "regime": "bull_weak",
       "why": "momentum pullback on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
       "ref": 0.02379,
-      "explore": true
-    },
-    "BASED/USD": {
-      "qty": 162.7477020024477,
-      "entry_price": 0.0614448,
-      "stop": 0.06016256970413192,
-      "take_profit": null,
-      "opened": "2026-12-23T05:17:18+00:00",
-      "params": {
-        "trend": 1.5,
-        "stop": 2.0,
-        "rr": null,
-        "trail": 3.0,
-        "bars": 72
-      },
-      "atr": 0.001185810098622694,
-      "high": 0.06372,
-      "max_hold_hours": 72.0,
-      "strategy": "momentum_pullback",
-      "key": "momentum_pullback|1h|0",
-      "regime": "bull_strong",
-      "why": "momentum pullback on the 1h chart, bull strong market (resting order); practice trade, strategy not proven",
-      "ref": 0.0612,
       "explore": true
     },
     "EURC/USD": {
@@ -124,22 +101,22 @@
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 9,
-  "last_agent_run": "2026-12-23T10:56:52+00:00",
-  "last_equity": 88.33698663321373,
+  "last_agent_run": "2026-12-23T10:57:49+00:00",
+  "last_equity": 88.19584984830101,
   "last_prices": {
-    "BTC/USD": 47149.3,
-    "XRP/USD": 0.76667,
-    "EURC/USD": 1.06825,
+    "BTC/USD": 47151.0,
     "MON/USD": 0.00835,
-    "BASED/USD": 0.06046,
-    "XPL/USD": 0.02386
+    "BASED/USD": 0.06011,
+    "XPL/USD": 0.02386,
+    "EURC/USD": 1.06825,
+    "XRP/USD": 0.76659
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47149.3
+    "last": 47151.0
   },
-  "last_note": "Watching 171 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 172 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
