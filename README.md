@@ -292,7 +292,7 @@ rules where you live. This is not financial advice.
 
 **How a strategy earns the right to trade.** Every setup from every strategy is followed to its real result as a *shadow trade*, with no money. The practice account only trades a strategy version that has passed the history test (below) or has at least 80 shadow trades, spread over 30 separate 3-hour periods, whose average is clearly above zero after fees. Strategies that start losing are suspended again. If nothing has earned it, the account waits.
 
-**Active practice** (`active_practice` under modes > crypto, or Settings). Practice money only. The bot also trades strategies that have not proven themselves, about $10 at a time, within the normal risk limits. Strategies that clearly lose after 80 shadow trades are still suspended. It is ignored completely when real money is on.
+**Active practice** (`active_practice` under modes > crypto, or Settings). Practice money only. The bot also trades strategies that have not proven themselves, about $10 at a time, within the normal risk limits. Strategies that clearly lose after 80 shadow trades are still suspended. It is ignored completely when real money is on. With `active.loss_limits` set to false, the daily, weekly and drawdown limits are off for practice money. Every trade still has its own stop.
 
 **Strategies.** A: momentum breakouts and pullbacks. B: mean reversion. C: volatility breakouts. F: relative strength. Each runs on 15-minute, 1-hour and 4-hour charts in two versions. D (order-book pressure) is measured live and reported, but does not trade. E (pairs trading) is off because it needs short selling. The 12 strategies from the previous version are still followed as shadow trades (names starting with "old").
 

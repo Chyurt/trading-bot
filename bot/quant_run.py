@@ -284,15 +284,16 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live
     peak = led.d["peak_equity"] = max(led.d.get("peak_equity") or equity, equity)
     dd = (1 - equity / peak) * 100 if peak else 0.0
     block = ""
+    limits = not (act and (mcfg.get("active") or {}).get("loss_limits") is False)      # can only be off for practice money: act is never true on a real account
     if not allow_new:
         block = "new buys are paused in your settings"
     elif halt or fee_block:
         block = halt or fee_block
-    elif equity <= led.d["day_start_equity"] * (1 - rk["daily_loss_pct"] / 100):
+    elif limits and equity <= led.d["day_start_equity"] * (1 - rk["daily_loss_pct"] / 100):
         block = f"daily loss limit ({rk['daily_loss_pct']:g}%) reached"
-    elif equity <= led.d["week_start_equity"] * (1 - rk["weekly_loss_pct"] / 100):
+    elif limits and equity <= led.d["week_start_equity"] * (1 - rk["weekly_loss_pct"] / 100):
         block = f"weekly loss limit ({rk['weekly_loss_pct']:g}%) reached"
-    elif dd >= rk["max_drawdown_pct"]:
+    elif limits and dd >= rk["max_drawdown_pct"]:
         block = f"account is {dd:.1f}% below its peak (limit {rk['max_drawdown_pct']:g}%)"
     if block and allow_new and led.d.get("block_alert") != today + block[:12]:
         led.d["block_alert"] = today + block[:12]
@@ -427,7 +428,7 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live
     ap = [r["key"] for r in strat if r["status"] == "approved"]
     timing["whole_check_ms"] = round((time.perf_counter() - t_start) * 1000)
     timing["load_candles_ms"] = round(timing["load_candles_ms"])
-    out = {"v": 2, "time": iso(t), "mode": mode, "regime": regimes.get(bsym, "unknown"), "regime_counts": _count(regimes.get(s) for s in good if s in regimes), "coins": len(good), "bad": len(bad), "block": block, "active": act, "arena": arena.table(race), "arena_recent": race["recent"][-10:][::-1], "money": _money(led, mcfg, now_ts, fee_info), "positions": _explain(led, prices, mcfg, stats, now_ts), "resting": _rest_list(led, now_ts),
+    out = {"v": 2, "time": iso(t), "mode": mode, "regime": regimes.get(bsym, "unknown"), "regime_counts": _count(regimes.get(s) for s in good if s in regimes), "coins": len(good), "bad": len(bad), "block": block, "active": act, "loss_limits": limits, "arena": arena.table(race), "arena_recent": race["recent"][-10:][::-1], "money": _money(led, mcfg, now_ts, fee_info), "positions": _explain(led, prices, mcfg, stats, now_ts), "resting": _rest_list(led, now_ts),
            "drawdown_pct": round(dd, 2), "epoch": {"start": led.d.get("epoch_start"), "equity": led.d.get("epoch_equity")}, "risk": rk, "fees": S.fees(mcfg), "funnel": fun, "funnel_days": fun_all, "latest": recent, "strategies": strat, "open_shadow": len(pend),
            "shadow": _shadow_summary(stats, now_ts), "idle": _idle(idle_h, ap, block, fun, fun_all, lab, stats) if idle_h >= 4 else None, "orders": {s: {k: o[k] for k in ("limit", "usd", "key", "exp")} for s, o in orders.items()},
            "timing": timing, "feed": live_h.get("connected", False), "errors": errors[:8]}
