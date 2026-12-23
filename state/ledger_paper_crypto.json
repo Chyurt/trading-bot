@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 36.941399936256886,
+  "cash": 26.941399936256886,
   "positions": {
     "MON/USD": {
       "qty": 1159.5063285855413,
@@ -92,7 +92,7 @@
         "bars": 48
       },
       "atr": 0.0027299513936128433,
-      "high": 0.2653,
+      "high": 0.2655,
       "max_hold_hours": 12.0,
       "strategy": "momentum_breakout",
       "key": "momentum_breakout|15m|1",
@@ -126,27 +126,53 @@
       "ref": 164.7120127247689,
       "explore": true,
       "low": 164.2968
+    },
+    "LTC/USD": {
+      "qty": 0.23537373592989586,
+      "entry_price": 42.48562381224394,
+      "stop": 41.74815027237411,
+      "take_profit": null,
+      "opened": "2026-12-23T18:05:41+00:00",
+      "maker_tp": 44.020982697793755,
+      "params": {
+        "rvol": 2.5,
+        "stop": 2.5,
+        "rr": 3.0,
+        "trail": null,
+        "bars": 48
+      },
+      "atr": 0.22728324254196455,
+      "high": 42.31635837872902,
+      "max_hold_hours": 12.0,
+      "strategy": "momentum_breakout",
+      "key": "momentum_breakout|15m|1",
+      "regime": "range",
+      "why": "momentum breakout on the 15m chart, range market (resting order); practice trade, strategy not proven",
+      "ref": 42.31635837872902,
+      "explore": true,
+      "low": 42.48562381224394
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
-  "trades_today": 23,
-  "last_agent_run": "2026-12-23T18:00:10+00:00",
-  "last_equity": 86.66565821489534,
+  "trades_today": 24,
+  "last_agent_run": "2026-12-23T18:05:30+00:00",
+  "last_equity": 86.43207748699906,
   "last_prices": {
-    "SHX/USD": 0.002725,
-    "SYRUP/USD": 0.06498,
-    "BTC/USD": 46885.3,
-    "TAO/USD": 165.335,
-    "WLD/USD": 0.2649,
-    "MON/USD": 0.00823
+    "MON/USD": 0.00823,
+    "BTC/USD": 46820.3,
+    "WLD/USD": 0.2587,
+    "SYRUP/USD": 0.06513,
+    "SHX/USD": 0.002735,
+    "TAO/USD": 165.4184,
+    "LTC/USD": 42.24
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46885.3
+    "last": 46820.3
   },
-  "last_note": "Watching 173 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 172 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -223,7 +249,7 @@
     "f|ICP/USD": "2026-12-21T03:26:54+00:00"
   },
   "peak_equity": 89.2018705779019,
-  "last_trade_ts": 1798045080.779653,
+  "last_trade_ts": 1798049130.401788,
   "idle_alert_day": "2026-12-23",
   "orders": {
     "RENDER/USD": {
@@ -268,28 +294,6 @@
       "stop_pct": 0.7469595241381376,
       "t": 1798047910.59828,
       "exp": 1798053310.59828,
-      "txid": null
-    },
-    "LTC/USD": {
-      "key": "momentum_breakout|15m|1",
-      "strategy": "momentum_breakout",
-      "tf": "15m",
-      "regime": "range",
-      "params": {
-        "rvol": 2.5,
-        "stop": 2.5,
-        "rr": 3.0,
-        "trail": null,
-        "bars": 48
-      },
-      "atr": 0.22728324254196455,
-      "ev": -1.585,
-      "explore": true,
-      "limit": 42.31635837872902,
-      "usd": 10.0,
-      "stop_pct": 1.339165935316784,
-      "t": 1798048810.735717,
-      "exp": 1798054210.735717,
       "txid": null
     }
   },
@@ -343,9 +347,9 @@
   "block_alert": "2026-12-23daily loss l",
   "fee_days": {
     "2026-12-23": {
-      "maker": 0.11952,
+      "maker": 0.15936,
       "taker": 0.40015,
-      "maker_usd": 29.88,
+      "maker_usd": 39.84,
       "taker_usd": 50.0
     }
   },

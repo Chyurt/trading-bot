@@ -73,3 +73,4 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-23T16:58:10+00:00,paper,crypto,TAO/USD,buy,0.060470145424019954,164.7120127247689,10.0,,"momentum breakout on the 15m chart, bear weak market (resting order); practice trade, strategy not proven"
 2026-12-23T17:24:02+00:00,paper,crypto,STX/USD,sell,55.73676196166649,0.1811,10.01,0.01,take-profit
 2026-12-23T17:34:02+00:00,paper,crypto,BASED/USD,sell,165.97499354357277,0.06058,9.97,-0.03,"time-stop (held 6.0h, day-trade limit 6.0h)"
+2026-12-23T18:05:41+00:00,paper,crypto,LTC/USD,buy,0.23537373592989586,42.31635837872902,10.0,,"momentum breakout on the 15m chart, range market (resting order); practice trade, strategy not proven"
