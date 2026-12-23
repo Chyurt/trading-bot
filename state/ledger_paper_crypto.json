@@ -101,22 +101,21 @@
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 14,
-  "last_agent_run": "2026-12-23T13:39:56+00:00",
-  "last_equity": 88.23346508025591,
+  "last_agent_run": "2026-12-23T13:45:56+00:00",
+  "last_equity": 88.08414274595036,
   "last_prices": {
-    "BTC/USD": 46938.6,
-    "MON/USD": 0.00847,
-    "XPL/USD": 0.02425,
-    "EURC/USD": 1.06747,
-    "BASED/USD": 0.06097,
-    "SKY/USD": 0.0433
+    "BTC/USD": 46814.9,
+    "BASED/USD": 0.06077,
+    "MON/USD": 0.00843,
+    "SKY/USD": 0.04318,
+    "XPL/USD": 0.02415
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46938.6
+    "last": 46814.9
   },
-  "last_note": "Watching 169 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 170 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -216,6 +215,28 @@
       "stop_pct": 4.424598904747782,
       "t": 1797996059.838978,
       "exp": 1798039259.838978,
+      "txid": null
+    },
+    "SHX/USD": {
+      "key": "mean_reversion|15m|0",
+      "strategy": "mean_reversion",
+      "tf": "15m",
+      "regime": "range",
+      "params": {
+        "z": -2.0,
+        "stop": 2.5,
+        "rr": 1.2,
+        "trail": null,
+        "bars": 24
+      },
+      "atr": 1.3785169952442955e-05,
+      "ev": -1.279,
+      "explore": true,
+      "limit": 0.002745,
+      "usd": 10.0,
+      "stop_pct": 1.2473009367031267,
+      "t": 1798033556.068255,
+      "exp": 1798036256.068255,
       "txid": null
     }
   },
