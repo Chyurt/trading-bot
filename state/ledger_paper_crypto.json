@@ -92,7 +92,7 @@
         "bars": 48
       },
       "atr": 0.0027299513936128433,
-      "high": 0.2655,
+      "high": 0.2657,
       "max_hold_hours": 12.0,
       "strategy": "momentum_breakout",
       "key": "momentum_breakout|15m|1",
@@ -142,7 +142,7 @@
         "bars": 48
       },
       "atr": 0.22728324254196455,
-      "high": 42.33,
+      "high": 42.45,
       "max_hold_hours": 12.0,
       "strategy": "momentum_breakout",
       "key": "momentum_breakout|15m|1",
@@ -150,29 +150,29 @@
       "why": "momentum breakout on the 15m chart, range market (resting order); practice trade, strategy not proven",
       "ref": 42.31635837872902,
       "explore": true,
-      "low": 42.24
+      "low": 42.22
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 24,
-  "last_agent_run": "2026-12-23T18:11:30+00:00",
-  "last_equity": 86.40095622678784,
+  "last_agent_run": "2026-12-23T18:17:30+00:00",
+  "last_equity": 86.55440373706415,
   "last_prices": {
+    "WLD/USD": 0.2609,
+    "SYRUP/USD": 0.06515,
+    "LTC/USD": 42.45,
+    "TAO/USD": 165.6431,
+    "MON/USD": 0.00823,
     "SHX/USD": 0.002727,
-    "SYRUP/USD": 0.06484,
-    "BTC/USD": 46799.4,
-    "WLD/USD": 0.2598,
-    "MON/USD": 0.00822,
-    "TAO/USD": 165.3385,
-    "LTC/USD": 42.31
+    "BTC/USD": 46856.1
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46799.4
+    "last": 46856.1
   },
-  "last_note": "Watching 172 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 171 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
