@@ -8,15 +8,15 @@
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 1,
-  "last_agent_run": "2026-12-23T02:53:09+00:00",
+  "last_agent_run": "2026-12-23T02:59:09+00:00",
   "last_equity": 89.10034112999011,
   "last_prices": {
-    "BTC/USD": 47109.3
+    "BTC/USD": 47275.3
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47109.3
+    "last": 47275.3
   },
   "last_note": "Watching 106 coins. No strategy has proven itself yet; testing in the shadow book.",
   "loss_alert_day": "2026-12-22",

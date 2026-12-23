@@ -34,3 +34,5 @@
 {"bar":1797990300,"sym":"ZEUS/USD","key":"old_momentum|15m|0","regime":"range","taken":false,"no":"only $85,927 traded a day: too thin to trade","ev":null,"ml":null,"v":"2.0","st":"unfilled"}
 {"bar":1797990300,"sym":"ZEUS/USD","key":"old_relative_strength|15m|0","regime":"range","taken":false,"no":"only $85,927 traded a day: too thin to trade","ev":null,"ml":null,"v":"2.0","st":"unfilled"}
 {"bar":1797991200,"sym":"CC/USD","key":"old_relative_strength|15m|0","regime":"bull_strong","taken":false,"no":"not proven yet","ev":null,"ml":null,"v":"2.0","st":"stop","in":0.08405,"out":0.08318566874704493,"net":-2.289,"mfe":0.25,"mae":-1.17}
+{"bar":1797991200,"sym":"XTEN/USD","key":"old_relative_strength|15m|0","regime":"range","taken":false,"no":"spread is 0.35% (limit 0.35%): too thin to trade","ev":null,"ml":null,"v":"2.0","st":"unfilled"}
+{"bar":1797993000,"sym":"PROS/USD","key":"old_relative_strength|15m|0","regime":"bear_weak","taken":false,"no":"not proven yet","ev":-2.255,"ml":null,"v":"2.0","st":"stop","in":0.6185,"out":0.6108469927466293,"net":-2.522,"mfe":0.0,"mae":-1.46}
