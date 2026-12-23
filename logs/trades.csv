@@ -40,3 +40,4 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-23T04:56:20+00:00,paper,crypto,TRX/USD,buy,50.39866679101145,0.283793,14.36,,"volatility breakout on the 15m chart, bull weak market (resting order); practice trade, strategy not proven"
 2026-12-23T05:05:19+00:00,paper,crypto,XPL/USD,buy,418.6700026292476,0.02379,10.0,,"momentum pullback on the 15m chart, bull weak market (resting order); practice trade, strategy not proven"
 2026-12-23T05:17:18+00:00,paper,crypto,BASED/USD,buy,162.7477020024477,0.0612,10.0,,"momentum pullback on the 1h chart, bull strong market (resting order); practice trade, strategy not proven"
+2026-12-23T09:48:28+00:00,paper,crypto,ATOM/USD,sell,10.218692277161999,0.9575,9.7,-0.3,stop-loss

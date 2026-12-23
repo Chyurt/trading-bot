@@ -3,12 +3,12 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 24.740341129990114,
+  "cash": 34.4416107411934,
   "positions": {
     "PEAQ/USD": {
       "qty": 607.6973375564248,
       "entry_price": 0.016455559999999998,
-      "stop": 0.016176575029483102,
+      "stop": 0.016549862544224653,
       "take_profit": null,
       "opened": "2026-12-23T04:46:22+00:00",
       "params": {
@@ -19,36 +19,13 @@
         "bars": 72
       },
       "atr": 0.00010671248525844869,
-      "high": 0.01639,
+      "high": 0.01687,
       "max_hold_hours": 18.0,
       "strategy": "momentum_pullback",
       "key": "momentum_pullback|15m|0",
       "regime": "bull_weak",
       "why": "momentum pullback on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
       "ref": 0.01639,
-      "explore": true
-    },
-    "ATOM/USD": {
-      "qty": 10.218692277161999,
-      "entry_price": 0.9785988,
-      "stop": 0.959365183957719,
-      "take_profit": 1.0130370401057027,
-      "opened": "2026-12-23T04:49:19+00:00",
-      "params": {
-        "trend": 2.5,
-        "stop": 2.0,
-        "rr": 2.5,
-        "trail": null,
-        "bars": 36
-      },
-      "atr": 0.007667408021140536,
-      "high": 0.9773,
-      "max_hold_hours": 9.0,
-      "strategy": "momentum_pullback",
-      "key": "momentum_pullback|15m|1",
-      "regime": "bull_weak",
-      "why": "momentum pullback on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
-      "ref": 0.9747,
       "explore": true
     },
     "MON/USD": {
@@ -65,7 +42,7 @@
         "bars": 36
       },
       "atr": 9.49162126260214e-05,
-      "high": 0.00821,
+      "high": 0.00837,
       "max_hold_hours": 9.0,
       "strategy": "momentum_pullback",
       "key": "momentum_pullback|15m|1",
@@ -77,7 +54,7 @@
     "TRX/USD": {
       "qty": 50.39866679101145,
       "entry_price": 0.28492817200000004,
-      "stop": 0.2829706254040502,
+      "stop": 0.28338443810607533,
       "take_profit": null,
       "opened": "2026-12-23T04:56:20+00:00",
       "params": {
@@ -88,7 +65,7 @@
         "bars": 60
       },
       "atr": 0.00041118729797488937,
-      "high": 0.28387,
+      "high": 0.284618,
       "max_hold_hours": 15.0,
       "strategy": "volatility_breakout",
       "key": "volatility_breakout|15m|0",
@@ -100,7 +77,7 @@
     "XPL/USD": {
       "qty": 418.6700026292476,
       "entry_price": 0.02388516,
-      "stop": 0.0233803659510308,
+      "stop": 0.0234655489265462,
       "take_profit": null,
       "opened": "2026-12-23T05:05:19+00:00",
       "params": {
@@ -111,7 +88,7 @@
         "bars": 72
       },
       "atr": 0.00020481702448460002,
-      "high": 0.02379,
+      "high": 0.02408,
       "max_hold_hours": 18.0,
       "strategy": "momentum_pullback",
       "key": "momentum_pullback|15m|0",
@@ -123,7 +100,7 @@
     "BASED/USD": {
       "qty": 162.7477020024477,
       "entry_price": 0.0614448,
-      "stop": 0.05882837980275461,
+      "stop": 0.06016256970413192,
       "take_profit": null,
       "opened": "2026-12-23T05:17:18+00:00",
       "params": {
@@ -134,7 +111,7 @@
         "bars": 72
       },
       "atr": 0.001185810098622694,
-      "high": 0.0612,
+      "high": 0.06372,
       "max_hold_hours": 72.0,
       "strategy": "momentum_pullback",
       "key": "momentum_pullback|1h|0",
@@ -147,23 +124,23 @@
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 7,
-  "last_agent_run": "2026-12-23T05:17:08+00:00",
-  "last_equity": 88.70617890623875,
+  "last_agent_run": "2026-12-23T09:48:26+00:00",
+  "last_equity": 89.0248773498862,
   "last_prices": {
-    "ATOM/USD": 0.9715,
-    "PEAQ/USD": 0.01633,
-    "XPL/USD": 0.02372,
-    "TRX/USD": 0.283702,
-    "BTC/USD": 47134.4,
-    "MON/USD": 0.00815,
-    "BASED/USD": 0.06136
+    "BASED/USD": 0.0619,
+    "ATOM/USD": 0.9575,
+    "MON/USD": 0.00829,
+    "BTC/USD": 47149.2,
+    "TRX/USD": 0.283514,
+    "PEAQ/USD": 0.01668,
+    "XPL/USD": 0.02392
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47134.4
+    "last": 47149.2
   },
-  "last_note": "Watching 176 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 184 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -265,26 +242,26 @@
       "exp": 1798039259.838978,
       "txid": null
     },
-    "TAO/USD": {
-      "key": "mean_reversion|1h|0",
-      "strategy": "mean_reversion",
-      "tf": "1h",
-      "regime": "expansion",
+    "EURC/USD": {
+      "key": "relative_strength|15m|0",
+      "strategy": "relative_strength",
+      "tf": "15m",
+      "regime": "bear_weak",
       "params": {
-        "z": -2.0,
+        "rs": 1.5,
         "stop": 2.5,
-        "rr": 1.2,
-        "trail": null,
-        "bars": 24
+        "rr": null,
+        "trail": 3.5,
+        "bars": 96
       },
-      "atr": 2.66439985197052,
-      "ev": -1.405,
+      "atr": 0.0006040345239740868,
+      "ev": -1.013,
       "explore": true,
-      "limit": 158.4135,
-      "usd": 10.0,
-      "stop_pct": 4.190757576473811,
-      "t": 1797998444.018121,
-      "exp": 1798009244.018121,
+      "limit": 1.06854,
+      "usd": 15.95,
+      "stop_pct": 0.14132239410178535,
+      "t": 1798019306.789588,
+      "exp": 1798022006.789588,
       "txid": null
     }
   },
