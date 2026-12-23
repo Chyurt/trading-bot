@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-23T17:30:19+00:00 UTC
+- **Updated:** 2026-12-23T17:34:13+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -10,11 +10,10 @@
 
 | Mode | Put in | Value now | Profit/loss | Bot % | Just holding % |
 |---|---|---|---|---|---|
-| crypto | $100.00 | $86.57 | -13.43 | -13.4% | +0.2% (BTC/USD) |
+| crypto | $100.00 | $86.44 | -13.56 | -13.6% | -0.0% (BTC/USD) |
 
 ## Open positions
 
-- **BASED/USD** (crypto): 165.975 bought at 0.06, stop 0.05868, target 0.06161
 - **MON/USD** (crypto): 1159.51 bought at 0.01, stop 0.008134, target 0.009959
 - **SHX/USD** (crypto): 3628.47 bought at 0.00, stop 0.002711, target 0.002786
 - **SYRUP/USD** (crypto): 154.373 bought at 0.06, stop 0.06372, target 0.06548
@@ -23,12 +22,13 @@
 
 ## Latest notes
 
-- crypto: Watching 171 coins. Active practice: trading unproven strategies in small amounts.
+- crypto: Watching 169 coins. Active practice: trading unproven strategies in small amounts.
 
 ## Recent trades
 
 | Time | Mode | Symbol | Side | USD | P/L | Why |
 |---|---|---|---|---|---|---|
+| 2026-12-23T17:34 | crypto | BASED/USD | sell | 9.97 | -0.03 | time-stop (held 6.0h, day-trade limit 6.0h) |
 | 2026-12-23T17:24 | crypto | STX/USD | sell | 10.01 | 0.01 | take-profit |
 | 2026-12-23T16:58 | crypto | TAO/USD | buy | 10.0 |  | momentum breakout on the 15m chart, bear weak market (restin |
 | 2026-12-23T16:52 | crypto | WLD/USD | buy | 10.0 |  | momentum breakout on the 15m chart, bull weak market (restin |
@@ -36,7 +36,6 @@
 | 2026-12-23T16:39 | crypto | ASTER/USD | sell | 9.76 | -0.24 | stop-loss |
 | 2026-12-23T16:35 | crypto | CAP/USD | buy | 10.0 |  | mean reversion on the 15m chart, range market (resting order |
 | 2026-12-23T16:12 | crypto | SKY/USD | sell | 10.21 | 0.21 | take-profit |
-| 2026-12-23T15:46 | crypto | ZIG/USD | sell | 9.64 | -0.36 | stop-loss |
 
 Full history: `logs/trades.csv` (trades) and `logs/decisions.jsonl` (every agent vote and reason).
 Help: see `QUICK_REFERENCE.md`.

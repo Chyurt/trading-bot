@@ -3,32 +3,8 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 26.9720601117522,
+  "cash": 36.941399936256886,
   "positions": {
-    "BASED/USD": {
-      "qty": 165.97499354357277,
-      "entry_price": 0.06025004,
-      "stop": 0.05867584361421925,
-      "take_profit": 0.061610987662936906,
-      "opened": "2026-12-23T11:33:12+00:00",
-      "params": {
-        "z": -2.0,
-        "stop": 2.5,
-        "rr": 1.2,
-        "trail": null,
-        "bars": 24
-      },
-      "atr": 0.0005336625543123016,
-      "high": 0.06118,
-      "max_hold_hours": 6.0,
-      "strategy": "mean_reversion",
-      "key": "mean_reversion|15m|0",
-      "regime": "bull_strong",
-      "why": "mean reversion on the 15m chart, bull strong market (resting order); practice trade, strategy not proven",
-      "ref": 0.06001,
-      "explore": true,
-      "low": 0.05971
-    },
     "MON/USD": {
       "qty": 1159.5063285855413,
       "entry_price": 0.008624360000000001,
@@ -155,23 +131,23 @@
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 23,
-  "last_agent_run": "2026-12-23T17:30:00+00:00",
-  "last_equity": 86.57296687753185,
+  "last_agent_run": "2026-12-23T17:34:00+00:00",
+  "last_equity": 86.44047931579377,
   "last_prices": {
-    "TAO/USD": 164.7342,
+    "TAO/USD": 165.331,
+    "WLD/USD": 0.2597,
     "MON/USD": 0.00829,
-    "WLD/USD": 0.2613,
-    "SHX/USD": 0.002732,
-    "SYRUP/USD": 0.06435,
-    "BTC/USD": 46858.6,
-    "BASED/USD": 0.06058
+    "BASED/USD": 0.06058,
+    "BTC/USD": 46763.3,
+    "SHX/USD": 0.00273,
+    "SYRUP/USD": 0.06426
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46858.6
+    "last": 46763.3
   },
-  "last_note": "Watching 171 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 169 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -333,19 +309,27 @@
       "pnl": 0.0082,
       "why": "take-profit",
       "seen": true
+    },
+    {
+      "t": 1798047240.833625,
+      "sym": "BASED/USD",
+      "strategy": "mean_reversion",
+      "pnl": -0.0307,
+      "why": "time-stop (held 6.0h, day-trade limit 6.",
+      "seen": true
     }
   ],
   "block_alert": "2026-12-23daily loss l",
   "fee_days": {
     "2026-12-23": {
       "maker": 0.11952,
-      "taker": 0.31971,
+      "taker": 0.40015,
       "maker_usd": 29.88,
-      "taker_usd": 39.95
+      "taker_usd": 50.0
     }
   },
   "loss_run": {
-    "mean_reversion": 0,
+    "mean_reversion": 1,
     "momentum_pullback": 1
   },
   "daily_reset": "2026-12-23 11:15",
@@ -357,6 +341,10 @@
     "CAP/USD": {
       "until": 1798065585.3905,
       "after": 1798043985.3905
+    },
+    "BASED/USD": {
+      "until": 1798068840.833625,
+      "after": 1798047240.833625
     }
   }
 }
