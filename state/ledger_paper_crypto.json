@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 6.623604762657905,
+  "cash": 16.413376444760228,
   "positions": {
     "MON/USD": {
       "qty": 1159.5063285855413,
@@ -128,30 +128,6 @@
       "explore": true,
       "low": 41.97
     },
-    "RAY/USD": {
-      "qty": 8.099801708674008,
-      "entry_price": 1.2345981247036069,
-      "stop": 1.2237558495271392,
-      "take_profit": null,
-      "opened": "2026-12-23T19:28:30+00:00",
-      "params": {
-        "rs": 1.5,
-        "stop": 2.5,
-        "rr": null,
-        "trail": 3.5,
-        "bars": 96
-      },
-      "atr": 0.004641185849388785,
-      "high": 1.24,
-      "max_hold_hours": 24.0,
-      "strategy": "relative_strength",
-      "key": "relative_strength|15m|0",
-      "regime": "bull_strong",
-      "why": "relative strength on the 15m chart, bull strong market (resting order); practice trade, strategy not proven",
-      "ref": 1.2296794070753057,
-      "explore": true,
-      "low": 1.225
-    },
     "CT/USD": {
       "qty": 64.90904738599525,
       "entry_price": 0.15406172795192793,
@@ -206,23 +182,23 @@
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 28,
-  "last_agent_run": "2026-12-23T21:39:07+00:00",
-  "last_equity": 86.11171027577994,
+  "last_agent_run": "2026-12-23T21:40:07+00:00",
+  "last_equity": 85.95545356836323,
   "last_prices": {
-    "MON/USD": 0.00835,
-    "RAY/USD": 1.225,
-    "LTC/USD": 42.08,
-    "WLD/USD": 0.2547,
+    "MON/USD": 0.00833,
+    "RAY/USD": 1.219,
     "KAS/USD": 0.02271,
-    "SYRUP/USD": 0.06514,
     "CT/USD": 0.1534,
-    "BTC/USD": 46860.1,
+    "WLD/USD": 0.2547,
+    "BTC/USD": 46859.1,
+    "SYRUP/USD": 0.06506,
+    "LTC/USD": 42.13,
     "TAO/USD": 167.6313
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46860.1
+    "last": 46859.1
   },
   "last_note": "Watching 166 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
@@ -365,21 +341,29 @@
       "pnl": -0.2149,
       "why": "stop-loss",
       "seen": true
+    },
+    {
+      "t": 1798062007.873998,
+      "sym": "RAY/USD",
+      "strategy": "relative_strength",
+      "pnl": -0.2102,
+      "why": "stop-loss",
+      "seen": true
     }
   ],
   "block_alert": "2026-12-23daily loss l",
   "fee_days": {
     "2026-12-23": {
       "maker": 0.32151,
-      "taker": 0.56461,
+      "taker": 0.6436,
       "maker_usd": 80.38,
-      "taker_usd": 70.55
+      "taker_usd": 80.42
     }
   },
   "loss_run": {
     "mean_reversion": 2,
     "momentum_pullback": 1,
-    "relative_strength": 1
+    "relative_strength": 2
   },
   "daily_reset": "2026-12-23 11:15",
   "cool": {
@@ -402,6 +386,10 @@
     "ARKM/USD": {
       "until": 1798082314.150289,
       "after": 1798060714.150289
+    },
+    "RAY/USD": {
+      "until": 1798083607.873998,
+      "after": 1798062007.873998
     }
   }
 }

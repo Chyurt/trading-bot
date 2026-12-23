@@ -1572,3 +1572,4 @@
 {"time": "2026-12-23T21:31:00+00:00", "kind": "vote", "text": "old order book imbalance setup on the 15m chart. Shadow trade only: not proven yet", "symbol": "NIGHT/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 0.03699}
 {"time": "2026-12-23T21:31:00+00:00", "kind": "vote", "text": "old volume anomaly setup on the 15m chart. Shadow trade only: not proven yet", "symbol": "PEARL/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 1.4558}
 {"time": "2026-12-23T21:33:51+00:00", "kind": "buy", "text": "BOUGHT KAS/USD ($10.00): momentum pullback on the 15m chart, bull weak market (resting order); practice trade, strategy not proven. Stop 0.0224552, target 0.0233469, expected -1.54% after costs.", "symbol": "KAS/USD", "mode": "crypto"}
+{"time": "2026-12-23T21:40:08+00:00", "kind": "sell", "text": "SOLD RAY/USD at 1.2190: stop-loss (profit/loss -0.21 USD)", "symbol": "RAY/USD", "mode": "crypto"}
