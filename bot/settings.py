@@ -128,6 +128,14 @@ def validate(cfg):
             if m == "crypto":
                 if mc.get("engine", "quant") not in ("quant", "committee"):
                     errs.append('Mode "crypto": "engine" must be "quant" or "committee".')
+                for k in ("maker_fee_pct", "taker_fee_pct"):
+                    if k in mc and not _num(mc[k], 0, 5):
+                        errs.append(f'Mode "crypto": "{k}" must be between 0 and 5.')
+                rk = mc.get("risk")
+                if rk is not None:
+                    from .quant_run import RISK, RISK_LIMITS
+                    if not isinstance(rk, dict) or not all(_num(rk.get(k, RISK[k]), lo, hi) for k, (lo, hi) in RISK_LIMITS.items()):
+                        errs.append('Mode "crypto": "risk" values are out of range.')
                 qq = mc.get("quant")
                 if qq is not None:
                     from .quant import PROFILES
@@ -157,6 +165,11 @@ DAY_DEFAULTS = {"stop_loss_pct": 1.5, "take_profit_pct": 3.0, "trail_pct": 1.0, 
 def effective_mode(cfg, m):
     """The mode's settings with the day-trader preset applied (crypto only). Day trading is the default for crypto."""
     mc = dict(cfg["modes"][m])
+    if m == "crypto":
+        from .strategies import fees
+        mc["maker_fee_pct"], mc["taker_fee_pct"] = fees(mc)
+        mc["paper_fee_pct"] = mc["taker_fee_pct"]          # market orders pay the taker fee
+        mc["paper_slippage_pct"] = float(mc.get("slip_pct", 0.05))
     if m == "crypto" and mc.get("style", "day") == "day":
         mc.update({**DAY_DEFAULTS, **(mc.get("day") or {})})
         mc["day_trading"] = True
