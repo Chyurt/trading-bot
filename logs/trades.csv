@@ -60,3 +60,4 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-23T14:04:06+00:00,paper,crypto,BTC/USD,buy,0.00021562376638325963,46839.0,10.14,,"mean reversion on the 15m chart, bull weak market (resting order); practice trade, strategy not proven"
 2026-12-23T14:20:06+00:00,paper,crypto,STX/USD,buy,55.73676196166649,0.1787,10.0,,"mean reversion on the 15m chart, range market (resting order); practice trade, strategy not proven"
 2026-12-23T14:34:09+00:00,paper,crypto,BTC/USD,sell,0.00021562376638325963,46407.8,9.92,-0.22,stop-loss
+2026-12-23T14:35:14+00:00,paper,crypto,XPL/USD,sell,418.6700026292476,0.02372,9.85,-0.15,stop-loss

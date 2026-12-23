@@ -3,31 +3,8 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 27.861748909368725,
+  "cash": 37.70822884921422,
   "positions": {
-    "XPL/USD": {
-      "qty": 418.6700026292476,
-      "entry_price": 0.02388516,
-      "stop": 0.0237455489265462,
-      "take_profit": null,
-      "opened": "2026-12-23T05:05:19+00:00",
-      "params": {
-        "trend": 1.5,
-        "stop": 2.0,
-        "rr": null,
-        "trail": 3.0,
-        "bars": 72
-      },
-      "atr": 0.00020481702448460002,
-      "high": 0.02436,
-      "max_hold_hours": 18.0,
-      "strategy": "momentum_pullback",
-      "key": "momentum_pullback|15m|0",
-      "regime": "bull_weak",
-      "why": "momentum pullback on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
-      "ref": 0.02379,
-      "explore": true
-    },
     "BASED/USD": {
       "qty": 165.97499354357277,
       "entry_price": 0.06025004,
@@ -147,23 +124,23 @@
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 17,
-  "last_agent_run": "2026-12-23T14:34:08+00:00",
-  "last_equity": 87.6678949066104,
+  "last_agent_run": "2026-12-23T14:35:13+00:00",
+  "last_equity": 87.2635496188235,
   "last_prices": {
+    "BTC/USD": 46268.6,
+    "XPL/USD": 0.02372,
     "SHX/USD": 0.002745,
-    "BTC/USD": 46407.9,
+    "MON/USD": 0.00839,
+    "STX/USD": 0.1777,
     "BASED/USD": 0.06046,
-    "MON/USD": 0.00849,
-    "XPL/USD": 0.02386,
-    "SKY/USD": 0.04302,
-    "STX/USD": 0.1791
+    "SKY/USD": 0.04273
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46407.9
+    "last": 46268.6
   },
-  "last_note": "Watching 170 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 171 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",

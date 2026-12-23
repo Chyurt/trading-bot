@@ -1349,3 +1349,5 @@
 {"time": "2026-12-23T14:31:12+00:00", "kind": "vote", "text": "old mean reversion setup on the 15m chart. Shadow trade only: not proven yet", "symbol": "TAO/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 162.1017}
 {"time": "2026-12-23T14:31:12+00:00", "kind": "vote", "text": "old mean reversion setup on the 15m chart. Shadow trade only: not proven yet", "symbol": "LTC/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 41.5}
 {"time": "2026-12-23T14:34:09+00:00", "kind": "sell", "text": "SOLD BTC/USD at 46,407.8000: stop-loss (profit/loss -0.22 USD)", "symbol": "BTC/USD", "mode": "crypto"}
+{"time": "2026-12-23T14:35:11+00:00", "kind": "scan", "text": "Checked 3 finished candles on 171 coins. Market: bull weak. 0 setups found, 0 ordered. 366 shadow trades running. Equity $87.41. Active practice is on: trading unproven strategies in small amounts.", "mode": "crypto", "equity": 87.41, "scanned": 171, "total": 174}
+{"time": "2026-12-23T14:35:14+00:00", "kind": "sell", "text": "SOLD XPL/USD at 0.0237: stop-loss (profit/loss -0.15 USD)", "symbol": "XPL/USD", "mode": "crypto"}
