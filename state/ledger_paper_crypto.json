@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 16.138523659941384,
+  "cash": 6.138523659941384,
   "positions": {
     "MON/USD": {
       "qty": 1159.5063285855413,
@@ -150,7 +150,7 @@
       "why": "relative strength on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
       "ref": 0.05817,
       "explore": true,
-      "low": 0.05803
+      "low": 0.05779
     },
     "RAY/USD": {
       "qty": 8.099801708674008,
@@ -175,27 +175,53 @@
       "ref": 1.2296794070753057,
       "explore": true,
       "low": 1.229
+    },
+    "CT/USD": {
+      "qty": 64.90904738599525,
+      "entry_price": 0.15406172795192793,
+      "stop": 0.14918761724259724,
+      "take_profit": null,
+      "opened": "2026-12-23T20:30:55+00:00",
+      "maker_tp": 0.16622889310060643,
+      "params": {
+        "rvol": 2.5,
+        "stop": 2.5,
+        "rr": 3.0,
+        "trail": null,
+        "bars": 48
+      },
+      "atr": 0.0017041275858009183,
+      "high": 0.15344793620709954,
+      "max_hold_hours": 48.0,
+      "strategy": "momentum_breakout",
+      "key": "momentum_breakout|1h|1",
+      "regime": "range",
+      "why": "momentum breakout on the 1h chart, range market (resting order); practice trade, strategy not proven",
+      "ref": 0.15344793620709954,
+      "explore": true,
+      "low": 0.15406172795192793
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
-  "trades_today": 26,
-  "last_agent_run": "2026-12-23T20:24:42+00:00",
-  "last_equity": 86.33313035518526,
+  "trades_today": 27,
+  "last_agent_run": "2026-12-23T20:30:42+00:00",
+  "last_equity": 86.18984324426876,
   "last_prices": {
-    "LTC/USD": 42.21,
-    "MON/USD": 0.00831,
+    "MON/USD": 0.00832,
+    "BTC/USD": 47167.6,
+    "WLD/USD": 0.2529,
+    "RAY/USD": 1.233,
     "SYRUP/USD": 0.06515,
-    "WLD/USD": 0.2541,
-    "BTC/USD": 47135.1,
-    "ARKM/USD": 0.0582,
-    "TAO/USD": 166.5321,
-    "RAY/USD": 1.233
+    "TAO/USD": 166.9176,
+    "LTC/USD": 42.29,
+    "ARKM/USD": 0.05779,
+    "CT/USD": 0.1529
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47135.1
+    "last": 47167.6
   },
   "last_note": "Watching 165 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
@@ -274,32 +300,9 @@
     "f|ICP/USD": "2026-12-21T03:26:54+00:00"
   },
   "peak_equity": 89.2018705779019,
-  "last_trade_ts": 1798054100.470968,
+  "last_trade_ts": 1798057842.984315,
   "idle_alert_day": "2026-12-23",
-  "orders": {
-    "CT/USD": {
-      "key": "momentum_breakout|1h|1",
-      "strategy": "momentum_breakout",
-      "tf": "1h",
-      "regime": "range",
-      "params": {
-        "rvol": 2.5,
-        "stop": 2.5,
-        "rr": 3.0,
-        "trail": null,
-        "bars": 48
-      },
-      "atr": 0.0017041275858009183,
-      "ev": -0.941,
-      "explore": true,
-      "limit": 0.15344793620709954,
-      "usd": 10.0,
-      "stop_pct": 2.761062193455798,
-      "t": 1798056020.555712,
-      "exp": 1798077620.555712,
-      "txid": null
-    }
-  },
+  "orders": {},
   "risk_epoch": "2.0",
   "epoch_start": "2026-12-23T02:07:08+00:00",
   "epoch_equity": 89.10034112999011,
@@ -358,9 +361,9 @@
   "block_alert": "2026-12-23daily loss l",
   "fee_days": {
     "2026-12-23": {
-      "maker": 0.24183,
+      "maker": 0.28167,
       "taker": 0.48001,
-      "maker_usd": 60.46,
+      "maker_usd": 70.42,
       "taker_usd": 59.98
     }
   },
