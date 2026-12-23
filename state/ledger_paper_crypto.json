@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 52.07975244934823,
+  "cash": 38.019752449348225,
   "positions": {
     "MON/USD": {
       "qty": 1214.6535807987561,
@@ -73,26 +73,49 @@
       "why": "relative strength on the 15m chart, bear weak market (resting order); practice trade, strategy not proven",
       "ref": 1.06854,
       "explore": true
+    },
+    "PAXG/USD": {
+      "qty": 0.003907045485645699,
+      "entry_price": 3598.62716,
+      "stop": 3573.0029980814998,
+      "take_profit": null,
+      "opened": "2026-12-23T11:29:12+00:00",
+      "params": {
+        "rs": 1.5,
+        "stop": 2.5,
+        "rr": null,
+        "trail": 3.5,
+        "bars": 96
+      },
+      "atr": 4.514800767400021,
+      "high": 3584.29,
+      "max_hold_hours": 24.0,
+      "strategy": "relative_strength",
+      "key": "relative_strength|15m|0",
+      "regime": "range",
+      "why": "relative strength on the 15m chart, range market (resting order); practice trade, strategy not proven",
+      "ref": 3584.29,
+      "explore": true
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
-  "trades_today": 9,
-  "last_agent_run": "2026-12-23T11:26:01+00:00",
-  "last_equity": 88.12697990672328,
+  "trades_today": 10,
+  "last_agent_run": "2026-12-23T11:29:01+00:00",
+  "last_equity": 88.06853561008724,
   "last_prices": {
-    "XPL/USD": 0.02388,
-    "XRP/USD": 0.76539,
+    "BTC/USD": 47133.7,
+    "EURC/USD": 1.06816,
     "MON/USD": 0.00837,
-    "BTC/USD": 47161.7,
-    "EURC/USD": 1.06829
+    "XPL/USD": 0.0239,
+    "PAXG/USD": 3582.02
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47161.7
+    "last": 47133.7
   },
-  "last_note": "Watching 171 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 176 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -169,7 +192,7 @@
     "f|ICP/USD": "2026-12-21T03:26:54+00:00"
   },
   "peak_equity": 89.2018705779019,
-  "last_trade_ts": 1798022032.366056,
+  "last_trade_ts": 1798025341.333405,
   "idle_alert_day": "2026-12-23",
   "orders": {
     "SUSHI/USD": {
@@ -192,28 +215,6 @@
       "stop_pct": 4.424598904747782,
       "t": 1797996059.838978,
       "exp": 1798039259.838978,
-      "txid": null
-    },
-    "PAXG/USD": {
-      "key": "relative_strength|15m|0",
-      "strategy": "relative_strength",
-      "tf": "15m",
-      "regime": "range",
-      "params": {
-        "rs": 1.5,
-        "stop": 2.5,
-        "rr": null,
-        "trail": 3.5,
-        "bars": 96
-      },
-      "atr": 4.514800767400021,
-      "ev": -1.046,
-      "explore": true,
-      "limit": 3584.29,
-      "usd": 14.06,
-      "stop_pct": 0.3147544992986571,
-      "t": 1798023649.017645,
-      "exp": 1798026349.017645,
       "txid": null
     }
   },

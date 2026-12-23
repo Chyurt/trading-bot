@@ -47,3 +47,4 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-23T10:34:04+00:00,paper,crypto,XRP/USD,buy,13.259039333927833,0.77148,10.27,,"momentum pullback on the 15m chart, bull weak market (resting order); practice trade, strategy not proven"
 2026-12-23T10:57:50+00:00,paper,crypto,BASED/USD,sell,162.7477020024477,0.06011,9.7,-0.3,stop-loss
 2026-12-23T11:26:03+00:00,paper,crypto,XRP/USD,sell,13.259039333927833,0.76539,10.06,-0.21,stop-loss
+2026-12-23T11:29:12+00:00,paper,crypto,PAXG/USD,buy,0.003907045485645699,3584.29,14.06,,"relative strength on the 15m chart, range market (resting order); practice trade, strategy not proven"
