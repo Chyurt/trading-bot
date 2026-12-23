@@ -151,14 +151,19 @@ def run():
     except Exception:
         lc = {}
     if os.environ.get("BOT_ACTION") == "backtest":
-        from . import backtest, lab
-        rc = lab.main()
-        save()
+        from . import strategies
+        rc, fresh = 0, False
         try:
-            backtest.main()                      # the previous version's strategies, for comparison
-        except Exception as e:
-            print("older backtest failed:", e)
-        save()
+            rep = json.loads((ROOT / "state" / "lab_report.json").read_text())
+            fresh = rep.get("version") == strategies.VERSION and time.time() - datetime.fromisoformat(rep["generated"]).timestamp() < 3 * 86400
+        except Exception:
+            pass
+        jobs = ([] if fresh else ["lab"]) + ["autopsy", "deep"]           # each in its own process: one failing or running out of memory can't stop the rest
+        for job in jobs:
+            print(f"=== {job} ===", flush=True)
+            r = subprocess.run([sys.executable, "-m", f"bot.{job}"], cwd=ROOT)
+            rc = rc or r.returncode
+            save()
         sys.exit(rc)
     if os.environ.get("BOT_ACTION") == "selftest" or "--selftest" in sys.argv or not lc.get("enabled", True):
         sys.exit(one_check())
