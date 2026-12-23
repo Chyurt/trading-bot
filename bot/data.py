@@ -60,12 +60,26 @@ def _unalias(b):
     return {"XBT": "BTC", "XDG": "DOGE"}.get(b, b)
 
 
+def cache_file(symbol, interval):
+    return _os.path.join(CACHE_DIR, symbol.replace("/", "_") + (f"_{interval}" if interval != 1440 else "") + ".json")
+
+
 class Market:
     """Free price data with no accounts: crypto from Kraken's public API, stocks and ETFs from Yahoo (yfinance)."""
 
     def __init__(self, *_ignored):
         self._alt = {}          # 'ADA/USD' -> Kraken's pair name
         self._px = {}           # prices fetched in bulk for this check
+        self._ba = {}           # best bid and ask, same source
+        self.live = {}          # newest snapshot from the live feed, if it is running
+        try:
+            q = _json.load(open(_os.path.join(CACHE_DIR, "quotes.json")))
+            if _time.time() - q["t"] < 30:
+                self.live = q
+                for s, (b, a, last) in q["q"].items():
+                    self._px[s], self._ba[s] = last, (b, a)
+        except Exception:
+            pass
         _os.makedirs(CACHE_DIR, exist_ok=True)
 
     def _pair(self, symbol):
@@ -98,6 +112,9 @@ class Market:
                     continue
                 px, vol = float(tv["c"][0]), float(tv["v"][1])
                 self._px[sym] = px
+                bid, ask = float((tv.get("b") or [0])[0]), float((tv.get("a") or [0])[0])
+                if 0 < bid <= ask:
+                    self._ba[sym] = (bid, ask)
                 out.append((sym, px * vol))
         out.sort(key=lambda x: -x[1])
         keep = [(s, v) for s, v in out if v >= min_volume_usd and (allowed is None or s in allowed)][:int(size)]
@@ -110,7 +127,7 @@ class Market:
     def bars(self, symbol, mode, days=420, interval=1440):
         """Daily bars. 420 calendar days is about 290 trading days, enough for the 200-day average."""
         if mode == "crypto":
-            cf = _os.path.join(CACHE_DIR, symbol.replace("/", "_") + (f"_{interval}" if interval != 1440 else "") + ".json")
+            cf = cache_file(symbol, interval)
             ttl = 3600 if interval == 1440 else interval * 60 * 0.8 + (sum(map(ord, symbol)) % 120)    # spread refreshes out
             rows = None
             try:                                                    # reuse recent bars; the live price is patched in by the caller
@@ -153,6 +170,16 @@ class Market:
         av = sum(p * v for p, v in asks if p <= mid + band)
         return {"imbalance": round(bv / av, 2) if av > 0 else 9.9, "spread_pct": round((asks[0][0] - bids[0][0]) / mid * 100, 4),
                 "bid_usd": round(bv), "ask_usd": round(av)}
+
+    def quote(self, symbol):
+        """(bid, ask) or None."""
+        if symbol not in self._ba:
+            try:
+                r = next(iter(_kget("Ticker", {"pair": self._pair(symbol)}).values()))
+                self._ba[symbol] = (float(r["b"][0]), float(r["a"][0]))
+            except Exception:
+                return None
+        return self._ba[symbol]
 
     def price(self, symbol, mode):
         try:
