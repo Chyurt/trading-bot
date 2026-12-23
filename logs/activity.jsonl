@@ -1522,3 +1522,4 @@
 {"time": "2026-12-23T19:45:39+00:00", "kind": "vote", "text": "old order book imbalance setup on the 15m chart. Shadow trade only: not proven yet", "symbol": "LTC/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 42.62}
 {"time": "2026-12-23T19:45:39+00:00", "kind": "vote", "text": "old order book imbalance setup on the 15m chart. Shadow trade only: not proven yet", "symbol": "ZEC/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 718.69}
 {"time": "2026-12-23T19:45:39+00:00", "kind": "vote", "text": "old order book imbalance setup on the 15m chart. Shadow trade only: barely moves (normal swing 0.58%), so fees would eat any gain", "symbol": "PEPE/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 3.91e-06}
+{"time": "2026-12-23T19:51:31+00:00", "kind": "scan", "text": "RAY/USD: stop raised to 1.21976", "symbol": "RAY/USD", "mode": "crypto"}
