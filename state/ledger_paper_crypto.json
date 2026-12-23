@@ -134,7 +134,7 @@
         "bars": 96
       },
       "atr": 0.0006040345239740868,
-      "high": 1.06875,
+      "high": 1.06885,
       "max_hold_hours": 24.0,
       "strategy": "relative_strength",
       "key": "relative_strength|15m|0",
@@ -147,21 +147,21 @@
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 8,
-  "last_agent_run": "2026-12-23T10:14:27+00:00",
-  "last_equity": 89.0154912951917,
+  "last_agent_run": "2026-12-23T10:20:00+00:00",
+  "last_equity": 88.87875535814658,
   "last_prices": {
-    "EURC/USD": 1.06875,
-    "XPL/USD": 0.02401,
-    "TRX/USD": 0.283646,
-    "BTC/USD": 47301.6,
-    "BASED/USD": 0.06168,
-    "PEAQ/USD": 0.01667,
-    "MON/USD": 0.00833
+    "TRX/USD": 0.283514,
+    "MON/USD": 0.00826,
+    "XPL/USD": 0.02394,
+    "PEAQ/USD": 0.01661,
+    "EURC/USD": 1.06872,
+    "BASED/USD": 0.06181,
+    "BTC/USD": 47248.8
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47301.6
+    "last": 47248.8
   },
   "last_note": "Watching 184 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
