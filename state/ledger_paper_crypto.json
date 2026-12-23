@@ -91,7 +91,7 @@
         "bars": 24
       },
       "atr": 0.0008313057282145831,
-      "high": 0.1802,
+      "high": 0.1803,
       "max_hold_hours": 6.0,
       "strategy": "mean_reversion",
       "key": "mean_reversion|15m|0",
@@ -123,7 +123,7 @@
       "why": "momentum pullback on the 15m chart, bull strong market (resting order); practice trade, strategy not proven",
       "ref": 0.40548,
       "explore": true,
-      "low": 0.40251
+      "low": 0.40242
     },
     "SYRUP/USD": {
       "qty": 154.37320772705831,
@@ -153,22 +153,21 @@
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 20,
-  "last_agent_run": "2026-12-23T16:12:05+00:00",
-  "last_equity": 87.14745208933135,
+  "last_agent_run": "2026-12-23T16:18:05+00:00",
+  "last_equity": 87.12626488509022,
   "last_prices": {
-    "ASTER/USD": 0.40251,
-    "SYRUP/USD": 0.06438,
-    "MON/USD": 0.00838,
-    "SKY/USD": 0.04434,
+    "BTC/USD": 46665.6,
+    "STX/USD": 0.1802,
+    "SHX/USD": 0.002744,
+    "MON/USD": 0.00839,
     "BASED/USD": 0.06037,
-    "SHX/USD": 0.002752,
-    "BTC/USD": 46652.2,
-    "STX/USD": 0.1802
+    "SYRUP/USD": 0.06437,
+    "ASTER/USD": 0.40242
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46652.2
+    "last": 46665.6
   },
   "last_note": "No new buys: daily loss limit (1.5%) reached.",
   "loss_alert_day": "2026-12-22",
