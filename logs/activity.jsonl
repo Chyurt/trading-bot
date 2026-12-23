@@ -1266,3 +1266,5 @@
 {"time": "2026-12-23T12:00:30+00:00", "kind": "vote", "text": "old mean reversion setup on the 15m chart. Shadow trade only: not proven yet", "symbol": "EURC/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 1.06818}
 {"time": "2026-12-23T12:00:30+00:00", "kind": "vote", "text": "old mean reversion setup on the 15m chart. Shadow trade only: not proven yet", "symbol": "XRP/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 0.76475}
 {"time": "2026-12-23T12:00:30+00:00", "kind": "vote", "text": "old mean reversion setup on the 15m chart. Shadow trade only: not proven yet", "symbol": "XMR/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 351.41}
+{"time": "2026-12-23T12:03:11+00:00", "kind": "scan", "text": "ASTER/USD: stop raised to 0.40624", "symbol": "ASTER/USD", "mode": "crypto"}
+{"time": "2026-12-23T12:03:52+00:00", "kind": "sell", "text": "SOLD ASTER/USD at 0.4059: stop-loss (profit/loss +0.06 USD)", "symbol": "ASTER/USD", "mode": "crypto"}
