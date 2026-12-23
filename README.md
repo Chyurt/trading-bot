@@ -288,19 +288,20 @@ rules where you live. This is not financial advice.
 | Anything else | Copy the error from the Actions log and paste it to Claude. Never paste your keys. |
 
 
-## Day-trader style (crypto)
+## The trading engine (crypto, day-trader style)
 
-Crypto now trades like a day trader by default (Settings > Trading style). The bot reads 15-minute candles, only convenes the paid AI team when a coin shows a dip or a volume breakout, aims for small quick gains (default +3% target, -1.5% stop), adds a trailing stop once a trade is up 1.5%, and closes every position within 8 hours. A market-wide dump (BTC down more than 3% in 4 hours) blocks new buys. Round-trip trading costs are about 0.6-0.7%, so very small targets can be eaten by fees: that is why the cost check requires the target to be at least 2.5x the costs.
+**How a strategy earns the right to trade.** Every setup from every strategy is followed to its real result as a *shadow trade*, with no money. The practice account only trades a strategy version that has passed the history test (below) or has at least 80 shadow trades, spread over 30 separate 3-hour periods, whose average is clearly above zero after fees. Strategies that start losing are suspended again. If nothing has earned it, the account waits.
 
-After any update that changes `bot/loop.py`, cancel the running job in GitHub (Actions > the running job > Cancel run) and start a new one (Run workflow, action = run).
+**Strategies.** A: momentum breakouts and pullbacks. B: mean reversion. C: volatility breakouts. F: relative strength. Each runs on 15-minute, 1-hour and 4-hour charts in two versions. D (order-book pressure) is measured live and reported, but does not trade. E (pairs trading) is off because it needs short selling. The 12 strategies from the previous version are still followed as shadow trades (names starting with "old").
 
-## Quant engine (day trader, crypto)
+**Costs.** Kraken's entry tier: 0.40% when an order waits in the book, 0.80% when it fills at once. Entries normally use waiting orders; exits always fill at once. With real money the bot reads your actual rate.
 
-The day trader no longer relies on a vote of AI agents. Every check it analyses every liquid coin (up to 120) on 15-minute candles, and the best few also on 5-minute, 1-hour and order-book data. It classifies the market (strong up, strong down, sideways, volatility expanding, squeezed, unstable), runs 12 independent strategies, and scores each setup by expected profit after fees, spread and slippage. Correlated signals count once. A trade needs a positive expected net return, a minimum win probability and a target that clears costs.
+**Risk limits** (Settings > Per-type settings > Crypto): 0.25% of the account per trade (0.50% at most), 1% across all open trades, no new buys after -2% in a day, -5% in a week, or -8% from the peak. No leverage, no averaging down. Pause stops new buys and pulls waiting orders while open trades stay protected. Sell everything closes all trades.
 
-- **Honest probabilities:** a new strategy starts from a cautious estimate. Every setup, traded or skipped, is checked later against what the market did, and the probabilities move toward those real outcomes.
-- **Practice vs real money:** untested strategies trade at half size in practice mode and are never allowed with real money until they have 30+ outcomes with positive expectancy, and (if you ran one) passed the out-of-sample backtest.
-- **Profiles:** Settings > quant profile (conservative / balanced / aggressive). Aggressive accepts more validated setups, not more risk per trade.
-- **Backtest:** Status > Run self-test row has a backtest action; or Quant tab > Run backtest. It replays real 15-minute history with costs and grades on data it never saw.
-- **The Quant tab** shows what it is analysing, scores, why setups were rejected, missed opportunities, strategy performance and any inactivity diagnosis.
-- Switch back to the old AI-vote style with `"engine": "committee"` under modes > crypto in config.json.
+**History test.** Real 15-minute prices since 2021 from Binance's public archive, including coins that collapsed. Strategy versions are chosen on the first 80% of the period and graded on the last 20%. A pass needs a profit in all three periods, 50+ trades, a 95% range above zero, a deflated Sharpe of 0.90 or more, and survival with doubled slippage. It runs by itself after an update and weekly, or from Quant > Run backtest.
+
+**Live feed.** Kraken WebSocket prices, candles and order books. Crossing a stop or target wakes the bot at once. If the feed drops, it reconnects and uses normal requests meanwhile.
+
+**Real money** stays off until you turn it on, and even then a strategy needs 500 shadow trades over at least 30 days with a clearly positive average.
+
+After an update, cancel the running job in GitHub (Actions > running job > Cancel run) and start a new one (Run workflow, action = run).
