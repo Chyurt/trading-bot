@@ -117,7 +117,7 @@
         "bars": 48
       },
       "atr": 1.1203745504622178,
-      "high": 165.3311,
+      "high": 165.7832,
       "max_hold_hours": 12.0,
       "strategy": "momentum_breakout",
       "key": "momentum_breakout|15m|1",
@@ -131,23 +131,22 @@
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 23,
-  "last_agent_run": "2026-12-23T17:34:00+00:00",
-  "last_equity": 86.44047931579377,
+  "last_agent_run": "2026-12-23T17:36:54+00:00",
+  "last_equity": 86.45183163614138,
   "last_prices": {
-    "TAO/USD": 165.331,
-    "WLD/USD": 0.2597,
-    "MON/USD": 0.00829,
-    "BASED/USD": 0.06058,
-    "BTC/USD": 46763.3,
-    "SHX/USD": 0.00273,
-    "SYRUP/USD": 0.06426
+    "WLD/USD": 0.2599,
+    "MON/USD": 0.0083,
+    "BTC/USD": 46760.4,
+    "TAO/USD": 165.6278,
+    "SHX/USD": 0.002722,
+    "SYRUP/USD": 0.06428
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46763.3
+    "last": 46760.4
   },
-  "last_note": "Watching 169 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 168 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
