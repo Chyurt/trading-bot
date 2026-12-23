@@ -35,7 +35,7 @@ import tempfile as _tempfile
 import time as _time
 
 CACHE_DIR = _os.path.join(_tempfile.gettempdir(), "tradingbot_cache")
-STABLES = {"USDT", "USDC", "DAI", "PYUSD", "TUSD", "USDD", "USDG", "EURT", "EUR", "GBP", "AUD", "CAD", "CHF", "JPY", "USD", "EURQ", "RLUSD", "FDUSD", "USDQ", "UST", "USTC"}
+STABLES = {"EURC", "EURR", "EUROP", "EURI", "TGBP", "AUDD", "AUSD", "USDS", "USDE", "USD1", "USDP", "GUSD", "USDT", "USDC", "DAI", "PYUSD", "TUSD", "USDD", "USDG", "EURT", "EUR", "GBP", "AUD", "CAD", "CHF", "JPY", "USD", "EURQ", "RLUSD", "FDUSD", "USDQ", "UST", "USTC"}
 _last_call = [0.0]
 
 

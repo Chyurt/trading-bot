@@ -71,7 +71,7 @@ def write_status(cfg, trading, ledgers):
         for s, pos in led.d["positions"].items():
             any_pos = True
             md.append(f"- **{s}** ({m}): {pos['qty']:.6g} bought at {pos['entry_price']:.2f}, "
-                      f"stop {pos['stop']:.2f}, target {pos['take_profit']:.2f}")
+                      f"stop {pos['stop']:.4g}, " + (f"target {pos['take_profit']:.4g}" if pos.get('take_profit') else 'no fixed target'))
     if not any_pos:
         md.append("None right now.")
     md += ["", "## Latest notes", ""]

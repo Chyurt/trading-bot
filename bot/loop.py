@@ -89,7 +89,7 @@ def latest_state():
 def start_next_run():
     wf = os.environ.get("GITHUB_WORKFLOW_FILE", "trade.yml")
     r = subprocess.run(["gh", "workflow", "run", wf, "-f", "action=run"], cwd=ROOT, capture_output=True, text=True)
-    print("next run requested:", "ok" if r.returncode == 0 else (r.stderr or r.stdout)[-300:])
+    print("standby run requested:", "ok" if r.returncode == 0 else (r.stderr or r.stdout)[-300:])
     return r.returncode == 0
 
 
@@ -182,6 +182,7 @@ def run():
     seen, n = _sig(), 0
     wake = threading.Event()
     feed = start_feed(wake)
+    standby = start_next_run()             # waits in line and takes over at once if this run ends or GitHub drops it
     maybe_start_lab()
     if feed:
         t0, good = time.time(), feed.ready()
@@ -216,7 +217,8 @@ def run():
         feed.stop_ = True
         feed.save()
     ok = save()
-    start_next_run()
+    if not standby:
+        start_next_run()
     sys.exit(0 if ok else 1)
 
 

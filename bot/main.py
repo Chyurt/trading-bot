@@ -495,7 +495,10 @@ def main():
             errors.append(f"{m}: {type(e).__name__}: {e}"[:200])
             ledgers[m] = _report_error(m, trading, e)
         log_equity(m, trading, ledgers[m])
-    report.write_status(cfg, trading, ledgers)
+    try:
+        report.write_status(cfg, trading, ledgers)           # a report, so a problem here must never hide that the check worked
+    except Exception as e:
+        errors.append(f"status page: {type(e).__name__}: {e}"[:200])
     write_heartbeat(ok=not errors, trading=trading, mode=cfg.get("mode"), paused=paused,
                     liquidating=liquidate, errors=errors)
 
