@@ -43,7 +43,7 @@
         "bars": 24
       },
       "atr": 0.0004866486902144376,
-      "high": 0.04367,
+      "high": 0.044,
       "max_hold_hours": 6.0,
       "strategy": "mean_reversion",
       "key": "mean_reversion|15m|0",
@@ -75,7 +75,7 @@
       "why": "momentum breakout on the 1h chart, range market (resting order); practice trade, strategy not proven",
       "ref": 0.00859,
       "explore": true,
-      "low": 0.00841
+      "low": 0.00837
     },
     "SHX/USD": {
       "qty": 3628.473356120146,
@@ -123,7 +123,7 @@
       "why": "mean reversion on the 15m chart, range market (resting order); practice trade, strategy not proven",
       "ref": 0.1787,
       "explore": true,
-      "low": 0.17941479999999999
+      "low": 0.1793
     },
     "ASTER/USD": {
       "qty": 24.563873341594654,
@@ -147,7 +147,7 @@
       "why": "momentum pullback on the 15m chart, bull strong market (resting order); practice trade, strategy not proven",
       "ref": 0.40548,
       "explore": true,
-      "low": 0.40343
+      "low": 0.40286
     },
     "SYRUP/USD": {
       "qty": 154.37320772705831,
@@ -163,7 +163,7 @@
         "bars": 24
       },
       "atr": 0.0003206049712253115,
-      "high": 0.06452,
+      "high": 0.06458,
       "max_hold_hours": 6.0,
       "strategy": "mean_reversion",
       "key": "mean_reversion|15m|0",
@@ -177,22 +177,22 @@
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 20,
-  "last_agent_run": "2026-12-23T15:56:44+00:00",
-  "last_equity": 87.04496132412794,
+  "last_agent_run": "2026-12-23T16:01:57+00:00",
+  "last_equity": 87.0992139334613,
   "last_prices": {
-    "SYRUP/USD": 0.06447,
+    "SKY/USD": 0.044,
+    "STX/USD": 0.1793,
+    "ASTER/USD": 0.40286,
+    "BTC/USD": 46654.3,
+    "SYRUP/USD": 0.06458,
+    "MON/USD": 0.00841,
     "BASED/USD": 0.05971,
-    "ASTER/USD": 0.40343,
-    "BTC/USD": 46525.3,
-    "SHX/USD": 0.002754,
-    "SKY/USD": 0.04367,
-    "STX/USD": 0.1796,
-    "MON/USD": 0.00843
+    "SHX/USD": 0.002758
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46525.3
+    "last": 46654.3
   },
   "last_note": "No new buys: daily loss limit (1.5%) reached.",
   "loss_alert_day": "2026-12-22",
