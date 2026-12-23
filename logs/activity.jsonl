@@ -1382,3 +1382,4 @@
 {"time": "2026-12-23T15:45:48+00:00", "kind": "vote", "text": "mean reversion setup on the 15m chart. Shadow trade only: 8 positions already open", "symbol": "BTC/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 46330.3}
 {"time": "2026-12-23T15:45:48+00:00", "kind": "vote", "text": "mean reversion setup on the 15m chart. Shadow trade only: 8 positions already open", "symbol": "ETH/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 1490.27}
 {"time": "2026-12-23T15:45:48+00:00", "kind": "vote", "text": "mean reversion setup on the 15m chart. Shadow trade only: 8 positions already open", "symbol": "DOGE/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 0.0483874}
+{"time": "2026-12-23T15:46:30+00:00", "kind": "sell", "text": "SOLD ZIG/USD at 0.0262: stop-loss (profit/loss -0.36 USD)", "symbol": "ZIG/USD", "mode": "crypto"}

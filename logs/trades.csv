@@ -64,3 +64,4 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-23T14:46:39+00:00,paper,crypto,ZIG/USD,buy,370.6795445682843,0.02687,10.0,,"volatility breakout on the 15m chart, range market (resting order); practice trade, strategy not proven"
 2026-12-23T14:57:14+00:00,paper,crypto,ASTER/USD,buy,24.563873341594654,0.40548,10.0,,"momentum pullback on the 15m chart, bull strong market (resting order); practice trade, strategy not proven"
 2026-12-23T15:40:40+00:00,paper,crypto,SYRUP/USD,buy,154.37320772705831,0.06452,10.0,,"mean reversion on the 15m chart, bull weak market (resting order); practice trade, strategy not proven"
+2026-12-23T15:46:30+00:00,paper,crypto,ZIG/USD,sell,370.6795445682843,0.02623,9.64,-0.36,stop-loss
