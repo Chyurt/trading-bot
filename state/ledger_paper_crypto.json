@@ -93,7 +93,7 @@
         "bars": 48
       },
       "atr": 1.1203745504622178,
-      "high": 169.6125,
+      "high": 169.8843,
       "max_hold_hours": 12.0,
       "strategy": "momentum_breakout",
       "key": "momentum_breakout|15m|1",
@@ -142,7 +142,7 @@
         "bars": 96
       },
       "atr": 0.00016202585917367895,
-      "high": 0.05822,
+      "high": 0.05826,
       "max_hold_hours": 24.0,
       "strategy": "relative_strength",
       "key": "relative_strength|15m|0",
@@ -155,7 +155,7 @@
     "RAY/USD": {
       "qty": 8.099801708674008,
       "entry_price": 1.2345981247036069,
-      "stop": 1.2197558495271392,
+      "stop": 1.2237558495271392,
       "take_profit": null,
       "opened": "2026-12-23T19:28:30+00:00",
       "params": {
@@ -166,7 +166,7 @@
         "bars": 96
       },
       "atr": 0.004641185849388785,
-      "high": 1.236,
+      "high": 1.24,
       "max_hold_hours": 24.0,
       "strategy": "relative_strength",
       "key": "relative_strength|15m|0",
@@ -205,25 +205,25 @@
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 27,
-  "last_agent_run": "2026-12-23T20:42:42+00:00",
-  "last_equity": 86.68092519858997,
+  "last_agent_run": "2026-12-23T20:48:42+00:00",
+  "last_equity": 86.7627910705375,
   "last_prices": {
-    "SYRUP/USD": 0.0653,
-    "CT/USD": 0.1534,
-    "RAY/USD": 1.233,
-    "BTC/USD": 47242.1,
-    "LTC/USD": 42.35,
-    "TAO/USD": 169.6125,
-    "MON/USD": 0.00843,
-    "ARKM/USD": 0.05806,
-    "WLD/USD": 0.255
+    "ARKM/USD": 0.05823,
+    "CT/USD": 0.1533,
+    "LTC/USD": 42.3,
+    "RAY/USD": 1.24,
+    "MON/USD": 0.00845,
+    "WLD/USD": 0.2561,
+    "BTC/USD": 47200.1,
+    "TAO/USD": 168.9059,
+    "SYRUP/USD": 0.06523
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47242.1
+    "last": 47200.1
   },
-  "last_note": "Watching 167 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 165 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
