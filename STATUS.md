@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-23T16:08:14+00:00 UTC
+- **Updated:** 2026-12-23T16:12:17+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -10,12 +10,11 @@
 
 | Mode | Put in | Value now | Profit/loss | Bot % | Just holding % |
 |---|---|---|---|---|---|
-| crypto | $100.00 | $87.08 | -12.92 | -12.9% | -0.3% (BTC/USD) |
+| crypto | $100.00 | $87.15 | -12.85 | -12.9% | -0.2% (BTC/USD) |
 
 ## Open positions
 
 - **BASED/USD** (crypto): 165.975 bought at 0.06, stop 0.05868, target 0.06161
-- **SKY/USD** (crypto): 232.334 bought at 0.04, stop 0.04165, target 0.04433
 - **MON/USD** (crypto): 1159.51 bought at 0.01, stop 0.008134, target 0.009959
 - **SHX/USD** (crypto): 3628.47 bought at 0.00, stop 0.002711, target 0.002786
 - **STX/USD** (crypto): 55.7368 bought at 0.18, stop 0.1766, target 0.1812
@@ -30,6 +29,7 @@
 
 | Time | Mode | Symbol | Side | USD | P/L | Why |
 |---|---|---|---|---|---|---|
+| 2026-12-23T16:12 | crypto | SKY/USD | sell | 10.21 | 0.21 | take-profit |
 | 2026-12-23T15:46 | crypto | ZIG/USD | sell | 9.64 | -0.36 | stop-loss |
 | 2026-12-23T15:40 | crypto | SYRUP/USD | buy | 10.0 |  | mean reversion on the 15m chart, bull weak market (resting o |
 | 2026-12-23T14:57 | crypto | ASTER/USD | buy | 10.0 |  | momentum pullback on the 15m chart, bull strong market (rest |
@@ -37,7 +37,6 @@
 | 2026-12-23T14:35 | crypto | XPL/USD | sell | 9.85 | -0.15 | stop-loss |
 | 2026-12-23T14:34 | crypto | BTC/USD | sell | 9.92 | -0.22 | stop-loss |
 | 2026-12-23T14:20 | crypto | STX/USD | buy | 10.0 |  | mean reversion on the 15m chart, range market (resting order |
-| 2026-12-23T14:04 | crypto | BTC/USD | buy | 10.14 |  | mean reversion on the 15m chart, bull weak market (resting o |
 
 Full history: `logs/trades.csv` (trades) and `logs/decisions.jsonl` (every agent vote and reason).
 Help: see `QUICK_REFERENCE.md`.
