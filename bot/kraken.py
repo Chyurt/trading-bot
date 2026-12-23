@@ -262,6 +262,18 @@ class KrakenBroker:
             if "Unknown order" not in str(e):
                 raise
 
+    def fee_info(self, symbols):
+        """Your account's real fees from Kraken: per coin, plus 30-day volume and what is left to the next tier."""
+        keys = {self.pair(s)["key"]: s for s in symbols if s in self.tradable_symbols()}
+        r = self._private("TradeVolume", {"pair": ",".join(keys)})
+        tk, mk = r.get("fees") or {}, r.get("fees_maker") or {}
+        if not tk:
+            raise KrakenError("no fee schedule returned")
+        by = {keys.get(k, k): [float((mk.get(k) or v)["fee"]), float(v["fee"])] for k, v in tk.items()}
+        nxt = next(iter(tk.values())).get("nextvolume")
+        vol = float(r.get("volume") or 0)
+        return {"maker": max(v[0] for v in by.values()), "taker": max(v[1] for v in by.values()), "pairs": by, "volume": vol, "to_next": max(0.0, float(nxt) - vol) if nxt else None}
+
     def fee_tier(self, symbol="BTC/USD"):
         """Your account's real (maker %, taker %)."""
         p = self.pair(symbol)

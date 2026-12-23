@@ -55,6 +55,10 @@ def sell(mode, trading, led, broker, sym, price, why, agent_initiated=False, sim
     fill, qty = res
     net = fill * (1 - sim[0]) * (1 - sim[2])   # after simulated slippage and fees (paper only)
     pnl = led.close(sym, net)
+    if mode == "crypto":
+        from . import quant_run
+        quant_run._fee(led, now().timestamp(), qty * fill * sim[2], "taker", qty * fill)
+        led.d.setdefault("exits", []).append({"t": now().timestamp(), "sym": sym, "strategy": pos.get("strategy"), "pnl": round(pnl, 4), "why": why[:40]})
     learn.postmortem(sym, mode, pos["entry_price"], net, pnl, pos.get("why", ""), why)
     if agent_initiated:
         led.d["trades_today"] = led.d.get("trades_today", 0) + 1

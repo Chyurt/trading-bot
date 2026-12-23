@@ -223,7 +223,7 @@ class Stream:
         for p in STATE.glob("ledger_*_crypto.json"):
             try:
                 for s, x in json.loads(p.read_text()).get("positions", {}).items():
-                    out[s] = (float(x["stop"]), float(x["take_profit"]) if x.get("take_profit") else None)
+                    out[s] = (float(x["stop"]), float(x.get("take_profit") or x.get("maker_tp") or 0) or None)
             except Exception:
                 pass
         self.positions = out

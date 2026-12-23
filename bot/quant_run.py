@@ -12,17 +12,20 @@ from datetime import timedelta
 import numpy as np
 import pandas as pd
 
-from . import data, notify, quant, strategies as S
+from . import arena, data, exits as X, notify, quant, strategies as S
 from .ledger import iso, log_activity, log_trade
 from .settings import ROOT
 
 STATE = ROOT / "state"
-RISK = {"risk_pct": 0.25, "max_risk_pct": 0.50, "max_open_risk_pct": 1.0, "daily_loss_pct": 2.0, "weekly_loss_pct": 5.0, "max_drawdown_pct": 8.0,
+RISK = {"risk_pct": 0.25, "max_risk_pct": 0.50, "max_open_risk_pct": 1.0, "daily_loss_pct": 1.5, "weekly_loss_pct": 4.0, "max_drawdown_pct": 6.0,
         "max_correlation": 0.85, "max_spread_pct": 0.35, "max_positions": 4}
 RISK_LIMITS = {"risk_pct": (0.05, 2), "max_risk_pct": (0.05, 3), "max_open_risk_pct": (0.1, 6), "daily_loss_pct": (0.5, 10), "weekly_loss_pct": (1, 20),
                "max_drawdown_pct": (2, 50), "max_correlation": (0.1, 1), "max_spread_pct": (0.02, 2), "max_positions": (1, 10)}
 # Active practice: practice money only. Also trades strategies that have NOT proven themselves, in small amounts.
-ACTIVE = {"max_risk_pct": 0.8, "max_open_risk_pct": 4.0, "daily_loss_pct": 5.0, "weekly_loss_pct": 15.0, "max_drawdown_pct": 30.0, "max_positions": 8, "min_daily_volume_usd": 50000}
+ACTIVE = {"min_daily_volume_usd": 50000}
+COOLDOWN_H = 6                # after a stop-loss: no re-buying that coin for this long, and only on a setup that appeared afterwards
+REVIEW_AFTER = 3              # losing trades in a row before a strategy is rested for REST_H hours
+REST_H = 12
 # evidence needed for a strategy to be promoted on shadow results alone, and for real money
 FORWARD = {"n": 80, "blocks": 30}
 LIVE = {"n": 500, "days": 30}
@@ -153,13 +156,17 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live
     fun = fun_all.setdefault(today, {k: 0 for k in STAGES})
     lab = _load("lab_report.json", {})
     errors, timing = [], {}
-    if live and led.d.get("fee_day") != today:
-        try:
-            led.d["fees"], led.d["fee_day"] = list(broker.fee_tier()), today
-        except Exception as e:
-            errors.append(f"could not read your Kraken fee tier: {str(e)[:80]}")
-    if led.d.get("fees") and live:
-        mcfg = dict(mcfg, maker_fee_pct=led.d["fees"][0], taker_fee_pct=led.d["fees"][1])
+    fee_info, fee_block = led.d.get("fee_info") or {}, ""
+    if live:
+        if now_ts - fee_info.get("t", 0) > 6 * 3600:
+            try:
+                fee_info = led.d["fee_info"] = {"t": now_ts, **broker.fee_info(list(dict.fromkeys(mcfg["watchlist"] + list(led.d["positions"]))))}
+            except Exception as e:
+                errors.append(f"could not read your Kraken fees: {str(e)[:80]}")
+        if now_ts - fee_info.get("t", 0) > 24 * 3600:
+            fee_block = "Kraken's current fees could not be confirmed"
+        elif fee_info:
+            mcfg = dict(mcfg, maker_fee_pct=fee_info["maker"], taker_fee_pct=fee_info["taker"])
     model = None
     if (lab.get("ml") or {}).get("approved"):
         try:
@@ -246,10 +253,20 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live
             since = frames[(s, "15m")]
             hi = since[since.index > pd.Timestamp(pos["opened"])]["high"].max()
             pos["high"] = max(pos.get("high") or pos["entry_price"], prices.get(s, 0), hi if hi == hi else 0)
+            pos["low"] = min(pos.get("low") or pos["entry_price"], prices.get(s) or pos["entry_price"])
             new = S.trail_stop(pos["stop"], pos["high"], pos["atr"], pos["params"])
             if new > pos["stop"] * 1.0005:
                 pos["stop"] = new
                 log_activity("scan", f"{s}: stop raised to {new:,.6g}", symbol=s, mode=mode)
+
+    # ---- profit targets: a waiting sell order at the target pays the lower fee. It only counts when the price trades through it.
+    for s, pos in list(led.d["positions"].items()):
+        if pos.get("maker_tp") and s in good and not live:
+            m = frames[(s, "15m")]
+            fresh = m[m.index >= pd.Timestamp(pos["opened"]).ceil("15min")]["high"].max()
+            if max(fresh if fresh == fresh else 0, prices.get(s, 0)) > pos["maker_tp"] * 1.0002:
+                _sold_at_target(s, pos, led, mode, trading, mcfg, now_ts)
+    _learn_from_exits(led, now_ts, mode)
 
     # ---- account limits
     for s in led.d["positions"]:
@@ -265,8 +282,8 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live
     block = ""
     if not allow_new:
         block = "new buys are paused in your settings"
-    elif halt:
-        block = halt
+    elif halt or fee_block:
+        block = halt or fee_block
     elif equity <= led.d["day_start_equity"] * (1 - rk["daily_loss_pct"] / 100):
         block = f"daily loss limit ({rk['daily_loss_pct']:g}%) reached"
     elif equity <= led.d["week_start_equity"] * (1 - rk["weekly_loss_pct"] / 100):
@@ -278,6 +295,11 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live
         notify.send(f"{mode}: no new buys", f"Reason: {block}. Open positions are still protected and the shadow book keeps testing.")
 
     # ---- new setups, once per finished candle
+    race = arena.load()
+    try:
+        arena.settle(race, bars, now_ts)
+    except Exception as e:
+        errors.append(f"virtual portfolios: {type(e).__name__}: {str(e)[:80]}")
     rows, checked, sig_ms = [], 0, []
     regimes = marks.setdefault("regimes", {})
     btc_x = None
@@ -322,6 +344,8 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live
                 g.update(sym=s, cost=c, entry=entry, rt=S.round_trip(c, entry))
                 stage, why = _judge(g, f, spread_of(s), stats, lab, model, rk, live, micro.get(s), act)
                 rows.append((g, stage, why))
+                if not g["key"].startswith("old_") and stage != "rejected_data" and not why.startswith("barely moves"):
+                    arena.offer(race, g, micro.get(s))
     timing["signal_ms_p50"], timing["signal_ms_p95"], timing["signal_ms_p99"] = (round(float(np.percentile(sig_ms, q)), 2) if sig_ms else None for q in (50, 95, 99))
 
     if sig_ms:
@@ -340,9 +364,12 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live
             stop_pct = g["params"]["stop"] * g["atr"] / g["close"] * 100
             usd, rej = size(equity, led.d["cash"] - sum(o["usd"] * 1.01 for o in orders.values()), stop_pct, g["rt"], rk,
                             float(mcfg.get("min_order_usd", 10)), float(mcfg.get("max_position_pct", 50)))
+            rest = _resting(led, g, now_ts)
             twin = _twin(frames, s, held, rk["max_correlation"])
             if block:
                 stage, why = "rejected_risk", block
+            elif rest:
+                stage, why = "rejected_risk", rest
             elif s in held:
                 stage, why = "rejected_risk", "already holding or ordering this coin"
             elif len(held) >= rk["max_positions"]:
@@ -372,6 +399,7 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live
         if g.get("x"):
             research.append({"st": "seen", "bar": g["bar"], "sym": s, "key": g["key"], "stage": g["stage"], "x": g["x"]})
     pend = pend[-4000:]
+    arena.save(race)
     if research:
         p_ = ROOT / "logs" / "research" / f"{today[:7]}.jsonl"
         p_.parent.mkdir(parents=True, exist_ok=True)
@@ -395,7 +423,7 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live
     ap = [r["key"] for r in strat if r["status"] == "approved"]
     timing["whole_check_ms"] = round((time.perf_counter() - t_start) * 1000)
     timing["load_candles_ms"] = round(timing["load_candles_ms"])
-    out = {"v": 2, "time": iso(t), "mode": mode, "regime": regimes.get(bsym, "unknown"), "regime_counts": _count(regimes.get(s) for s in good if s in regimes), "coins": len(good), "bad": len(bad), "block": block, "active": act,
+    out = {"v": 2, "time": iso(t), "mode": mode, "regime": regimes.get(bsym, "unknown"), "regime_counts": _count(regimes.get(s) for s in good if s in regimes), "coins": len(good), "bad": len(bad), "block": block, "active": act, "arena": arena.table(race), "arena_recent": race["recent"][-10:][::-1], "money": _money(led, mcfg, now_ts, fee_info), "positions": _explain(led, prices, mcfg, stats, now_ts), "resting": _rest_list(led, now_ts),
            "drawdown_pct": round(dd, 2), "epoch": {"start": led.d.get("epoch_start"), "equity": led.d.get("epoch_equity")}, "risk": rk, "fees": S.fees(mcfg), "funnel": fun, "funnel_days": fun_all, "latest": recent, "strategies": strat, "open_shadow": len(pend),
            "shadow": _shadow_summary(stats, now_ts), "idle": _idle(idle_h, ap, block, fun, fun_all, lab, stats) if idle_h >= 4 else None, "orders": {s: {k: o[k] for k in ("limit", "usd", "key", "exp")} for s, o in orders.items()},
            "timing": timing, "feed": live_h.get("connected", False), "errors": errors[:8]}
@@ -489,9 +517,11 @@ def _enter(g, usd, stop_pct, led, orders, broker, market, mode, trading, live, m
     fun["orders_submitted"] += 1
     keep = {k: g[k] for k in ("key", "strategy", "tf", "regime", "params", "atr", "ev")} | {"explore": bool(g.get("explore"))}
     if g["entry"] == "maker":
-        life = 3 * S.TIMEFRAMES[g["tf"]] * 60
+        dip = mcfg.get("buy_dips", True)
+        life = (6 if dip else 3) * S.TIMEFRAMES[g["tf"]] * 60
         q = market.quote(s) if hasattr(market, "quote") else None
-        lim = min(g["close"], q[0]) if q else g["close"]                  # never above the best bid, so it rests instead of crossing
+        want = g["close"] - 0.5 * g["atr"] if dip else g["close"]          # history study: waiting for half a normal swing lost the least
+        lim = min(want, q[0]) if q else want                  # never above the best bid, so it rests instead of crossing
         txid = None
         if live:
             txid = broker.place_limit(s, usd, lim, life)
@@ -518,6 +548,9 @@ def _opened(s, o, eff, qty, led, mode, trading, now_ts, fun, how, ref):
     stop, target = S.plan(ref, o["atr"], p)
     led.open(s, qty, eff, stop, target, cost=qty * eff)
     why = f"{o['strategy'].replace('_', ' ')} on the {o['tf']} chart, {o['regime'].replace('_', ' ')} market ({how})" + ("; practice trade, strategy not proven" if o.get("explore") else "")
+    if target and mcfg_tp(led):
+        led.d["positions"][s].update(take_profit=None, maker_tp=target)
+    _fee(led, now_ts, qty * eff - qty * ref, "maker" if "resting" in how else "taker", qty * ref)
     led.d["positions"][s].update(params=p, atr=o["atr"], high=ref, max_hold_hours=p["bars"] * S.TIMEFRAMES[o["tf"]] / 60, strategy=o["strategy"], key=o["key"], regime=o["regime"], why=why, ref=ref, explore=bool(o.get("explore")))
     led.d["trades_today"] = led.d.get("trades_today", 0) + 1
     led.d["last_trade_ts"] = now_ts
@@ -605,3 +638,87 @@ def _idle(h, approved, block, fun, days, lab, stats):
     if n >= 50:
         out.append(f"If it had taken all {n} shadow trades, the average would be {sum(x['net_pct'] * x['n'] for x in c if x['n']) / n:+.2f}% each after costs.")
     return {"hours": round(h, 1), "findings": out}
+
+
+# ------------------------------------------------------------------ money, fees and lessons
+def mcfg_tp(led):
+    return led.d.get("trading") == "paper"                      # real accounts sell at the target instantly until Kraken orders are proven there
+
+
+def _fee(led, now_ts, usd, kind, traded):
+    """Fees really charged, per day."""
+    d = led.d.setdefault("fee_days", {}).setdefault(time.strftime("%Y-%m-%d", time.gmtime(now_ts)), {"maker": 0.0, "taker": 0.0, "maker_usd": 0.0, "taker_usd": 0.0})
+    d[kind] = round(d[kind] + max(0.0, usd), 5)
+    d[kind + "_usd"] = round(d[kind + "_usd"] + traded, 2)
+
+
+def _sold_at_target(s, pos, led, mode, trading, mcfg, now_ts):
+    px, mk = pos["maker_tp"], S.fees(mcfg)[0] / 100
+    qty, net = pos["qty"], px * (1 - mk)
+    pnl = led.close(s, net)
+    _fee(led, now_ts, qty * px * mk, "maker", qty * px)
+    led.d["last_trade_ts"] = now_ts
+    led.d.setdefault("exits", []).append({"t": now_ts, "sym": s, "strategy": pos.get("strategy"), "pnl": round(pnl, 4), "why": "target"})
+    led.save()
+    log_trade({"time": iso(), "trading": trading, "mode": mode, "symbol": s, "side": "sell", "qty": qty, "price": px, "usd": round(qty * net, 2), "pnl_usd": round(pnl, 2), "reason": "take-profit (waiting order, lower fee)"})
+    log_activity("sell", f"SOLD {s} at its target {px:,.6g} with a waiting order ({pnl:+.2f} USD after fees)", symbol=s, mode=mode)
+    notify.send(f"{mode}: SOLD {s} ({pnl:+.2f})", f"Reached its target of {px:,.6g}. Profit/loss {pnl:+.2f} USD after fees.")
+
+
+def _learn_from_exits(led, now_ts, mode):
+    """Turn finished trades into cooldowns: per coin after a loss, per strategy after several losses in a row."""
+    ex = led.d.setdefault("exits", [])
+    for e in ex:
+        if e.get("seen"):
+            continue
+        e["seen"] = True
+        if e["pnl"] < 0:
+            led.d.setdefault("cool", {})[e["sym"]] = {"until": e["t"] + COOLDOWN_H * 3600, "after": e["t"]}
+        run = led.d.setdefault("loss_run", {})
+        k = e.get("strategy") or "?"
+        run[k] = 0 if e["pnl"] >= 0 else run.get(k, 0) + 1
+        if run[k] >= REVIEW_AFTER:
+            led.d.setdefault("rest", {})[k] = now_ts + REST_H * 3600
+            run[k] = 0
+            log_activity("scan", f"{k.replace('_', ' ')} lost {REVIEW_AFTER} times in a row, so it rests for {REST_H} hours. Its shadow trades continue.", mode=mode)
+    led.d["exits"] = ex[-60:]
+
+
+def _resting(led, g, now_ts):
+    c = (led.d.get("cool") or {}).get(g["sym"])
+    if c and (now_ts < c["until"] or g["bar"] <= c["after"]):
+        return f"lost on this coin {max(0, now_ts - c['after']) / 3600:.1f}h ago: waiting {COOLDOWN_H}h and for a new setup"
+    u = (led.d.get("rest") or {}).get(g["strategy"], 0)
+    return f"{g['strategy'].replace('_', ' ')} is resting after {REVIEW_AFTER} losses in a row" if now_ts < u else ""
+
+
+def _rest_list(led, now_ts):
+    return {"coins": {k: round((v["until"] - now_ts) / 3600, 1) for k, v in (led.d.get("cool") or {}).items() if v["until"] > now_ts}, "strategies": {k: round((v - now_ts) / 3600, 1) for k, v in (led.d.get("rest") or {}).items() if v > now_ts}}
+
+
+def _money(led, mcfg, now_ts, info):
+    days = led.d.get("fee_days") or {}
+    def total(n):
+        cut = time.strftime("%Y-%m-%d", time.gmtime(now_ts - n * 86400))
+        return round(sum(d["maker"] + d["taker"] for k, d in days.items() if k > cut), 3)
+    mk, tk = (sum(d[k] for d in days.values()) for k in ("maker_usd", "taker_usd"))
+    f = S.fees(mcfg)
+    return {"maker": f[0], "taker": f[1], "source": "your Kraken account" if info else "Kraken's published entry tier", "volume_30d": info.get("volume"), "to_next_tier": info.get("to_next"), "fees_today": total(1), "fees_week": total(7), "fees_month": total(30), "fees_all": total(99999),
+            "maker_share": round(mk / (mk + tk) * 100) if mk + tk else None, "since": min(days) if days else None}
+
+
+def _explain(led, prices, mcfg, stats, now_ts):
+    """Each open trade in plain numbers: what it takes to truly break even, and what stop and target mean after fees."""
+    mk, tk = S.fees(mcfg)
+    out = []
+    for s, p in led.d["positions"].items():
+        paid = p["entry_price"]                                    # already includes the buying fee
+        px = prices.get(s, paid)
+        sell = tk + S.DEFAULT_SLIP_PCT
+        net = lambda x, fee=sell: round((x * (1 - fee / 100) / paid - 1) * 100, 2)
+        t = p.get("maker_tp") or p.get("take_profit")
+        fw = cell_stats(stats["cells"].get(p.get("key")) or {"n": 0})
+        out.append({"sym": s, "bought": p.get("ref", paid), "now": px, "break_even": round(paid / (1 - sell / 100), 10), "gross_pct": round((px / p.get("ref", paid) - 1) * 100, 2), "net_pct": net(px), "best_pct": round((max(p.get("high") or 0, px) / p.get("ref", paid) - 1) * 100, 2), "worst_pct": round((min(p.get("low") or px, px) / p.get("ref", paid) - 1) * 100, 2),
+                    "stop": p["stop"], "net_at_stop": net(p["stop"]), "target": t, "net_at_target": net(t, mk if p.get("maker_tp") else sell) if t else None, "win_chance": round(fw["win"] * 100) if fw["n"] >= 20 else None, "win_from": fw["n"], "why": p.get("why", ""), "hours": round((now_ts - pd.Timestamp(p["opened"]).timestamp()) / 3600, 1), "hours_left": round((p.get("max_hold_hours") or 0) - (now_ts - pd.Timestamp(p["opened"]).timestamp()) / 3600, 1),
+                    "keep": "Holding: neither the stop, the target nor the time limit has been reached." + (" The stop has moved up to protect gains." if p.get("ref") and p["stop"] > p["ref"] else "")})
+    return out

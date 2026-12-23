@@ -15,7 +15,7 @@ import pandas as pd
 from . import exits as X, lab, settings, strategies as S
 
 STATE = settings.ROOT / "state"
-VERSION = "1"
+VERSION = "2"
 SLS, TPS = [.5, .75, 1, 1.25, 1.5, 2, 2.5, 3], [.75, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]
 H = {"15m": 96, "1h": 96, "4h": 60, "1d": 40}
 CAP = 25000                                       # most trades per strategy and timeframe (evenly thinned) to keep the run short
@@ -168,7 +168,7 @@ def study(hist, mcfg, log=print, synthetic=False, tfs=("15m", "1h", "4h", "1d"))
     log(f"exits done ({time.time() - t0:.0f}s)")
 
     # 5. buying what has already run: does being stretched hurt?
-    x0 = store_all = pd.concat([run(p, std) for p in [A]])
+    x0 = store_all = run(A, std)
     fx = pd.DataFrame(A["x"], columns=S.ML_FEATURES)
     rep["stretch"] = {}
     for k in ("vwap_dev", "z48", "rsi", "ret4", "rvol", "btc_ret12", "eff"):
@@ -177,9 +177,17 @@ def study(hist, mcfg, log=print, synthetic=False, tfs=("15m", "1h", "4h", "1d"))
         rep["stretch"][k] = [{"group": int(g) + 1, "from": round(float(fx[k][q == g].min()), 2), "earlier": round(float(x0.net[(q == g).to_numpy() & ispre.to_numpy()].mean()), 3), "test": round(float(x0.net[(q == g).to_numpy() & (store_all.t >= tt).to_numpy()].mean()), 3)} for g in sorted(q.dropna().unique())]
     # 6. buying the same coin again soon after a stop-loss
     z = store_all.sort_values(["coin", "t"]).copy()
-    z["pl"], z["pt"] = z.groupby("coin").why.shift(), z.groupby("coin").t.shift()
-    gap = (z.t - z.pt).dt.total_seconds() / 3600
-    rep["reentry"] = {"soon_after_a_stop": brief(z[(z.pl == 0) & (gap < 6)]), "not_after_a_stop": brief(z[(z.pl != 0) | (gap >= 6)])}
+    # Only a stop that had ALREADY happened when the new signal came counts. (Comparing with the previous signal alone would peek ahead:
+    # overlapping trades share the same price path.)
+    z["end"] = z.t + pd.to_timedelta((z.bars + 1) * 15, unit="min")
+    z["pl"], z["gap"] = -1, np.nan
+    for coin, g in z.groupby("coin"):
+        st = np.sort(g.end[g.why == 0].astype("int64").to_numpy())
+        k = np.searchsorted(st, g.t.astype("int64").to_numpy(), side="right") - 1
+        z.loc[g.index, "gap"] = np.where(k >= 0, (g.t.astype("int64").to_numpy() - st[np.maximum(k, 0)]) / (3.6e12 if st.size and st.max() > 1e17 else 3.6e9), np.inf)
+    z["pl"] = np.where(np.isfinite(z.gap), 0, -1)
+    gap = z.gap
+    rep["reentry"] = {k: brief(z[m]) for k, m in {"within_1h_of_a_stop": gap < 1, "1_to_6h": (gap >= 1) & (gap < 6), "6_to_24h": (gap >= 6) & (gap < 24), "over_24h_or_never": gap >= 24}.items()}
 
     # 7. slow trend-holding: own strong coins while the market is rising, check once a day
     rep["slow"], slow_best = slow(hist, C, tv, tt)
@@ -271,6 +279,9 @@ def ablate(tab, tv, tt):
     tr, va = tab[tab.te < tv - emb], tab[(tab.t >= tv) & (tab.te < tt - emb)]
     X_, y = lambda d: d[S.ML_FEATURES].astype(float).fillna(0), lambda d: (d.net > 0).astype(int)
     m = make_pipeline(StandardScaler(), LogisticRegression(C=.05, max_iter=500)).fit(X_(tr), y(tr))
+    sc, lr = m.steps[0][1], m.steps[1][1]
+    p_ = m.predict_proba(X_(va))[:, 1]
+    (STATE / "arena_model.json").write_text(json.dumps({"cols": S.ML_FEATURES, "coef": lr.coef_[0].tolist(), "b": float(lr.intercept_[0]), "mean": sc.mean_.tolist(), "scale": sc.scale_.tolist(), "cut": float(np.quantile(p_, .7))}))
     base, rs, out = roc_auc_score(y(va), m.predict_proba(X_(va))[:, 1]), np.random.default_rng(0), []
     for k in S.ML_FEATURES:
         z = X_(va).copy()
