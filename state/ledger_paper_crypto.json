@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 27.5558037418308,
+  "cash": 17.5558037418308,
   "positions": {
     "BASED/USD": {
       "qty": 165.97499354357277,
@@ -75,7 +75,7 @@
       "why": "mean reversion on the 15m chart, range market (resting order); practice trade, strategy not proven",
       "ref": 0.002745,
       "explore": true,
-      "low": 0.002739
+      "low": 0.002731
     },
     "STX/USD": {
       "qty": 55.73676196166649,
@@ -123,7 +123,7 @@
       "why": "momentum pullback on the 15m chart, bull strong market (resting order); practice trade, strategy not proven",
       "ref": 0.40548,
       "explore": true,
-      "low": 0.40203
+      "low": 0.40174
     },
     "SYRUP/USD": {
       "qty": 154.37320772705831,
@@ -148,28 +148,54 @@
       "ref": 0.06452,
       "explore": true,
       "low": 0.06421
+    },
+    "CAP/USD": {
+      "qty": 108.65937342444023,
+      "entry_price": 0.09203071658565949,
+      "stop": 0.08965436206569416,
+      "take_profit": null,
+      "opened": "2026-12-23T16:35:16+00:00",
+      "maker_tp": 0.0940756982785882,
+      "params": {
+        "z": -2.0,
+        "stop": 2.5,
+        "rr": 1.2,
+        "trail": null,
+        "bars": 24
+      },
+      "atr": 0.0008038793114352807,
+      "high": 0.09166406034428236,
+      "max_hold_hours": 6.0,
+      "strategy": "mean_reversion",
+      "key": "mean_reversion|15m|0",
+      "regime": "range",
+      "why": "mean reversion on the 15m chart, range market (resting order); practice trade, strategy not proven",
+      "ref": 0.09166406034428236,
+      "explore": true,
+      "low": 0.09203071658565949
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
-  "trades_today": 20,
-  "last_agent_run": "2026-12-23T16:30:05+00:00",
-  "last_equity": 87.28859594050816,
+  "trades_today": 21,
+  "last_agent_run": "2026-12-23T16:35:05+00:00",
+  "last_equity": 87.0597363991246,
   "last_prices": {
-    "MON/USD": 0.00847,
-    "BASED/USD": 0.06077,
-    "STX/USD": 0.1802,
-    "ASTER/USD": 0.40221,
-    "BTC/USD": 46788.1,
+    "MON/USD": 0.00844,
     "SYRUP/USD": 0.06433,
-    "SHX/USD": 0.002748
+    "BTC/USD": 46797.6,
+    "STX/USD": 0.1802,
+    "BASED/USD": 0.06065,
+    "ASTER/USD": 0.40195,
+    "SHX/USD": 0.002732,
+    "CAP/USD": 0.091021
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46788.1
+    "last": 46797.6
   },
-  "last_note": "Watching 170 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 168 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -246,31 +272,9 @@
     "f|ICP/USD": "2026-12-21T03:26:54+00:00"
   },
   "peak_equity": 89.2018705779019,
-  "last_trade_ts": 1798040430.806335,
+  "last_trade_ts": 1798043705.264328,
   "idle_alert_day": "2026-12-23",
   "orders": {
-    "CAP/USD": {
-      "key": "mean_reversion|15m|0",
-      "strategy": "mean_reversion",
-      "tf": "15m",
-      "regime": "range",
-      "params": {
-        "z": -2.0,
-        "stop": 2.5,
-        "rr": 1.2,
-        "trail": null,
-        "bars": 24
-      },
-      "atr": 0.0008038793114352807,
-      "ev": -1.287,
-      "explore": true,
-      "limit": 0.09166406034428236,
-      "usd": 10.0,
-      "stop_pct": 2.1828886652925097,
-      "t": 1798043405.316197,
-      "exp": 1798048805.316197,
-      "txid": null
-    },
     "LIGHTER/USD": {
       "key": "momentum_breakout|15m|1",
       "strategy": "momentum_breakout",
@@ -312,9 +316,9 @@
   "block_alert": "2026-12-23daily loss l",
   "fee_days": {
     "2026-12-23": {
-      "maker": 0.0,
+      "maker": 0.03984,
       "taker": 0.08236,
-      "maker_usd": 0.0,
+      "maker_usd": 9.96,
       "taker_usd": 10.29
     }
   },
