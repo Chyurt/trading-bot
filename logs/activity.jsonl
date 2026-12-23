@@ -1286,3 +1286,6 @@
 {"time": "2026-12-23T12:30:51+00:00", "kind": "vote", "text": "old mean reversion setup on the 15m chart. Shadow trade only: not proven yet", "symbol": "XMR/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 354.25}
 {"time": "2026-12-23T12:30:51+00:00", "kind": "vote", "text": "old range trading setup on the 15m chart. Shadow trade only: barely moves (normal swing 0.43%), so fees would eat any gain", "symbol": "HBAR/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 0.04515}
 {"time": "2026-12-23T12:31:25+00:00", "kind": "sell", "text": "SOLD MON/USD at 0.0087: take-profit (profit/loss +0.44 USD)", "symbol": "MON/USD", "mode": "crypto"}
+{"time": "2026-12-23T12:40:37+00:00", "kind": "scan", "text": "Checked 3 finished candles on 176 coins. Market: bull weak. 0 setups found, 0 ordered. 522 shadow trades running. Equity $88.51. Active practice is on: trading unproven strategies in small amounts.", "mode": "crypto", "equity": 88.51, "scanned": 176, "total": 176}
+{"time": "2026-12-23T12:41:36+00:00", "kind": "scan", "text": "XPL/USD: stop raised to 0.0235855", "symbol": "XPL/USD", "mode": "crypto"}
+{"time": "2026-12-23T12:43:35+00:00", "kind": "scan", "text": "XPL/USD: stop raised to 0.0236255", "symbol": "XPL/USD", "mode": "crypto"}
