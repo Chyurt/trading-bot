@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 16.241399936256887,
+  "cash": 6.241399936256887,
   "positions": {
     "MON/USD": {
       "qty": 1159.5063285855413,
@@ -175,29 +175,54 @@
       "ref": 0.05817,
       "explore": true,
       "low": 0.05803
+    },
+    "RAY/USD": {
+      "qty": 8.099801708674008,
+      "entry_price": 1.2345981247036069,
+      "stop": 1.2180764424518338,
+      "take_profit": null,
+      "opened": "2026-12-23T19:28:30+00:00",
+      "params": {
+        "rs": 1.5,
+        "stop": 2.5,
+        "rr": null,
+        "trail": 3.5,
+        "bars": 96
+      },
+      "atr": 0.004641185849388785,
+      "high": 1.2296794070753057,
+      "max_hold_hours": 24.0,
+      "strategy": "relative_strength",
+      "key": "relative_strength|15m|0",
+      "regime": "bull_strong",
+      "why": "relative strength on the 15m chart, bull strong market (resting order); practice trade, strategy not proven",
+      "ref": 1.2296794070753057,
+      "explore": true,
+      "low": 1.2345981247036069
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
-  "trades_today": 25,
-  "last_agent_run": "2026-12-23T19:25:20+00:00",
-  "last_equity": 86.27513708821147,
+  "trades_today": 26,
+  "last_agent_run": "2026-12-23T19:28:20+00:00",
+  "last_equity": 86.2141379841222,
   "last_prices": {
-    "LTC/USD": 42.65,
-    "ARKM/USD": 0.05803,
-    "TAO/USD": 166.4415,
-    "BTC/USD": 47001.9,
-    "WLD/USD": 0.2531,
+    "LTC/USD": 42.53,
     "SYRUP/USD": 0.0651,
-    "SHX/USD": 0.002728,
-    "MON/USD": 0.00823
+    "WLD/USD": 0.2528,
+    "BTC/USD": 47022.0,
+    "MON/USD": 0.00821,
+    "ARKM/USD": 0.05809,
+    "SHX/USD": 0.002739,
+    "TAO/USD": 166.3836,
+    "RAY/USD": 1.229
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47001.9
+    "last": 47022.0
   },
-  "last_note": "Watching 167 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 168 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -274,32 +299,9 @@
     "f|ICP/USD": "2026-12-21T03:26:54+00:00"
   },
   "peak_equity": 89.2018705779019,
-  "last_trade_ts": 1798053200.499504,
+  "last_trade_ts": 1798054100.470968,
   "idle_alert_day": "2026-12-23",
-  "orders": {
-    "RAY/USD": {
-      "key": "relative_strength|15m|0",
-      "strategy": "relative_strength",
-      "tf": "15m",
-      "regime": "bull_strong",
-      "params": {
-        "rs": 1.5,
-        "stop": 2.5,
-        "rr": null,
-        "trail": 3.5,
-        "bars": 96
-      },
-      "atr": 0.004641185849388785,
-      "ev": -1.069,
-      "explore": true,
-      "limit": 1.2296794070753057,
-      "usd": 10.0,
-      "stop_pct": 0.9417990765805163,
-      "t": 1798053320.512523,
-      "exp": 1798058720.512523,
-      "txid": null
-    }
-  },
+  "orders": {},
   "risk_epoch": "2.0",
   "epoch_start": "2026-12-23T02:07:08+00:00",
   "epoch_equity": 89.10034112999011,
@@ -350,9 +352,9 @@
   "block_alert": "2026-12-23daily loss l",
   "fee_days": {
     "2026-12-23": {
-      "maker": 0.20199,
+      "maker": 0.24183,
       "taker": 0.40015,
-      "maker_usd": 50.5,
+      "maker_usd": 60.46,
       "taker_usd": 50.0
     }
   },
