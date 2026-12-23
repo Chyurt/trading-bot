@@ -67,7 +67,7 @@
         "bars": 24
       },
       "atr": 0.0003206049712253115,
-      "high": 0.06458,
+      "high": 0.06464,
       "max_hold_hours": 6.0,
       "strategy": "mean_reversion",
       "key": "mean_reversion|15m|0",
@@ -117,7 +117,7 @@
         "bars": 48
       },
       "atr": 1.1203745504622178,
-      "high": 165.7832,
+      "high": 166.1865,
       "max_hold_hours": 12.0,
       "strategy": "momentum_breakout",
       "key": "momentum_breakout|15m|1",
@@ -131,22 +131,22 @@
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 23,
-  "last_agent_run": "2026-12-23T17:36:54+00:00",
-  "last_equity": 86.45183163614138,
+  "last_agent_run": "2026-12-23T17:43:10+00:00",
+  "last_equity": 86.52300261559657,
   "last_prices": {
-    "WLD/USD": 0.2599,
-    "MON/USD": 0.0083,
-    "BTC/USD": 46760.4,
-    "TAO/USD": 165.6278,
-    "SHX/USD": 0.002722,
-    "SYRUP/USD": 0.06428
+    "WLD/USD": 0.2621,
+    "TAO/USD": 165.7168,
+    "MON/USD": 0.00825,
+    "SYRUP/USD": 0.0646,
+    "SHX/USD": 0.002719,
+    "BTC/USD": 46915.0
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46760.4
+    "last": 46915.0
   },
-  "last_note": "Watching 168 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 173 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
