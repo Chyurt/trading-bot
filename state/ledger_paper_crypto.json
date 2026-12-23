@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 17.708228849214223,
+  "cash": 7.708228849214223,
   "positions": {
     "BASED/USD": {
       "qty": 165.97499354357277,
@@ -165,29 +165,53 @@
       "why": "momentum pullback on the 15m chart, bull strong market (resting order); practice trade, strategy not proven",
       "ref": 0.40548,
       "explore": true
+    },
+    "SYRUP/USD": {
+      "qty": 154.37320772705831,
+      "entry_price": 0.06477807999999999,
+      "stop": 0.06371848757193671,
+      "take_profit": 0.06548181491367593,
+      "opened": "2026-12-23T15:40:40+00:00",
+      "params": {
+        "z": -2.0,
+        "stop": 2.5,
+        "rr": 1.2,
+        "trail": null,
+        "bars": 24
+      },
+      "atr": 0.0003206049712253115,
+      "high": 0.06452,
+      "max_hold_hours": 6.0,
+      "strategy": "mean_reversion",
+      "key": "mean_reversion|15m|0",
+      "regime": "bull_weak",
+      "why": "mean reversion on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
+      "ref": 0.06452,
+      "explore": true
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
-  "trades_today": 19,
-  "last_agent_run": "2026-12-23T15:35:56+00:00",
-  "last_equity": 87.22222801332228,
+  "trades_today": 20,
+  "last_agent_run": "2026-12-23T15:40:30+00:00",
+  "last_equity": 87.13348336083078,
   "last_prices": {
-    "MON/USD": 0.00857,
-    "SKY/USD": 0.04322,
-    "BTC/USD": 46289.2,
-    "ASTER/USD": 0.4046,
-    "STX/USD": 0.1792,
     "BASED/USD": 0.05971,
-    "ZIG/USD": 0.02636,
-    "SHX/USD": 0.002736
+    "SHX/USD": 0.002734,
+    "SKY/USD": 0.04325,
+    "ZIG/USD": 0.02642,
+    "MON/USD": 0.00853,
+    "STX/USD": 0.1789,
+    "BTC/USD": 46257.0,
+    "ASTER/USD": 0.40397,
+    "SYRUP/USD": 0.06457
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46289.2
+    "last": 46257.0
   },
-  "last_note": "Watching 172 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 171 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -264,32 +288,9 @@
     "f|ICP/USD": "2026-12-21T03:26:54+00:00"
   },
   "peak_equity": 89.2018705779019,
-  "last_trade_ts": 1798037824.882149,
+  "last_trade_ts": 1798040430.806335,
   "idle_alert_day": "2026-12-23",
-  "orders": {
-    "SYRUP/USD": {
-      "key": "mean_reversion|15m|0",
-      "strategy": "mean_reversion",
-      "tf": "15m",
-      "regime": "bull_weak",
-      "params": {
-        "z": -2.0,
-        "stop": 2.5,
-        "rr": 1.2,
-        "trail": null,
-        "bars": 24
-      },
-      "atr": 0.0003206049712253115,
-      "ev": -1.343,
-      "explore": true,
-      "limit": 0.06452,
-      "usd": 10.0,
-      "stop_pct": 1.2390051446332955,
-      "t": 1798039840.126005,
-      "exp": 1798042540.126005,
-      "txid": null
-    }
-  },
+  "orders": {},
   "risk_epoch": "2.0",
   "epoch_start": "2026-12-23T02:07:08+00:00",
   "epoch_equity": 89.10034112999011,
