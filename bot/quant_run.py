@@ -12,7 +12,7 @@ from datetime import timedelta
 import numpy as np
 import pandas as pd
 
-from . import notify, quant, strategies as S
+from . import data, notify, quant, strategies as S
 from .ledger import iso, log_activity, log_trade
 from .settings import ROOT
 
@@ -201,10 +201,13 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live
     live_h = (getattr(market, "live", None) or {}).get("health") or {}
     micro = (getattr(market, "live", None) or {}).get("micro") or {}
 
+    slow = [45]                 # longer candles are fetched a few coins at a time after a start, so a check never takes many minutes
+
     def bars(s, tf):
         if (s, tf) not in frames:
             m = S.TIMEFRAMES[tf]
-            frames[(s, tf)] = closed(market.bars(s, mode, interval=m), m, now_ts)
+            kw = {} if s == bsym or not getattr(market, "can_budget", False) else {"budget": slow}
+            frames[(s, tf)] = closed(market.bars(s, mode, interval=m, **kw), m, now_ts)
         return frames[(s, tf)]
 
     # ---- finish shadow trades whose outcome is now known
@@ -297,6 +300,8 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live
                 q0 = time.perf_counter()
                 sigs, reg, f = S.latest_signals(d, None if s == bsym else btc, tf)
                 sig_ms.append((time.perf_counter() - q0) * 1000)
+            except data.NotLoaded:
+                continue
             except Exception as e:
                 if len(errors) < 8:
                     errors.append(f"{s} {tf}: {type(e).__name__}: {str(e)[:80]}")

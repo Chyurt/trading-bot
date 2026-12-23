@@ -147,6 +147,7 @@ class Stream:
         self.positions, self._pos_t = {}, 0.0
         self.crossed_at = None
         self.flushed = 0
+        self.since = {}
 
     # ---- message handling (pure, so it can be tested without a network)
     def handle(self, raw, now=None):
@@ -231,14 +232,29 @@ class Stream:
         """Hand the newest candles and quotes to the bot (same cache files it already reads)."""
         if not self.up or now - self.last_msg > 15:
             return
-        have = {k for k, q in self.bars.items() if len(q) >= 100}
-        self.flushed = sum(k[1] == 15 for k in have)
-        for k in have:
-            f = data.cache_file(*k)
-            if k in self.dirty or now - (os.path.getmtime(f) if os.path.exists(f) else 0) > 120:
-                q = self.bars[k]
-                _write(f, [q[t] for t in sorted(q)])
-        self.dirty -= have
+        done = 0
+        for (sym, iv), q in self.bars.items():
+            # Kraken sends only the newest candles here. The history comes once from a normal request; the feed then keeps it current.
+            f = data.cache_file(sym, iv)
+            try:
+                age = now - os.path.getmtime(f)
+                if (sym, iv) not in self.dirty and age < 120:
+                    done += iv == 15
+                    continue
+                rows = json.load(open(f))
+            except Exception:
+                continue                                           # no history yet
+            if not q or not rows or len(rows) < 2:
+                continue
+            last = int(rows[-1][0])
+            if now - age < self.since.get(iv, 0) and min(q) > last + iv * 60:
+                continue                                           # the feed was down in between: let a normal request fill the gap
+            m = {int(x[0]): x for x in rows}
+            m.update(q)
+            _write(f, [m[t] for t in sorted(m)[-720:]])
+            self.dirty.discard((sym, iv))
+            done += iv == 15
+        self.flushed = done
         micro = {}
         for s in self.book_symbols:
             v = self.features(s, now)
@@ -267,6 +283,7 @@ class Stream:
         while not self.stop_:
             try:
                 async with self._connect() as ws:
+                    self.since[iv] = time.time()
                     for i in range(0, len(self.symbols), 50):
                         await ws.send(json.dumps({"method": "subscribe", "params": {"channel": "ohlc", "symbol": self.symbols[i:i + 50], "interval": iv}}))
                         await asyncio.sleep(0.2)
@@ -291,14 +308,13 @@ class Stream:
         import websockets
         return websockets.connect(URL, max_size=2 ** 25, ping_interval=20, ping_timeout=20)
 
-    def ready(self, wait=120):
-        """Give the feed a moment to deliver its candles, so the first check doesn't have to request them one by one."""
+    def ready(self, wait=45):
+        """Wait for live prices before the first check."""
         end = time.time() + wait
         while time.time() < end:
-            # young coins have few 4h candles, so count feeds that have delivered anything, and check the files are really there
-            if len(self.bars) >= 0.95 * 3 * len(self.symbols) and self.flushed >= 0.95 * len(self.symbols) and os.path.exists(QUOTES) and time.time() - os.path.getmtime(QUOTES) < 10:
+            if len(self.quotes) >= 0.9 * len(self.symbols) and os.path.exists(QUOTES) and time.time() - os.path.getmtime(QUOTES) < 10:
                 return True
-            time.sleep(1)
+            time.sleep(0.5)
         return False
 
     async def _main(self):
@@ -307,6 +323,7 @@ class Stream:
             try:
                 async with self._connect() as ws:
                     self.up, self.books, back = True, {}, 1
+                    self.since[15] = time.time()
                     for i in range(0, len(self.symbols), 50):
                         part = self.symbols[i:i + 50]
                         subs = [{"channel": "ticker", "symbol": part}] + [{"channel": "ohlc", "symbol": part, "interval": 15}]

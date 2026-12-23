@@ -64,7 +64,13 @@ def cache_file(symbol, interval):
     return _os.path.join(CACHE_DIR, symbol.replace("/", "_") + (f"_{interval}" if interval != 1440 else "") + ".json")
 
 
+class NotLoaded(Exception):
+    """History not fetched yet: this check already used its share of slow requests."""
+
+
 class Market:
+    can_budget = True
+
     """Free price data with no accounts: crypto from Kraken's public API, stocks and ETFs from Yahoo (yfinance)."""
 
     def __init__(self, *_ignored):
@@ -124,7 +130,7 @@ class Market:
                 keep.append((s, dict(out).get(s, 0.0)))
         return keep
 
-    def bars(self, symbol, mode, days=420, interval=1440):
+    def bars(self, symbol, mode, days=420, interval=1440, budget=None):
         """Daily bars. 420 calendar days is about 290 trading days, enough for the 200-day average."""
         if mode == "crypto":
             cf = cache_file(symbol, interval)
@@ -135,11 +141,16 @@ class Market:
                     rows = _json.load(open(cf))
             except Exception:
                 rows = None
+            if rows is None and budget is not None:
+                if budget[0] <= 0:
+                    raise NotLoaded(symbol)
+                budget[0] -= 1
             if rows is None:
                 r = _kget("OHLC", {"pair": self._pair(symbol), "interval": interval})
                 rows = next(v for k, v in r.items() if k != "last")
                 try:
-                    _json.dump(rows, open(cf, "w"))
+                    _json.dump(rows, open(cf + ".n", "w"))
+                    _os.replace(cf + ".n", cf)
                 except Exception:
                     pass
             df = pd.DataFrame(rows, columns=["t", "open", "high", "low", "close", "vwap", "volume", "count"])

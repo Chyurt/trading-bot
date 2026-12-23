@@ -47,13 +47,42 @@ def save(force=False):
         _git("add", "STATUS.md")
     if _git("diff", "--cached", "--quiet").returncode != 0:
         _git("commit", "-q", "-m", "bot update " + time.strftime("%Y-%m-%d %H:%M", time.gmtime()))
+    push = None
     for i in range(4):
-        pull = _git("pull", "--rebase", "--autostash", "-q")
-        push = _git("push", "-q") if pull.returncode == 0 else pull
+        b = _branch()
+        _git("fetch", "-q", "origin", b)
+        up, mine = f"origin/{b}", _git("rev-parse", "HEAD").stdout.strip()
+        if _git("merge-base", "--is-ancestor", up, "HEAD").returncode != 0:
+            # Something new arrived (a settings change, new code, another run). Take it, then put back every file this run
+            # changed, whole. Files are never merged line by line: a mixed-up balance would be worse than an old one.
+            base = _git("merge-base", up, "HEAD").stdout.strip()
+            files = [f for f in _git("diff", "--name-only", "--diff-filter=d", base, "HEAD").stdout.splitlines() if f.startswith(("state/", "logs/")) or f == "STATUS.md"]
+            _git("reset", "-q", "--hard", up)
+            if files:
+                _git("checkout", mine, "--", *files)
+                _git("commit", "-q", "-m", "bot update " + time.strftime("%Y-%m-%d %H:%M", time.gmtime()))
+        push = _git("push", "-q", "origin", f"HEAD:{b}")
         if push.returncode == 0:
             return True
         time.sleep((i + 1) * 5)
     print("COULD NOT SAVE BOT STATE:", (push.stderr or "")[-300:], file=sys.stderr)
+    return False
+
+
+def _branch():
+    b = _git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+    return b if b and b != "HEAD" else os.environ.get("GITHUB_REF_NAME") or "main"
+
+
+def latest_state():
+    """A run can start from an older copy if the previous run saved while this one was waiting. Always begin from the newest."""
+    b = _branch()
+    if _git("fetch", "-q", "origin", b).returncode == 0:
+        before = _git("rev-parse", "HEAD").stdout
+        _git("reset", "-q", "--hard", f"origin/{b}")
+        if before != _git("rev-parse", "HEAD").stdout:
+            print("started from the newest saved state", flush=True)
+            return True
     return False
 
 
@@ -113,6 +142,9 @@ def one_check(vote_every_check=False):
 
 
 def run():
+    if os.environ.get("GITHUB_ACTIONS") and latest_state() and not os.environ.get("BOT_FRESH"):
+        os.environ["BOT_FRESH"] = "1"
+        os.execv(sys.executable, [sys.executable, "-m", "bot.loop"])           # reload, in case the code changed too
     try:
         cfg = settings.load()
         lc = cfg.get("loop") or {}
@@ -154,7 +186,7 @@ def run():
     if feed:
         t0, good = time.time(), feed.ready()
         print(f"live feed {'ready' if good else 'still filling, the first check may be slow'} after {time.time() - t0:.0f}s "
-              f"({len(feed.bars)} candle feeds, {feed.flushed} coins saved, {feed.n} messages{', problem: ' + feed.err if feed.err else ''})", flush=True)
+              f"({len(feed.quotes)} prices, {len(feed.bars)} candle feeds, {feed.n} messages{', problem: ' + feed.err if feed.err else ''})", flush=True)
     print(f"always-on: a check every {every / 60:g} min for {run_for / 3600:g} h")
     while True:
         tick = time.time()
