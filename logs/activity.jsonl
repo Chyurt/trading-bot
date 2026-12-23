@@ -1322,3 +1322,5 @@
 {"time": "2026-12-23T13:30:20+00:00", "kind": "vote", "text": "old breakout retest setup on the 15m chart. Shadow trade only: barely moves (normal swing 0.47%), so fees would eat any gain", "symbol": "TON/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 0.727}
 {"time": "2026-12-23T13:33:15+00:00", "kind": "scan", "text": "Checked 1 finished candles on 169 coins. Market: bull weak. 0 setups found, 0 ordered. 523 shadow trades running. Equity $88.45. Active practice is on: trading unproven strategies in small amounts.", "mode": "crypto", "equity": 88.45, "scanned": 169, "total": 175}
 {"time": "2026-12-23T13:36:57+00:00", "kind": "sell", "text": "SOLD PAXG/USD at 3,570.9600: stop-loss (profit/loss -0.23 USD)", "symbol": "PAXG/USD", "mode": "crypto"}
+{"time": "2026-12-23T13:39:07+00:00", "kind": "scan", "text": "EURC/USD: stop raised to 1.07017", "symbol": "EURC/USD", "mode": "crypto"}
+{"time": "2026-12-23T13:39:58+00:00", "kind": "sell", "text": "SOLD EURC/USD at 1.0668: stop-loss (profit/loss -0.22 USD)", "symbol": "EURC/USD", "mode": "crypto"}
