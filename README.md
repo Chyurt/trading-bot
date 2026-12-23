@@ -292,6 +292,8 @@ rules where you live. This is not financial advice.
 
 **How a strategy earns the right to trade.** Every setup from every strategy is followed to its real result as a *shadow trade*, with no money. The practice account only trades a strategy version that has passed the history test (below) or has at least 80 shadow trades, spread over 30 separate 3-hour periods, whose average is clearly above zero after fees. Strategies that start losing are suspended again. If nothing has earned it, the account waits.
 
+**Active practice** (`active_practice` under modes > crypto, or Settings). Practice money only. The bot also trades strategies that have not proven themselves, about $10 at a time, up to 8 at once. It stops buying after -5% in a day, -15% in a week or -30% from the peak. Strategies that clearly lose after 80 shadow trades are still suspended. It is ignored completely when real money is on.
+
 **Strategies.** A: momentum breakouts and pullbacks. B: mean reversion. C: volatility breakouts. F: relative strength. Each runs on 15-minute, 1-hour and 4-hour charts in two versions. D (order-book pressure) is measured live and reported, but does not trade. E (pairs trading) is off because it needs short selling. The 12 strategies from the previous version are still followed as shadow trades (names starting with "old").
 
 **Costs.** Kraken's entry tier: 0.40% when an order waits in the book, 0.80% when it fills at once. Entries normally use waiting orders; exits always fill at once. With real money the bot reads your actual rate.

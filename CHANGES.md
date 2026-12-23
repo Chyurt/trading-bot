@@ -1,3 +1,7 @@
+# 22 December 2026, evening
+- New: active practice mode (practice money only) and a longer coin list.
+- Fixed: 1h and 4h candles now stream too; the first check waits for the feed.
+
 # Changes, 22 December 2026 (engine 2.0)
 
 ## What the audit found (real logs, 20 to 22 December)

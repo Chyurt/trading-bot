@@ -21,6 +21,8 @@ RISK = {"risk_pct": 0.25, "max_risk_pct": 0.50, "max_open_risk_pct": 1.0, "daily
         "max_correlation": 0.85, "max_spread_pct": 0.35, "max_positions": 4}
 RISK_LIMITS = {"risk_pct": (0.05, 2), "max_risk_pct": (0.05, 3), "max_open_risk_pct": (0.1, 6), "daily_loss_pct": (0.5, 10), "weekly_loss_pct": (1, 20),
                "max_drawdown_pct": (2, 50), "max_correlation": (0.1, 1), "max_spread_pct": (0.02, 2), "max_positions": (1, 10)}
+# Active practice: practice money only. Also trades strategies that have NOT proven themselves, in small amounts.
+ACTIVE = {"max_risk_pct": 0.8, "max_open_risk_pct": 4.0, "daily_loss_pct": 5.0, "weekly_loss_pct": 15.0, "max_drawdown_pct": 30.0, "max_positions": 8, "min_daily_volume_usd": 50000}
 # evidence needed for a strategy to be promoted on shadow results alone, and for real money
 FORWARD = {"n": 80, "blocks": 30}
 LIVE = {"n": 500, "days": 30}
@@ -141,6 +143,9 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live
     t_start = time.perf_counter()
     now_ts = t.timestamp()
     rk = {**RISK, **(mcfg.get("risk") or {})}
+    act = bool(mcfg.get("active_practice")) and trading == "paper" and not live
+    if act:
+        rk.update({**ACTIVE, **(mcfg.get("active") or {})})
     stats = _load("shadow_stats.json", {"cells": {}, "recent": [], "since": now_ts})
     pend = _load("shadow_pending.json", [])
     marks = _load("shadow_marks.json", {})
@@ -310,7 +315,7 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live
                 fun["setups_found"] += 1
                 entry = (lab.get("approved", {}).get(g["key"]) or {}).get("entry", "maker")
                 g.update(sym=s, cost=c, entry=entry, rt=S.round_trip(c, entry))
-                stage, why = _judge(g, f, spread_of(s), stats, lab, model, rk, live, micro.get(s))
+                stage, why = _judge(g, f, spread_of(s), stats, lab, model, rk, live, micro.get(s), act)
                 rows.append((g, stage, why))
     timing["signal_ms_p50"], timing["signal_ms_p95"], timing["signal_ms_p99"] = (round(float(np.percentile(sig_ms, q)), 2) if sig_ms else None for q in (50, 95, 99))
 
@@ -385,7 +390,7 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live
     ap = [r["key"] for r in strat if r["status"] == "approved"]
     timing["whole_check_ms"] = round((time.perf_counter() - t_start) * 1000)
     timing["load_candles_ms"] = round(timing["load_candles_ms"])
-    out = {"v": 2, "time": iso(t), "mode": mode, "regime": regimes.get(bsym, "unknown"), "regime_counts": _count(regimes.get(s) for s in good if s in regimes), "coins": len(good), "bad": len(bad), "block": block,
+    out = {"v": 2, "time": iso(t), "mode": mode, "regime": regimes.get(bsym, "unknown"), "regime_counts": _count(regimes.get(s) for s in good if s in regimes), "coins": len(good), "bad": len(bad), "block": block, "active": act,
            "drawdown_pct": round(dd, 2), "epoch": {"start": led.d.get("epoch_start"), "equity": led.d.get("epoch_equity")}, "risk": rk, "fees": S.fees(mcfg), "funnel": fun, "funnel_days": fun_all, "latest": recent, "strategies": strat, "open_shadow": len(pend),
            "shadow": _shadow_summary(stats, now_ts), "idle": _idle(idle_h, ap, block, fun, fun_all, lab, stats) if idle_h >= 4 else None, "orders": {s: {k: o[k] for k in ("limit", "usd", "key", "exp")} for s, o in orders.items()},
            "timing": timing, "feed": live_h.get("connected", False), "errors": errors[:8]}
@@ -396,19 +401,19 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, sim, live
     _save("funnel.json", fun_all)
     if checked:
         log_activity("scan", f"Checked {checked} finished candles on {len(good)} coins. Market: {out['regime'].replace('_', ' ')}. {len(rows)} setups found, {len(acted)} ordered. {len(pend)} shadow trades running. Equity ${equity:.2f}."
-                     + (f" No new buys: {block}." if block else "" if ap else " No strategy has proven itself yet, so the account is waiting."), mode=mode, equity=round(equity, 2), scanned=len(good), total=len(syms))
+                     + (f" No new buys: {block}." if block else "" if ap else " Active practice is on: trading unproven strategies in small amounts." if act else " No strategy has proven itself yet, so the account is waiting."), mode=mode, equity=round(equity, 2), scanned=len(good), total=len(syms))
     for g, *_ in rows[:3]:
         if not g.get("taken"):
             log_activity("vote", f"{g['strategy'].replace('_', ' ')} setup on the {g['tf']} chart. Shadow trade only: {g['no'][:180]}", symbol=g["sym"], mode=mode, buys=0, need=1, held=False, price=g["close"])
     for e in errors[:3]:
         log_activity("error", e[:200], mode=mode)
     led.d["last_equity"], led.d["last_prices"] = led.equity(prices), prices
-    led.d["last_note"] = (f"No new buys: {block}." if block else f"Watching {len(good)} coins. " + (f"Trading: {', '.join(ap)}." if ap else "No strategy has proven itself yet; testing in the shadow book."))
+    led.d["last_note"] = (f"No new buys: {block}." if block else f"Watching {len(good)} coins. " + (f"Trading: {', '.join(ap)}." if ap else "Active practice: trading unproven strategies in small amounts." if act else "No strategy has proven itself yet; testing in the shadow book."))
     led.save()
     return led
 
 
-def _judge(g, f, spread, stats, lab, model, rk, live, mic):
+def _judge(g, f, spread, stats, lab, model, rk, live, mic, act=False):
     """Everything that can stop a setup before account risk is considered. Returns (stage, reason); ('', '') means go."""
     st, exp, why = status_of(g["key"], stats, lab)
     g["status"], g["ev"] = st, exp
@@ -416,10 +421,16 @@ def _judge(g, f, spread, stats, lab, model, rk, live, mic):
     if spread > rk["max_spread_pct"]:
         return "rejected_data", f"spread is {spread:.2f}% (limit {rk['max_spread_pct']}%): too thin to trade"
     dv = float(f["dollar_vol"].iloc[-1]) * (1440 / S.TIMEFRAMES[g["tf"]])
-    if dv < 250000:
+    if dv < rk.get("min_daily_volume_usd", 250000):
         return "rejected_data", f"only ${dv:,.0f} traded a day: too thin to trade"
     if g["regime"] == "shock":
         return "rejected_data", "abnormal price spike"
+    if act and st == "testing" and not live and not g["key"].startswith("old_"):
+        g["ev"] = _guess(g["key"], stats, lab)
+        g["explore"] = True
+        if g["ev"] < -2:
+            return "rejected_strategy", f"did badly on history ({g['ev']:+.2f}% per trade), so it is not worth practising"
+        return "", ""
     if st != "approved":
         return "rejected_strategy", why
     if live and not live_ready(g["key"], stats):
@@ -439,6 +450,13 @@ def _judge(g, f, spread, stats, lab, model, rk, live, mic):
     if g["ev"] <= 0.05:
         return "rejected_costs", f"expected {g['ev']:+.2f}% after costs, needs more than +0.05%"
     return "", ""
+
+
+def _guess(key, stats, lab):
+    """Honest expectation for an unproven strategy: its history result, moved toward its live shadow result as that grows."""
+    h = next((t["net_pct"] for t in lab.get("all_trials", []) if t["key"] == key and t["entry"] == "maker" and t["trades"] >= 100 and t["net_pct"] is not None), -1.5)
+    fw = cell_stats(stats["cells"].get(key) or {"n": 0})
+    return round((100 * h + fw["n"] * (fw.get("net_pct") or 0)) / (100 + fw["n"]), 3)
 
 
 def _older(s, d, f, reg, btc, mic, cfg, mcfg):
@@ -461,7 +479,7 @@ def _older(s, d, f, reg, btc, mic, cfg, mcfg):
 def _enter(g, usd, stop_pct, led, orders, broker, market, mode, trading, live, mcfg, now_ts, fun):
     s = g["sym"]
     fun["orders_submitted"] += 1
-    keep = {k: g[k] for k in ("key", "strategy", "tf", "regime", "params", "atr", "ev")}
+    keep = {k: g[k] for k in ("key", "strategy", "tf", "regime", "params", "atr", "ev")} | {"explore": bool(g.get("explore"))}
     if g["entry"] == "maker":
         life = 3 * S.TIMEFRAMES[g["tf"]] * 60
         q = market.quote(s) if hasattr(market, "quote") else None
@@ -491,8 +509,8 @@ def _opened(s, o, eff, qty, led, mode, trading, now_ts, fun, how, ref):
     p = o["params"]
     stop, target = S.plan(ref, o["atr"], p)
     led.open(s, qty, eff, stop, target, cost=qty * eff)
-    why = f"{o['strategy'].replace('_', ' ')} on the {o['tf']} chart, {o['regime'].replace('_', ' ')} market ({how})"
-    led.d["positions"][s].update(params=p, atr=o["atr"], high=ref, max_hold_hours=p["bars"] * S.TIMEFRAMES[o["tf"]] / 60, strategy=o["strategy"], key=o["key"], regime=o["regime"], why=why, ref=ref)
+    why = f"{o['strategy'].replace('_', ' ')} on the {o['tf']} chart, {o['regime'].replace('_', ' ')} market ({how})" + ("; practice trade, strategy not proven" if o.get("explore") else "")
+    led.d["positions"][s].update(params=p, atr=o["atr"], high=ref, max_hold_hours=p["bars"] * S.TIMEFRAMES[o["tf"]] / 60, strategy=o["strategy"], key=o["key"], regime=o["regime"], why=why, ref=ref, explore=bool(o.get("explore")))
     led.d["trades_today"] = led.d.get("trades_today", 0) + 1
     led.d["last_trade_ts"] = now_ts
     led.save()

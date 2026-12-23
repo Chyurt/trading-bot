@@ -1,6 +1,6 @@
 {
-  "paused": true,
-  "liquidate_now": true,
+  "paused": false,
+  "liquidate_now": false,
   "trading": "paper",
   "live_confirmed": false,
   "live_crypto_broker": "kraken",
@@ -64,6 +64,9 @@
     "crypto": {
       "watchlist": ["BTC/USD", "ETH/USD", "SOL/USD"],
       "benchmark": "BTC/USD",
+      "active_practice": true,
+      "universe_size": 300,
+      "universe_min_volume_usd": 50000,
       "paper_fee_pct": 0.25,
       "min_order_usd": 10,
       "max_position_pct": 50,

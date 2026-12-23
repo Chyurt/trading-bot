@@ -131,6 +131,8 @@ def validate(cfg):
                 for k in ("maker_fee_pct", "taker_fee_pct"):
                     if k in mc and not _num(mc[k], 0, 5):
                         errs.append(f'Mode "crypto": "{k}" must be between 0 and 5.')
+                if not isinstance(mc.get("active_practice", False), bool):
+                    errs.append('Mode "crypto": "active_practice" must be true or false.')
                 rk = mc.get("risk")
                 if rk is not None:
                     from .quant_run import RISK, RISK_LIMITS
