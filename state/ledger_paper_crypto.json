@@ -126,7 +126,7 @@
       "why": "momentum breakout on the 15m chart, range market (resting order); practice trade, strategy not proven",
       "ref": 42.31635837872902,
       "explore": true,
-      "low": 42.22
+      "low": 42.21
     },
     "ARKM/USD": {
       "qty": 183.21077046464305,
@@ -180,24 +180,24 @@
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 26,
-  "last_agent_run": "2026-12-23T20:18:43+00:00",
-  "last_equity": 86.32837801805381,
+  "last_agent_run": "2026-12-23T20:24:42+00:00",
+  "last_equity": 86.33313035518526,
   "last_prices": {
-    "SYRUP/USD": 0.06525,
-    "RAY/USD": 1.232,
-    "WLD/USD": 0.2537,
-    "BTC/USD": 47075.0,
+    "LTC/USD": 42.21,
+    "MON/USD": 0.00831,
+    "SYRUP/USD": 0.06515,
+    "WLD/USD": 0.2541,
+    "BTC/USD": 47135.1,
     "ARKM/USD": 0.0582,
-    "MON/USD": 0.0083,
-    "TAO/USD": 166.5467,
-    "LTC/USD": 42.27
+    "TAO/USD": 166.5321,
+    "RAY/USD": 1.233
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47075.0
+    "last": 47135.1
   },
-  "last_note": "Watching 164 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 165 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
