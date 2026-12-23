@@ -83,7 +83,7 @@ def examine(t, btc, fees):
     chg = lambda s, n: (s.close.iloc[-1] / s.close.iloc[-1 - n] - 1) * 100 if len(s) > n else None
     vw = float((pre.close * pre.volume).sum() / max(pre.volume.sum(), 1e-12))
     up, dn = (hold[:, 1] / px - 1) * 100, (hold[:, 1] / px - 1) * 100
-    be = X.break_even(px, *fees)
+    be = X.break_even(px, *fees[:2])
     after = post[:, 1] if len(post) else np.array([out])
     b0, b1, b4 = (float(btc.close.asof(at(x))) for x in (t["t0"], t["t1"], t["t0"] - 4 * 3600))
     cost = fees[0] + fees[1] * out / px

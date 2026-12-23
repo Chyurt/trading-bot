@@ -158,7 +158,13 @@ def run():
             fresh = rep.get("version") == strategies.VERSION and time.time() - datetime.fromisoformat(rep["generated"]).timestamp() < 3 * 86400
         except Exception:
             pass
-        jobs = ([] if fresh else ["lab"]) + ["autopsy", "deep"]           # each in its own process: one failing or running out of memory can't stop the rest
+        try:
+            from . import deep
+            rep = json.loads((ROOT / "state" / "deep_report.json").read_text())
+            deep_ok = rep.get("version") == deep.VERSION and time.time() - datetime.fromisoformat(rep["generated"]).timestamp() < 6 * 86400
+        except Exception:
+            deep_ok = False
+        jobs = ([] if fresh else ["lab"]) + ["autopsy"] + ([] if deep_ok else ["deep"])           # each in its own process: one failing or running out of memory can't stop the rest
         for job in jobs:
             print(f"=== {job} ===", flush=True)
             r = subprocess.run([sys.executable, "-m", f"bot.{job}"], cwd=ROOT)

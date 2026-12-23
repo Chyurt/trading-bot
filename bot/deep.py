@@ -15,6 +15,7 @@ import pandas as pd
 from . import exits as X, lab, settings, strategies as S
 
 STATE = settings.ROOT / "state"
+VERSION = "1"
 SLS, TPS = [.5, .75, 1, 1.25, 1.5, 2, 2.5, 3], [.75, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]
 H = {"15m": 96, "1h": 96, "4h": 60, "1d": 40}
 CAP = 25000                                       # most trades per strategy and timeframe (evenly thinned) to keep the run short
@@ -103,7 +104,7 @@ def study(hist, mcfg, log=print, synthetic=False, tfs=("15m", "1h", "4h", "1d"))
     emb = pd.Timedelta(days=5)
     pre = lambda d: d[(d.te < tv - emb) | ((d.t >= tv) & (d.te < tt - emb))]
     tr_, va_, te_ = (lambda d: d[d.te < tv - emb]), (lambda d: d[(d.t >= tv) & (d.te < tt - emb)]), (lambda d: d[d.t >= tt])
-    rep = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "synthetic": synthetic, "coins": sorted(hist), "from": str(a)[:10], "to": str(b)[:10], "test_from": str(tt)[:10], "costs": c0}
+    rep = {"version": VERSION, "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "synthetic": synthetic, "coins": sorted(hist), "from": str(a)[:10], "to": str(b)[:10], "test_from": str(tt)[:10], "costs": c0}
     cache, trials = {}, 0
     P = {tf: collect(hist, tf, "maker", cost_of, cache) for tf in tfs}
     log(f"entries ready ({time.time() - t0:.0f}s)")
