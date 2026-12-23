@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 26.941399936256886,
+  "cash": 16.241399936256887,
   "positions": {
     "MON/USD": {
       "qty": 1159.5063285855413,
@@ -151,26 +151,51 @@
       "ref": 42.31635837872902,
       "explore": true,
       "low": 42.22
+    },
+    "ARKM/USD": {
+      "qty": 183.21077046464305,
+      "entry_price": 0.05840268,
+      "stop": 0.057764935352065803,
+      "take_profit": null,
+      "opened": "2026-12-23T19:13:30+00:00",
+      "params": {
+        "rs": 1.5,
+        "stop": 2.5,
+        "rr": null,
+        "trail": 3.5,
+        "bars": 96
+      },
+      "atr": 0.00016202585917367895,
+      "high": 0.05817,
+      "max_hold_hours": 24.0,
+      "strategy": "relative_strength",
+      "key": "relative_strength|15m|0",
+      "regime": "bull_weak",
+      "why": "relative strength on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
+      "ref": 0.05817,
+      "explore": true,
+      "low": 0.05840268
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
-  "trades_today": 24,
-  "last_agent_run": "2026-12-23T19:11:20+00:00",
-  "last_equity": 86.50825275554587,
+  "trades_today": 25,
+  "last_agent_run": "2026-12-23T19:13:20+00:00",
+  "last_equity": 86.44790037556074,
   "last_prices": {
-    "TAO/USD": 167.3456,
-    "MON/USD": 0.00825,
     "SHX/USD": 0.002726,
     "WLD/USD": 0.2543,
-    "LTC/USD": 42.82,
-    "BTC/USD": 46951.6,
-    "SYRUP/USD": 0.06515
+    "TAO/USD": 167.4736,
+    "MON/USD": 0.00824,
+    "LTC/USD": 42.8,
+    "SYRUP/USD": 0.06515,
+    "BTC/USD": 46932.7,
+    "ARKM/USD": 0.05812
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46951.6
+    "last": 46932.7
   },
   "last_note": "Watching 167 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
@@ -249,7 +274,7 @@
     "f|ICP/USD": "2026-12-21T03:26:54+00:00"
   },
   "peak_equity": 89.2018705779019,
-  "last_trade_ts": 1798049130.401788,
+  "last_trade_ts": 1798053200.499504,
   "idle_alert_day": "2026-12-23",
   "orders": {
     "LDO/USD": {
@@ -272,28 +297,6 @@
       "stop_pct": 0.7469595241381376,
       "t": 1798047910.59828,
       "exp": 1798053310.59828,
-      "txid": null
-    },
-    "ARKM/USD": {
-      "key": "relative_strength|15m|0",
-      "strategy": "relative_strength",
-      "tf": "15m",
-      "regime": "bull_weak",
-      "params": {
-        "rs": 1.5,
-        "stop": 2.5,
-        "rr": null,
-        "trail": 3.5,
-        "bars": 96
-      },
-      "atr": 0.00016202585917367895,
-      "ev": -1.069,
-      "explore": true,
-      "limit": 0.05817,
-      "usd": 10.7,
-      "stop_pct": 0.694555294811724,
-      "t": 1798052420.491388,
-      "exp": 1798057820.491388,
       "txid": null
     }
   },
@@ -347,9 +350,9 @@
   "block_alert": "2026-12-23daily loss l",
   "fee_days": {
     "2026-12-23": {
-      "maker": 0.15936,
+      "maker": 0.20199,
       "taker": 0.40015,
-      "maker_usd": 39.84,
+      "maker_usd": 50.5,
       "taker_usd": 50.0
     }
   },

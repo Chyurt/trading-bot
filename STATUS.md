@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-23T19:11:30+00:00 UTC
+- **Updated:** 2026-12-23T19:13:31+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -10,7 +10,7 @@
 
 | Mode | Put in | Value now | Profit/loss | Bot % | Just holding % |
 |---|---|---|---|---|---|
-| crypto | $100.00 | $86.51 | -13.49 | -13.5% | +0.4% (BTC/USD) |
+| crypto | $100.00 | $86.45 | -13.55 | -13.6% | +0.4% (BTC/USD) |
 
 ## Open positions
 
@@ -20,6 +20,7 @@
 - **WLD/USD** (crypto): 38.7502 bought at 0.26, stop 0.2502, no fixed target
 - **TAO/USD** (crypto): 0.0604701 bought at 165.37, stop 161.9, no fixed target
 - **LTC/USD** (crypto): 0.235374 bought at 42.49, stop 41.75, no fixed target
+- **ARKM/USD** (crypto): 183.211 bought at 0.06, stop 0.05776, no fixed target
 
 ## Latest notes
 
@@ -29,6 +30,7 @@
 
 | Time | Mode | Symbol | Side | USD | P/L | Why |
 |---|---|---|---|---|---|---|
+| 2026-12-23T19:13 | crypto | ARKM/USD | buy | 10.7 |  | relative strength on the 15m chart, bull weak market (restin |
 | 2026-12-23T18:05 | crypto | LTC/USD | buy | 10.0 |  | momentum breakout on the 15m chart, range market (resting or |
 | 2026-12-23T17:34 | crypto | BASED/USD | sell | 9.97 | -0.03 | time-stop (held 6.0h, day-trade limit 6.0h) |
 | 2026-12-23T17:24 | crypto | STX/USD | sell | 10.01 | 0.01 | take-profit |
@@ -36,7 +38,6 @@
 | 2026-12-23T16:52 | crypto | WLD/USD | buy | 10.0 |  | momentum breakout on the 15m chart, bull weak market (restin |
 | 2026-12-23T16:39 | crypto | CAP/USD | sell | 9.65 | -0.35 | stop-loss |
 | 2026-12-23T16:39 | crypto | ASTER/USD | sell | 9.76 | -0.24 | stop-loss |
-| 2026-12-23T16:35 | crypto | CAP/USD | buy | 10.0 |  | mean reversion on the 15m chart, range market (resting order |
 
 Full history: `logs/trades.csv` (trades) and `logs/decisions.jsonl` (every agent vote and reason).
 Help: see `QUICK_REFERENCE.md`.
