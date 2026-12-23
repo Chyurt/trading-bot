@@ -127,7 +127,7 @@
       "why": "momentum breakout on the 1h chart, range market (resting order); practice trade, strategy not proven",
       "ref": 0.15344793620709954,
       "explore": true,
-      "low": 0.1525
+      "low": 0.1521
     },
     "KAS/USD": {
       "qty": 438.5803330052752,
@@ -158,23 +158,23 @@
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 28,
-  "last_agent_run": "2026-12-23T22:04:23+00:00",
-  "last_equity": 85.97526117525801,
+  "last_agent_run": "2026-12-23T22:10:23+00:00",
+  "last_equity": 85.98923689598098,
   "last_prices": {
-    "WLD/USD": 0.256,
-    "KAS/USD": 0.02267,
-    "TAO/USD": 168.5343,
-    "CT/USD": 0.1526,
-    "BTC/USD": 47143.3,
-    "LTC/USD": 42.12,
-    "MON/USD": 0.0084
+    "MON/USD": 0.00838,
+    "TAO/USD": 168.9607,
+    "CT/USD": 0.1521,
+    "BTC/USD": 47153.2,
+    "KAS/USD": 0.02271,
+    "WLD/USD": 0.2568,
+    "LTC/USD": 42.1
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47143.3
+    "last": 47153.2
   },
-  "last_note": "Watching 159 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 161 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
