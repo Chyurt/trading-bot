@@ -1,3 +1,17 @@
+# 23 December 2026: fees, entries, exits and learning
+Backup of the previous version: branch `backup-2026-12-23`.
+
+- New `bot/autopsy.py`: every finished trade checked against Kraken's own tick history (best and worst point, what happened after selling, what other rules would have done).
+- New `bot/exits.py`: one exit engine for fixed, volatility-based, trailing, laddered, partial and early exits. Verified equal to the live simulator on 1,006 trades.
+- New `bot/deep.py`: about 760 combinations of entries, exits and timeframes on real prices since 2021, plus slow trend-holding, machine learning and walk-forward tests.
+- New `bot/arena.py`: 14 virtual portfolios racing on the same live setups.
+- Orders: buys wait for a small dip, targets are sold with waiting orders (0.40% instead of 0.80%). Real accounts still sell targets instantly until that is proven there.
+- After a loss: no re-buying that coin for 6 hours and only on a new setup. Three losses in a row rest a strategy for 12 hours.
+- Risk limits now -1.5% a day, -4% a week, -6% from the peak, 1% across open trades, also for active practice.
+- Exact fee tracking, true break-even price and after-fee results for every open trade. With a real account, fees come from Kraken per coin and buying stops if they can't be confirmed for 24 hours.
+- Dashboard: Quant tab split into Now, Race, Why it lost, Fees and Studies.
+- Fixed: the first version of the "re-buying after a stop" test used information from the future. Corrected before anything relied on it.
+
 # 22 December 2026, evening
 - New: active practice mode (practice money only) and a longer coin list.
 - Fixed: 1h and 4h candles now stream too; the first check waits for the feed.
