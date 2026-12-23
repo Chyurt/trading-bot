@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 69.10034112999011,
+  "cash": 59.10034112999011,
   "positions": {
     "PEAQ/USD": {
       "qty": 607.6973375564248,
@@ -42,7 +42,7 @@
         "bars": 36
       },
       "atr": 0.007667408021140536,
-      "high": 0.9747,
+      "high": 0.9771,
       "max_hold_hours": 9.0,
       "strategy": "momentum_pullback",
       "key": "momentum_pullback|15m|1",
@@ -50,24 +50,48 @@
       "why": "momentum pullback on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
       "ref": 0.9747,
       "explore": true
+    },
+    "MON/USD": {
+      "qty": 1214.6535807987561,
+      "entry_price": 0.0082328,
+      "stop": 0.008010167574747958,
+      "take_profit": 0.008674581063130108,
+      "opened": "2026-12-23T04:54:20+00:00",
+      "params": {
+        "trend": 2.5,
+        "stop": 2.0,
+        "rr": 2.5,
+        "trail": null,
+        "bars": 36
+      },
+      "atr": 9.49162126260214e-05,
+      "high": 0.0082,
+      "max_hold_hours": 9.0,
+      "strategy": "momentum_pullback",
+      "key": "momentum_pullback|15m|1",
+      "regime": "bull_weak",
+      "why": "momentum pullback on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
+      "ref": 0.0082,
+      "explore": true
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
-  "trades_today": 3,
-  "last_agent_run": "2026-12-23T04:49:08+00:00",
-  "last_equity": 88.9841437728456,
+  "trades_today": 4,
+  "last_agent_run": "2026-12-23T04:54:08+00:00",
+  "last_equity": 88.9385196048029,
   "last_prices": {
-    "BTC/USD": 47309.6,
+    "ATOM/USD": 0.9771,
     "PEAQ/USD": 0.01634,
-    "ATOM/USD": 0.9741
+    "BTC/USD": 47190.0,
+    "MON/USD": 0.00817
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47309.6
+    "last": 47190.0
   },
-  "last_note": "Watching 171 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 174 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -144,7 +168,7 @@
     "f|ICP/USD": "2026-12-21T03:26:54+00:00"
   },
   "peak_equity": 89.10034112999011,
-  "last_trade_ts": 1798001348.33199,
+  "last_trade_ts": 1798001648.391093,
   "idle_alert_day": "2026-12-23",
   "orders": {
     "SUSHI/USD": {
@@ -189,28 +213,6 @@
       "stop_pct": 4.190757576473811,
       "t": 1797998444.018121,
       "exp": 1798009244.018121,
-      "txid": null
-    },
-    "MON/USD": {
-      "key": "momentum_pullback|15m|1",
-      "strategy": "momentum_pullback",
-      "tf": "15m",
-      "regime": "bull_weak",
-      "params": {
-        "trend": 2.5,
-        "stop": 2.0,
-        "rr": 2.5,
-        "trail": null,
-        "bars": 36
-      },
-      "atr": 9.49162126260214e-05,
-      "ev": -1.34,
-      "explore": true,
-      "limit": 0.0082,
-      "usd": 10.0,
-      "stop_pct": 2.306590829307932,
-      "t": 1798001108.320414,
-      "exp": 1798003808.320414,
       "txid": null
     },
     "TRX/USD": {
