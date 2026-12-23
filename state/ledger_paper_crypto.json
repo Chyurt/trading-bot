@@ -111,7 +111,7 @@
         "bars": 24
       },
       "atr": 0.0008313057282145831,
-      "high": 0.1792,
+      "high": 0.1802,
       "max_hold_hours": 6.0,
       "strategy": "mean_reversion",
       "key": "mean_reversion|15m|0",
@@ -157,7 +157,7 @@
         "bars": 36
       },
       "atr": 0.0022281844236637315,
-      "high": 0.40548,
+      "high": 0.40585,
       "max_hold_hours": 9.0,
       "strategy": "momentum_pullback",
       "key": "momentum_pullback|15m|1",
@@ -170,24 +170,24 @@
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 19,
-  "last_agent_run": "2026-12-23T14:57:04+00:00",
-  "last_equity": 87.2571703687944,
+  "last_agent_run": "2026-12-23T15:03:02+00:00",
+  "last_equity": 87.43326500701443,
   "last_prices": {
-    "BTC/USD": 46524.0,
-    "MON/USD": 0.00849,
-    "SHX/USD": 0.002742,
-    "BASED/USD": 0.0606,
-    "SKY/USD": 0.04298,
-    "STX/USD": 0.179,
-    "ZIG/USD": 0.02639,
-    "ASTER/USD": 0.40517
+    "ASTER/USD": 0.40585,
+    "STX/USD": 0.1802,
+    "ZIG/USD": 0.02645,
+    "SKY/USD": 0.04305,
+    "BTC/USD": 46800.1,
+    "MON/USD": 0.00862,
+    "BASED/USD": 0.06052,
+    "SHX/USD": 0.002719
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46524.0
+    "last": 46800.1
   },
-  "last_note": "Watching 171 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 169 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
