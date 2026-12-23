@@ -79,3 +79,4 @@
 {"time": "2026-12-23T16:39:31+00:00", "subject": "crypto: SOLD ASTER/USD (-0.24)", "body": "Sold 24.5639 ASTER/USD at 0.40. Reason: stop-loss\nProfit/loss: -0.24 USD (after simulated fees and slippage)"}
 {"time": "2026-12-23T16:39:46+00:00", "subject": "crypto: SOLD CAP/USD (-0.35)", "body": "Sold 108.659 CAP/USD at 0.09. Reason: stop-loss\nProfit/loss: -0.35 USD (after simulated fees and slippage)"}
 {"time": "2026-12-23T16:52:11+00:00", "subject": "crypto: BOUGHT WLD/USD ($10.00)", "body": "momentum breakout on the 15m chart, bull weak market (resting order); practice trade, strategy not proven\nStop 0.25021, target 0.27751, expected -1.45% after costs."}
+{"time": "2026-12-23T16:58:10+00:00", "subject": "crypto: BOUGHT TAO/USD ($10.00)", "body": "momentum breakout on the 15m chart, bear weak market (resting order); practice trade, strategy not proven\nStop 161.911, target 173.115, expected -1.45% after costs."}
