@@ -158,22 +158,21 @@
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 28,
-  "last_agent_run": "2026-12-23T21:41:23+00:00",
-  "last_equity": 85.85145466764081,
+  "last_agent_run": "2026-12-23T21:47:23+00:00",
+  "last_equity": 85.91911283578418,
   "last_prices": {
-    "SYRUP/USD": 0.06506,
-    "MON/USD": 0.00833,
-    "LTC/USD": 42.15,
-    "TAO/USD": 167.5198,
+    "LTC/USD": 42.09,
+    "BTC/USD": 46852.5,
+    "KAS/USD": 0.02264,
+    "MON/USD": 0.00837,
+    "TAO/USD": 168.1693,
     "CT/USD": 0.1534,
-    "WLD/USD": 0.2553,
-    "BTC/USD": 46867.3,
-    "KAS/USD": 0.02264
+    "WLD/USD": 0.2552
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46867.3
+    "last": 46852.5
   },
   "last_note": "Watching 166 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
@@ -254,7 +253,52 @@
   "peak_equity": 89.2018705779019,
   "last_trade_ts": 1798061621.66084,
   "idle_alert_day": "2026-12-23",
-  "orders": {},
+  "orders": {
+    "LDO/USD": {
+      "key": "momentum_breakout|15m|0",
+      "strategy": "momentum_breakout",
+      "tf": "15m",
+      "regime": "bull_strong",
+      "params": {
+        "rvol": 1.5,
+        "stop": 2.0,
+        "rr": null,
+        "trail": 3.0,
+        "bars": 72
+      },
+      "atr": 0.0013067499326098676,
+      "ev": -1.482,
+      "explore": true,
+      "limit": 0.2111,
+      "usd": 10.0,
+      "stop_pct": 1.2246953445265865,
+      "t": 1798062323.273426,
+      "exp": 1798067723.273426,
+      "txid": null
+    },
+    "ANTS/USD": {
+      "key": "momentum_breakout|15m|0",
+      "strategy": "momentum_breakout",
+      "tf": "15m",
+      "regime": "bull_weak",
+      "params": {
+        "rvol": 1.5,
+        "stop": 2.0,
+        "rr": null,
+        "trail": 3.0,
+        "bars": 72
+      },
+      "atr": 0.0028379122521984784,
+      "ev": -1.482,
+      "explore": true,
+      "limit": 0.3493,
+      "usd": 10.0,
+      "stop_pct": 1.6161231504547142,
+      "t": 1798062323.273426,
+      "exp": 1798067723.273426,
+      "txid": null
+    }
+  },
   "risk_epoch": "2.0",
   "epoch_start": "2026-12-23T02:07:08+00:00",
   "epoch_equity": 89.10034112999011,
