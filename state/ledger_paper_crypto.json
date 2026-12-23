@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 18.4916107411934,
+  "cash": 32.652195313187775,
   "positions": {
     "PEAQ/USD": {
       "qty": 607.6973375564248,
@@ -49,29 +49,6 @@
       "regime": "bull_weak",
       "why": "momentum pullback on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
       "ref": 0.0082,
-      "explore": true
-    },
-    "TRX/USD": {
-      "qty": 50.39866679101145,
-      "entry_price": 0.28492817200000004,
-      "stop": 0.28338443810607533,
-      "take_profit": null,
-      "opened": "2026-12-23T04:56:20+00:00",
-      "params": {
-        "sq": 0.1,
-        "stop": 2.0,
-        "rr": null,
-        "trail": 3.0,
-        "bars": 60
-      },
-      "atr": 0.00041118729797488937,
-      "high": 0.284618,
-      "max_hold_hours": 15.0,
-      "strategy": "volatility_breakout",
-      "key": "volatility_breakout|15m|0",
-      "regime": "bull_weak",
-      "why": "volatility breakout on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
-      "ref": 0.283793,
       "explore": true
     },
     "XPL/USD": {
@@ -147,16 +124,16 @@
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 8,
-  "last_agent_run": "2026-12-23T10:25:33+00:00",
-  "last_equity": 88.96055089095363,
+  "last_agent_run": "2026-12-23T10:25:58+00:00",
+  "last_equity": 88.83366280319687,
   "last_prices": {
-    "BASED/USD": 0.06181,
     "MON/USD": 0.00833,
-    "EURC/USD": 1.06864,
-    "BTC/USD": 47202.7,
-    "TRX/USD": 0.283436,
+    "EURC/USD": 1.06846,
+    "BASED/USD": 0.06181,
+    "XPL/USD": 0.02393,
+    "TRX/USD": 0.283379,
     "PEAQ/USD": 0.01662,
-    "XPL/USD": 0.02393
+    "BTC/USD": 47202.7
   },
   "bench": {
     "symbol": "BTC/USD",

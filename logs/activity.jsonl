@@ -1218,3 +1218,4 @@
 {"time": "2026-12-23T10:15:44+00:00", "kind": "vote", "text": "old mean reversion setup on the 15m chart. Shadow trade only: not proven yet", "symbol": "EURC/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 1.0688}
 {"time": "2026-12-23T10:15:44+00:00", "kind": "vote", "text": "old mean reversion setup on the 15m chart. Shadow trade only: not proven yet", "symbol": "XMR/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 355.31}
 {"time": "2026-12-23T10:15:44+00:00", "kind": "vote", "text": "old mean reversion setup on the 15m chart. Shadow trade only: spread is 0.48% (limit 0.35%): too thin to trade", "symbol": "GEN/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 0.02912}
+{"time": "2026-12-23T10:26:00+00:00", "kind": "sell", "text": "SOLD TRX/USD at 0.2834: stop-loss (profit/loss -0.20 USD)", "symbol": "TRX/USD", "mode": "crypto"}
