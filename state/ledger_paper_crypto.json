@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 18.521381712992884,
+  "cash": 32.35474949127376,
   "positions": {
     "XPL/USD": {
       "qty": 418.6700026292476,
@@ -49,29 +49,6 @@
       "regime": "bear_weak",
       "why": "relative strength on the 15m chart, bear weak market (resting order); practice trade, strategy not proven",
       "ref": 1.06854,
-      "explore": true
-    },
-    "PAXG/USD": {
-      "qty": 0.003907045485645699,
-      "entry_price": 3598.62716,
-      "stop": 3573.0029980814998,
-      "take_profit": null,
-      "opened": "2026-12-23T11:29:12+00:00",
-      "params": {
-        "rs": 1.5,
-        "stop": 2.5,
-        "rr": null,
-        "trail": 3.5,
-        "bars": 96
-      },
-      "atr": 4.514800767400021,
-      "high": 3584.29,
-      "max_hold_hours": 24.0,
-      "strategy": "relative_strength",
-      "key": "relative_strength|15m|0",
-      "regime": "range",
-      "why": "relative strength on the 15m chart, range market (resting order); practice trade, strategy not proven",
-      "ref": 3584.29,
       "explore": true
     },
     "BASED/USD": {
@@ -147,21 +124,21 @@
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 14,
-  "last_agent_run": "2026-12-23T13:34:02+00:00",
-  "last_equity": 88.44573850100466,
+  "last_agent_run": "2026-12-23T13:36:56+00:00",
+  "last_equity": 88.36698578640465,
   "last_prices": {
+    "XPL/USD": 0.02422,
+    "BTC/USD": 46951.9,
     "MON/USD": 0.00848,
-    "PAXG/USD": 3577.61,
-    "BTC/USD": 46932.1,
-    "SKY/USD": 0.04313,
+    "SKY/USD": 0.04324,
     "BASED/USD": 0.06097,
-    "EURC/USD": 1.06752,
-    "XPL/USD": 0.02413
+    "PAXG/USD": 3570.96,
+    "EURC/USD": 1.06769
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46932.1
+    "last": 46951.9
   },
   "last_note": "Watching 170 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",

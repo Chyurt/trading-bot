@@ -62,3 +62,4 @@
 {"time": "2026-12-23T12:31:25+00:00", "subject": "crypto: SOLD MON/USD (+0.44)", "body": "Sold 1214.65 MON/USD at 0.01. Reason: take-profit\nProfit/loss: +0.44 USD (after simulated fees and slippage)"}
 {"time": "2026-12-23T12:48:35+00:00", "subject": "crypto: BOUGHT SKY/USD ($10.00)", "body": "mean reversion on the 15m chart, range market (resting order); practice trade, strategy not proven\nStop 0.0416534, target 0.0443299, expected -1.28% after costs."}
 {"time": "2026-12-23T13:04:17+00:00", "subject": "crypto: BOUGHT MON/USD ($10.00)", "body": "momentum breakout on the 1h chart, range market (resting order); practice trade, strategy not proven\nStop 0.00813359, target 0.00995923, expected -0.94% after costs."}
+{"time": "2026-12-23T13:36:57+00:00", "subject": "crypto: SOLD PAXG/USD (-0.23)", "body": "Sold 0.00390705 PAXG/USD at 3570.96. Reason: stop-loss\nProfit/loss: -0.23 USD (after simulated fees and slippage)"}

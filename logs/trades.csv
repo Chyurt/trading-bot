@@ -54,3 +54,4 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-23T12:31:25+00:00,paper,crypto,MON/USD,sell,1214.6535807987561,0.00867,10.44,0.44,take-profit
 2026-12-23T12:48:35+00:00,paper,crypto,SKY/USD,buy,232.33401825401916,0.04287,10.0,,"mean reversion on the 15m chart, range market (resting order); practice trade, strategy not proven"
 2026-12-23T13:04:17+00:00,paper,crypto,MON/USD,buy,1159.5063285855413,0.00859,10.0,,"momentum breakout on the 1h chart, range market (resting order); practice trade, strategy not proven"
+2026-12-23T13:36:57+00:00,paper,crypto,PAXG/USD,sell,0.003907045485645699,3570.96,13.83,-0.23,stop-loss
