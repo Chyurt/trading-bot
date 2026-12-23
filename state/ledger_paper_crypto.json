@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 17.940140566626454,
+  "cash": 27.861748909368725,
   "positions": {
     "XPL/USD": {
       "qty": 418.6700026292476,
@@ -120,29 +120,6 @@
       "ref": 0.002745,
       "explore": true
     },
-    "BTC/USD": {
-      "qty": 0.00021562376638325963,
-      "entry_price": 47026.356,
-      "stop": 46408.81345967647,
-      "take_profit": 47355.22384838823,
-      "opened": "2026-12-23T14:04:06+00:00",
-      "params": {
-        "z": -2.0,
-        "stop": 2.5,
-        "rr": 1.2,
-        "trail": null,
-        "bars": 24
-      },
-      "atr": 172.0746161294111,
-      "high": 46989.6,
-      "max_hold_hours": 6.0,
-      "strategy": "mean_reversion",
-      "key": "mean_reversion|15m|0",
-      "regime": "bull_weak",
-      "why": "mean reversion on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
-      "ref": 46839.0,
-      "explore": true
-    },
     "STX/USD": {
       "qty": 55.73676196166649,
       "entry_price": 0.17941479999999999,
@@ -170,23 +147,23 @@
   "day": "2026-12-23",
   "day_start_equity": 90.30202491613285,
   "trades_today": 17,
-  "last_agent_run": "2026-12-23T14:30:56+00:00",
-  "last_equity": 87.84091977931101,
+  "last_agent_run": "2026-12-23T14:34:08+00:00",
+  "last_equity": 87.6678949066104,
   "last_prices": {
-    "STX/USD": 0.1791,
-    "MON/USD": 0.0085,
-    "SKY/USD": 0.04302,
+    "SHX/USD": 0.002745,
+    "BTC/USD": 46407.9,
     "BASED/USD": 0.06046,
-    "BTC/USD": 46548.6,
-    "XPL/USD": 0.02397,
-    "SHX/USD": 0.002745
+    "MON/USD": 0.00849,
+    "XPL/USD": 0.02386,
+    "SKY/USD": 0.04302,
+    "STX/USD": 0.1791
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46548.6
+    "last": 46407.9
   },
-  "last_note": "Watching 172 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 170 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
