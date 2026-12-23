@@ -152,27 +152,27 @@
       "why": "momentum pullback on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
       "ref": 0.02271,
       "explore": true,
-      "low": 0.02254
+      "low": 0.02252
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 28,
-  "last_agent_run": "2026-12-23T23:02:23+00:00",
-  "last_equity": 85.83356285870373,
+  "last_agent_run": "2026-12-23T23:08:32+00:00",
+  "last_equity": 85.80252343918615,
   "last_prices": {
-    "KAS/USD": 0.02256,
-    "CT/USD": 0.1532,
+    "WLD/USD": 0.2554,
+    "KAS/USD": 0.02253,
     "MON/USD": 0.00833,
-    "WLD/USD": 0.2567,
-    "BTC/USD": 46919.4,
-    "LTC/USD": 42.02,
-    "TAO/USD": 167.6277
+    "TAO/USD": 167.9315,
+    "LTC/USD": 42.08,
+    "BTC/USD": 46953.7,
+    "CT/USD": 0.1532
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46919.4
+    "last": 46953.7
   },
   "last_note": "Watching 156 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
