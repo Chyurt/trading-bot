@@ -100,7 +100,7 @@
       "why": "momentum breakout on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
       "ref": 0.2570350243031936,
       "explore": true,
-      "low": 0.2543
+      "low": 0.2534
     },
     "TAO/USD": {
       "qty": 0.060470145424019954,
@@ -174,30 +174,30 @@
       "why": "relative strength on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
       "ref": 0.05817,
       "explore": true,
-      "low": 0.05840268
+      "low": 0.05812
     }
   },
   "day": "2026-12-23",
   "day_start_equity": 87.17264513823365,
   "trades_today": 25,
-  "last_agent_run": "2026-12-23T19:13:20+00:00",
-  "last_equity": 86.44790037556074,
+  "last_agent_run": "2026-12-23T19:19:20+00:00",
+  "last_equity": 86.36814623836163,
   "last_prices": {
-    "SHX/USD": 0.002726,
-    "WLD/USD": 0.2543,
-    "TAO/USD": 167.4736,
+    "ARKM/USD": 0.05816,
     "MON/USD": 0.00824,
-    "LTC/USD": 42.8,
-    "SYRUP/USD": 0.06515,
-    "BTC/USD": 46932.7,
-    "ARKM/USD": 0.05812
+    "WLD/USD": 0.2535,
+    "SYRUP/USD": 0.0651,
+    "LTC/USD": 42.84,
+    "BTC/USD": 46950.0,
+    "SHX/USD": 0.002728,
+    "TAO/USD": 166.3981
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46932.7
+    "last": 46950.0
   },
-  "last_note": "Watching 167 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 164 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -277,11 +277,11 @@
   "last_trade_ts": 1798053200.499504,
   "idle_alert_day": "2026-12-23",
   "orders": {
-    "LDO/USD": {
+    "RAY/USD": {
       "key": "relative_strength|15m|0",
       "strategy": "relative_strength",
       "tf": "15m",
-      "regime": "bull_weak",
+      "regime": "bull_strong",
       "params": {
         "rs": 1.5,
         "stop": 2.5,
@@ -289,14 +289,14 @@
         "trail": 3.5,
         "bars": 96
       },
-      "atr": 0.0006056347821712019,
-      "ev": -1.064,
+      "atr": 0.004641185849388785,
+      "ev": -1.069,
       "explore": true,
-      "limit": 0.2023971826089144,
-      "usd": 10.22,
-      "stop_pct": 0.7469595241381376,
-      "t": 1798047910.59828,
-      "exp": 1798053310.59828,
+      "limit": 1.2296794070753057,
+      "usd": 10.0,
+      "stop_pct": 0.9417990765805163,
+      "t": 1798053320.512523,
+      "exp": 1798058720.512523,
       "txid": null
     }
   },
