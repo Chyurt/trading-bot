@@ -428,6 +428,9 @@ def _judge(g, f, spread, stats, lab, model, rk, live, mic, act=False):
     dv = float(f["dollar_vol"].iloc[-1]) * (1440 / S.TIMEFRAMES[g["tf"]])
     if dv < rk.get("min_daily_volume_usd", 250000):
         return "rejected_data", f"only ${dv:,.0f} traded a day: too thin to trade"
+    sp = g["params"]["stop"] * g["atr"] / g["close"] * 100 if "params" in g and g.get("close") else 99
+    if sp < 0.6:
+        return "rejected_costs", f"barely moves (normal swing {sp:.2f}%), so fees would eat any gain"
     if g["regime"] == "shock":
         return "rejected_data", "abnormal price spike"
     if act and st == "testing" and not live and not g["key"].startswith("old_"):
