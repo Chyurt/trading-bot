@@ -158,23 +158,23 @@
   "day": "2026-12-24",
   "day_start_equity": 86.10263954734887,
   "trades_today": 0,
-  "last_agent_run": "2026-12-24T00:01:43+00:00",
-  "last_equity": 86.11901238550291,
+  "last_agent_run": "2026-12-24T00:07:49+00:00",
+  "last_equity": 86.12801453779714,
   "last_prices": {
-    "TAO/USD": 168.3083,
-    "KAS/USD": 0.0228,
-    "WLD/USD": 0.2581,
-    "BTC/USD": 47047.5,
-    "MON/USD": 0.00836,
-    "CT/USD": 0.1531,
-    "LTC/USD": 42.26
+    "LTC/USD": 42.23,
+    "BTC/USD": 47041.0,
+    "MON/USD": 0.00834,
+    "WLD/USD": 0.2582,
+    "KAS/USD": 0.02282,
+    "TAO/USD": 168.7483,
+    "CT/USD": 0.1531
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47047.5
+    "last": 47041.0
   },
-  "last_note": "Watching 150 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 148 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
