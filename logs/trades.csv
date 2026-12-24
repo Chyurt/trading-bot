@@ -83,3 +83,4 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-23T21:40:08+00:00,paper,crypto,RAY/USD,sell,8.099801708674008,1.219,9.79,-0.21,stop-loss
 2026-12-23T21:41:24+00:00,paper,crypto,SYRUP/USD,sell,154.37320772705831,0.065,9.95,-0.05,"time-stop (held 6.0h, day-trade limit 6.0h)"
 2026-12-24T00:10:59+00:00,paper,crypto,FIL/USD,buy,23.925011009630904,0.44420000624294764,10.67,,"volatility breakout on the 15m chart, compression market (resting order); practice trade, strategy not proven"
+2026-12-24T00:54:59+00:00,paper,crypto,SKY/USD,buy,221.99616512153042,0.04486635774585193,10.0,,"relative strength on the 15m chart, bull weak market (resting order); practice trade, strategy not proven"

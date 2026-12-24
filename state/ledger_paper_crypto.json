@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 15.692383886783832,
+  "cash": 5.692383886783832,
   "positions": {
     "MON/USD": {
       "qty": 1159.5063285855413,
@@ -144,7 +144,7 @@
         "bars": 36
       },
       "atr": 0.00012737669658248335,
-      "high": 0.02291,
+      "high": 0.02292,
       "max_hold_hours": 9.0,
       "strategy": "momentum_pullback",
       "key": "momentum_pullback|15m|1",
@@ -177,29 +177,54 @@
       "ref": 0.44420000624294764,
       "explore": true,
       "low": 0.4428
+    },
+    "SKY/USD": {
+      "qty": 221.99616512153042,
+      "entry_price": 0.04504582317683534,
+      "stop": 0.044298146475111606,
+      "take_profit": null,
+      "opened": "2026-12-24T00:54:59+00:00",
+      "params": {
+        "rs": 1.5,
+        "stop": 2.5,
+        "rr": null,
+        "trail": 3.5,
+        "bars": 96
+      },
+      "atr": 0.00022728450829613095,
+      "high": 0.04486635774585193,
+      "max_hold_hours": 24.0,
+      "strategy": "relative_strength",
+      "key": "relative_strength|15m|0",
+      "regime": "bull_weak",
+      "why": "relative strength on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
+      "ref": 0.04486635774585193,
+      "explore": true,
+      "low": 0.04504582317683534
     }
   },
   "day": "2026-12-24",
   "day_start_equity": 86.10263954734887,
-  "trades_today": 1,
-  "last_agent_run": "2026-12-24T00:50:49+00:00",
-  "last_equity": 86.00762129239449,
+  "trades_today": 2,
+  "last_agent_run": "2026-12-24T00:54:49+00:00",
+  "last_equity": 85.97341899642768,
   "last_prices": {
-    "LTC/USD": 42.01,
-    "KAS/USD": 0.02291,
-    "CT/USD": 0.1523,
-    "MON/USD": 0.00833,
-    "TAO/USD": 169.1496,
-    "BTC/USD": 46940.4,
     "FIL/USD": 0.4431,
-    "WLD/USD": 0.2582
+    "CT/USD": 0.1523,
+    "BTC/USD": 46908.7,
+    "KAS/USD": 0.02292,
+    "LTC/USD": 42.0,
+    "MON/USD": 0.00836,
+    "WLD/USD": 0.2579,
+    "TAO/USD": 168.923,
+    "SKY/USD": 0.04484
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46940.4
+    "last": 46908.7
   },
-  "last_note": "Watching 145 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 146 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -276,32 +301,9 @@
     "f|ICP/USD": "2026-12-21T03:26:54+00:00"
   },
   "peak_equity": 89.2018705779019,
-  "last_trade_ts": 1798071049.341465,
+  "last_trade_ts": 1798073689.470607,
   "idle_alert_day": "2026-12-23",
-  "orders": {
-    "SKY/USD": {
-      "key": "relative_strength|15m|0",
-      "strategy": "relative_strength",
-      "tf": "15m",
-      "regime": "bull_weak",
-      "params": {
-        "rs": 1.5,
-        "stop": 2.5,
-        "rr": null,
-        "trail": 3.5,
-        "bars": 96
-      },
-      "atr": 0.00022728450829613095,
-      "ev": -0.839,
-      "explore": true,
-      "limit": 0.04486635774585193,
-      "usd": 10.0,
-      "stop_pct": 1.263253158604552,
-      "t": 1798073149.379558,
-      "exp": 1798078549.379558,
-      "txid": null
-    }
-  },
+  "orders": {},
   "risk_epoch": "2.0",
   "epoch_start": "2026-12-23T02:07:08+00:00",
   "epoch_equity": 89.10034112999011,
@@ -390,9 +392,9 @@
       "taker_usd": 90.45
     },
     "2026-12-24": {
-      "maker": 0.04251,
+      "maker": 0.08235,
       "taker": 0.0,
-      "maker_usd": 10.63,
+      "maker_usd": 20.59,
       "taker_usd": 0.0
     }
   },
