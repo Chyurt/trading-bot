@@ -93,9 +93,26 @@ def start_next_run():
     return r.returncode == 0
 
 
+def maybe_start_trend_study():
+    """Refresh the trend strategy's history test once a month."""
+    from . import trend
+    try:
+        rep = json.loads((ROOT / "state" / "trend_report.json").read_text())
+        if rep.get("version") == trend.VERSION and time.time() - datetime.fromisoformat(rep["generated"]).timestamp() < 30 * 86400:
+            return False
+    except Exception:
+        pass
+    return subprocess.run(["gh", "workflow", "run", os.environ.get("GITHUB_WORKFLOW_FILE", "trade.yml"), "-f", "action=backtest"], cwd=ROOT, capture_output=True).returncode == 0
+
+
 def maybe_start_lab():
     """The strategies are tested on history automatically: when there is no report, after a strategy update, and weekly."""
     from . import strategies
+    try:
+        if settings.effective_mode(settings.load(), "crypto").get("engine") == "trend":
+            return maybe_start_trend_study()
+    except Exception as e:
+        print("could not read the engine setting:", e)
     p, mark = ROOT / "state" / "lab_report.json", ROOT / "state" / "lab_requested.json"
     try:
         rep = json.loads(p.read_text())
@@ -164,7 +181,11 @@ def run():
             deep_ok = rep.get("version") == deep.VERSION and time.time() - datetime.fromisoformat(rep["generated"]).timestamp() < 6 * 86400
         except Exception:
             deep_ok = False
-        jobs = ([] if fresh else ["lab"]) + ["trend", "autopsy"] + ([] if deep_ok else ["deep"])           # each in its own process: one failing or running out of memory can't stop the rest
+        try:
+            slow = settings.effective_mode(settings.load(), "crypto").get("engine") == "trend"
+        except Exception:
+            slow = False
+        jobs = ["trend"] if slow else ([] if fresh else ["lab"]) + ["trend", "autopsy"] + ([] if deep_ok else ["deep"])           # each in its own process: one failing or running out of memory can't stop the rest
         for job in jobs:
             print(f"=== {job} ===", flush=True)
             r = subprocess.run([sys.executable, "-m", f"bot.{job}"], cwd=ROOT)

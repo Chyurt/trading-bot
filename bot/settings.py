@@ -126,8 +126,11 @@ def validate(cfg):
                 if not _num(mc.get(k), lo, hi):
                     errs.append(f'Mode "{m}": "{k}" is missing or not a sensible number.')
             if m == "crypto":
-                if mc.get("engine", "quant") not in ("quant", "committee"):
-                    errs.append('Mode "crypto": "engine" must be "quant" or "committee".')
+                if mc.get("engine", "quant") not in ("trend", "quant", "committee"):
+                    errs.append('Mode "crypto": "engine" must be "trend", "quant" or "committee".')
+                tr = mc.get("trend")
+                if tr is not None and (not isinstance(tr, dict) or not _num(tr.get("coins", 5), 1, 20) or not _num(tr.get("vol_target", .5), .05, 1) or not _num(tr.get("min_volume_usd", 1e6), 0) or not _num(tr.get("min_order_usd", 5), 1, 1000)):
+                    errs.append('Mode "crypto": "trend" needs coins (1 to 20), vol_target (0.05 to 1), min_volume_usd and min_order_usd.')
                 for k in ("maker_fee_pct", "taker_fee_pct"):
                     if k in mc and not _num(mc[k], 0, 5):
                         errs.append(f'Mode "crypto": "{k}" must be between 0 and 5.')

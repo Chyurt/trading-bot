@@ -25,25 +25,47 @@ COINS = lab.COINS + ["EOS", "NEO", "IOTA", "XTZ", "DASH", "ZEC", "VET", "MATIC",
                      "AXS", "MANA", "GALA", "FTM", "EGLD", "HNT", "ANC", "MIR", "QTUM", "TAO", "WLD", "TIA", "SEI", "JUP", "ENA", "ONDO", "RENDER", "PENDLE", "TRUMP", "BSV", "BTT"]
 
 
+def walk(c, k):
+    """One model over a price history. Returns (in or out after each close, its stop, the close it needs to buy)."""
+    n = len(c)
+    s = pd.Series(c)
+    hi, lo = s.rolling(k).max().to_numpy(), s.rolling(k).min().to_numpy()
+    on, stop, was, stops = False, 0.0, np.zeros(n, bool), np.zeros(n)
+    for i in range(k, n):
+        mid = (hi[i] + lo[i]) / 2
+        if on:
+            stop = max(stop, mid)
+            if c[i] < stop:
+                on = False
+        if not on and c[i] >= hi[i] and c[i] > mid:
+            on, stop = True, mid
+        if on:
+            was[i], stops[i] = True, stop
+    return was, stops, hi
+
+
 def signals(close, lookbacks=LOOKBACKS):
     """close: daily closes (Series). Returns (share of models that are in after each close, the highest of their stops)."""
     c = close.to_numpy(float)
-    n, tot, top = len(c), np.zeros(len(c)), np.zeros(len(c))
-    s = pd.Series(c)
+    tot, top = np.zeros(len(c)), np.zeros(len(c))
     for k in lookbacks:
-        hi, lo = s.rolling(k).max().to_numpy(), s.rolling(k).min().to_numpy()
-        on, stop = False, 0.0
-        for i in range(k, n):
-            if on:
-                stop = max(stop, (hi[i] + lo[i]) / 2)
-                if c[i] < stop:
-                    on = False
-            if not on and c[i] >= hi[i] and c[i] > (hi[i] + lo[i]) / 2:
-                on, stop = True, (hi[i] + lo[i]) / 2
-            if on:
-                tot[i] += 1
-                top[i] = max(top[i], stop)
+        was, stops, _ = walk(c, k)
+        tot += was
+        top = np.maximum(top, stops)
     return pd.Series(tot / len(lookbacks), close.index), pd.Series(top, close.index)
+
+
+def models(close):
+    """Where each model stands today, for the live bot and the dashboard."""
+    c = close.to_numpy(float)
+    out = []
+    for k in LOOKBACKS:
+        if len(c) <= k:
+            out.append({"days": k, "in": False, "sell_below": None, "buy_above": None})
+            continue
+        was, stops, hi = walk(c, k)
+        out.append({"days": k, "in": bool(was[-1]), "sell_below": float(stops[-1]) if was[-1] else None, "buy_above": None if was[-1] else float(max(c[-k + 1:]))})
+    return out
 
 
 def volatility(close):

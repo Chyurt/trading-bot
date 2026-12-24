@@ -18,6 +18,13 @@ Backup of the previous version: branch `backup-2026-12-23`.
 
 # Changes, 22 December 2026 (engine 2.0)
 
+## Trend following replaces day trading (2026-12-23)
+
+- The main strategy is now daily trend following on the 5 most traded coins, after Zarattini, Pagani & Barbon (2025), "Catching Crypto Trends". Files: `bot/trend.py` (rules and history test), `bot/trend_run.py` (trading).
+- History test on real daily prices with Kraken fees, 2018-08 to 2026-11: +13% a year, worst drop 35%. It lost 14% in the last 14 months of that, while Bitcoin lost 47%.
+- Day trading is off for the account. To bring it back, set `"engine": "quant"` in config.json. The version before this change is on the branch `backup-before-trend`.
+- Real money stays blocked until 60 days of practice, and stops buying 25% below the peak.
+
 ## What the audit found (real logs, 20 to 22 December)
 - 16 buys, 3 of 17 sells profitable, account $100.00 to $90.30.
 - 481 tracked setups: average -1.46% after the fees assumed then, about -0.72% before fees (95% range -1.23% to -0.05%).

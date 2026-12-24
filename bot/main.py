@@ -119,18 +119,27 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
     # 1) Hard-coded exits: stop-loss / take-profit. Checked every run, no AI involved.
     for sym, pos in list(led.d["positions"].items()):
         pos["high"] = max(pos.get("high") or pos["entry_price"], prices[sym])
-        why = "manual liquidate_now" if liquidate else risk.exit_reason(pos, prices[sym], t)
+        slow = pos.get("trend") and mcfg.get("engine") == "trend"            # trend positions are judged once a day, at the close
+        why = "manual liquidate_now" if liquidate else None if slow else risk.exit_reason(pos, prices[sym], t)
         if why:
             sell(mode, trading, led, broker, sym, prices[sym], why, sim=sim)
     equity = led.equity(prices)
     led.d["last_equity"], led.d["last_prices"] = equity, prices
 
+    trend_on = mode == "crypto" and mcfg.get("engine") == "trend"
     if liquidate:
+        if trend_on:
+            from . import trend_run
+            trend_run.forget(led, broker, live)
         left = list(led.d["positions"])
         led.d["last_note"] = "liquidate_now is on: " + (f"still holding {', '.join(left)}, will retry." if left else "everything sold.")
         led.save()
         return led
     quant_on = day and mode == "crypto" and mcfg.get("engine", "quant") == "quant"
+    if trend_on:                              # daily trend following: the main strategy
+        from . import trend_run
+        led.d["last_agent_run"] = iso(t)
+        return trend_run.run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, live, t, allow_new=allow_new)
     if not allow_new and not quant_on:
         led.d["last_note"] = "Paused: no new buys. Stop-loss and take-profit still active."
         led.save()
