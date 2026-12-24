@@ -130,8 +130,8 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, live, t, 
             if pos and pos.get("trend") is None and s not in sells:
                 pos.update(trend=True, take_profit=None, maker_tp=None, max_hold_hours=None, trail_pct=None, strategy="trend")
         st["sell"], st["buy"] = sells, [] if block else buys
-        up = [s.split("/")[0] for s, r in rows.items() if r["want"]]
-        log_activity("scan", f"Daily decision from the {day} close: " + (f"own {', '.join(up)}. " if up else "no large coin is trending up, so stay in cash. ") + (f"Selling {len(sells)}, buying {len(buys)}." if sells or buys else "Nothing to change."), mode=mode)
+        up = [s.split("/")[0] for s, r in rows.items() if r["want"] and r.get("action") != "too small"]
+        log_activity("scan", f"Daily decision from the {day} close: " + (f"own {', '.join(up)}. " if up else "the big coins' trends are too weak to buy, so stay in cash. ") + (f"Selling {len(sells)}, buying {len(buys)}." if sells or buys else "Nothing to change."), mode=mode)
         led.save()
     for s, f in list((st.get("sell") or {}).items()):
         if s not in led.d["positions"]:
@@ -163,7 +163,7 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, live, t, 
     eq = led.equity(prices)
     led.d["last_equity"], led.d["last_prices"] = eq, {s: prices[s] for s in prices}
     n = len(led.d["positions"])
-    led.d["last_note"] = (f"Trend following: holding {n} coin{'s' if n != 1 else ''}. " if n else "Trend following: in cash, no large coin is trending up. ") + f"Next decision after 00:00 UTC." + (f" Not buying: {block}." if block else "")
+    led.d["last_note"] = (f"Trend following: holding {n} coin{'s' if n != 1 else ''}. " if n else "Trend following: in cash, the big coins' trends are too weak to buy. ") + f"Next decision after 00:00 UTC." + (f" Not buying: {block}." if block else "")
     led.save()
     _snapshot(led, st, prices, market, eq, mcfg, tc, t, block, errs)
     return led
