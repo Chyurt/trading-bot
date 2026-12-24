@@ -95,6 +95,10 @@ def run_mode(mode, cfg, trading, market, broker, client, allow_new=True, liquida
     led = Ledger(mode, trading)
     added = led.sync_budget(float(cfg["live_budget_usd" if live else "paper_budget_usd"]))
     if added:
+        tr = led.d.get("trend") or {}
+        for k in ("start_equity", "peak"):         # added money is not profit
+            if k in tr:
+                tr[k] = round(tr[k] + added, 4)
         notify.send(f"{mode}: ${added:.2f} added to bot budget",
                     f"The {mode} account now has ${led.d['deposits']:.2f} to work with.")
     t = now()
