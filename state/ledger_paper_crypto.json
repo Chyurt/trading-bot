@@ -8,17 +8,17 @@
   "day": "2026-12-24",
   "day_start_equity": 86.10263954734887,
   "trades_today": 2,
-  "last_agent_run": "2026-12-24T01:30:38+00:00",
+  "last_agent_run": "2026-12-24T01:40:38+00:00",
   "last_equity": 85.12009490511127,
   "last_prices": {
-    "BTC/USD": 46997.5
+    "BTC/USD": 47062.9
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46997.5
+    "last": 47062.9
   },
-  "last_note": "Trend following: in cash, no large coin is trending up. Next decision after 00:00 UTC.",
+  "last_note": "Trend following: in cash, the big coins' trends are too weak to buy. Next decision after 00:00 UTC.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
