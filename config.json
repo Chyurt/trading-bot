@@ -9,7 +9,7 @@
     "pairs": {}
   },
   "mode": "crypto",
-  "paper_budget_usd": 100,
+  "paper_budget_usd": 1000,
   "live_budget_usd": 20,
   "model": "claude-haiku-5-5",
   "agents": ["regime", "cost", "liquidity", "correlation", "technical", "fundamentals", "research", "catalyst", "social", "forecaster", "risk"],
