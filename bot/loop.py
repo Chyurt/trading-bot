@@ -164,7 +164,7 @@ def run():
             deep_ok = rep.get("version") == deep.VERSION and time.time() - datetime.fromisoformat(rep["generated"]).timestamp() < 6 * 86400
         except Exception:
             deep_ok = False
-        jobs = ([] if fresh else ["lab"]) + ["autopsy"] + ([] if deep_ok else ["deep"])           # each in its own process: one failing or running out of memory can't stop the rest
+        jobs = ([] if fresh else ["lab"]) + ["trend", "autopsy"] + ([] if deep_ok else ["deep"])           # each in its own process: one failing or running out of memory can't stop the rest
         for job in jobs:
             print(f"=== {job} ===", flush=True)
             r = subprocess.run([sys.executable, "-m", f"bot.{job}"], cwd=ROOT)
