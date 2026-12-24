@@ -64,7 +64,9 @@
     "crypto": {
       "watchlist": ["BTC/USD", "ETH/USD", "SOL/USD"],
       "benchmark": "BTC/USD",
-      "active_practice": true,
+      "engine": "trend",
+      "trend": {"coins": 5, "vol_target": 0.5, "min_volume_usd": 1000000, "min_order_usd": 5},
+      "active_practice": false,
       "reset_daily_loss": "2026-12-23 11:15",
       "active": {"loss_limits": false, "max_positions": 8, "max_open_risk_pct": 3.0},
       "universe_size": 300,
