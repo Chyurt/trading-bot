@@ -176,30 +176,30 @@
       "why": "volatility breakout on the 15m chart, compression market (resting order); practice trade, strategy not proven",
       "ref": 0.44420000624294764,
       "explore": true,
-      "low": 0.4429
+      "low": 0.4428
     }
   },
   "day": "2026-12-24",
   "day_start_equity": 86.10263954734887,
   "trades_today": 1,
-  "last_agent_run": "2026-12-24T00:44:49+00:00",
-  "last_equity": 86.02330899717876,
+  "last_agent_run": "2026-12-24T00:50:49+00:00",
+  "last_equity": 86.00762129239449,
   "last_prices": {
+    "LTC/USD": 42.01,
     "KAS/USD": 0.02291,
-    "BTC/USD": 47020.3,
-    "LTC/USD": 42.05,
-    "TAO/USD": 169.2043,
+    "CT/USD": 0.1523,
     "MON/USD": 0.00833,
-    "WLD/USD": 0.2584,
-    "FIL/USD": 0.4429,
-    "CT/USD": 0.1523
+    "TAO/USD": 169.1496,
+    "BTC/USD": 46940.4,
+    "FIL/USD": 0.4431,
+    "WLD/USD": 0.2582
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47020.3
+    "last": 46940.4
   },
-  "last_note": "Watching 147 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 145 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -279,26 +279,26 @@
   "last_trade_ts": 1798071049.341465,
   "idle_alert_day": "2026-12-23",
   "orders": {
-    "ANTS/USD": {
-      "key": "momentum_breakout|15m|1",
-      "strategy": "momentum_breakout",
+    "SKY/USD": {
+      "key": "relative_strength|15m|0",
+      "strategy": "relative_strength",
       "tf": "15m",
-      "regime": "bull_strong",
+      "regime": "bull_weak",
       "params": {
-        "rvol": 2.5,
+        "rs": 1.5,
         "stop": 2.5,
-        "rr": 3.0,
-        "trail": null,
-        "bars": 48
+        "rr": null,
+        "trail": 3.5,
+        "bars": 96
       },
-      "atr": 0.0029979152970271827,
-      "ev": -1.348,
+      "atr": 0.00022728450829613095,
+      "ev": -0.839,
       "explore": true,
-      "limit": 0.3535010423514864,
+      "limit": 0.04486635774585193,
       "usd": 10.0,
-      "stop_pct": 2.1112079556529455,
-      "t": 1798067732.864612,
-      "exp": 1798073132.864612,
+      "stop_pct": 1.263253158604552,
+      "t": 1798073149.379558,
+      "exp": 1798078549.379558,
       "txid": null
     }
   },
