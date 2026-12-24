@@ -176,7 +176,7 @@
       "why": "volatility breakout on the 15m chart, compression market (resting order); practice trade, strategy not proven",
       "ref": 0.44420000624294764,
       "explore": true,
-      "low": 0.4425
+      "low": 0.4423
     },
     "SKY/USD": {
       "qty": 221.99616512153042,
@@ -206,25 +206,25 @@
   "day": "2026-12-24",
   "day_start_equity": 86.10263954734887,
   "trades_today": 2,
-  "last_agent_run": "2026-12-24T01:06:49+00:00",
-  "last_equity": 85.94346082434944,
+  "last_agent_run": "2026-12-24T01:12:49+00:00",
+  "last_equity": 85.92637102419424,
   "last_prices": {
+    "BTC/USD": 47105.2,
+    "KAS/USD": 0.02284,
+    "TAO/USD": 168.7718,
+    "MON/USD": 0.00836,
+    "WLD/USD": 0.2581,
+    "LTC/USD": 42.13,
+    "FIL/USD": 0.4424,
     "CT/USD": 0.1523,
-    "SKY/USD": 0.04473,
-    "MON/USD": 0.00838,
-    "WLD/USD": 0.2578,
-    "TAO/USD": 168.8838,
-    "FIL/USD": 0.4425,
-    "BTC/USD": 47066.2,
-    "LTC/USD": 42.04,
-    "KAS/USD": 0.02288
+    "SKY/USD": 0.04473
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47066.2
+    "last": 47105.2
   },
-  "last_note": "Watching 147 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 148 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
