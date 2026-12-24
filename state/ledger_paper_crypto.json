@@ -8,35 +8,15 @@
   "day": "2026-12-24",
   "day_start_equity": 86.10263954734887,
   "trades_today": 2,
-  "last_agent_run": "2026-12-24T01:20:38+00:00",
+  "last_agent_run": "2026-12-24T01:30:38+00:00",
   "last_equity": 85.12009490511127,
   "last_prices": {
-    "SKY/USD": 0.04484,
-    "KAS/USD": 0.02283,
-    "LTC/USD": 42.12,
-    "MON/USD": 0.00834,
-    "CT/USD": 0.1523,
-    "FIL/USD": 0.4426,
-    "BTC/USD": 47121.9,
-    "WLD/USD": 0.2582,
-    "TAO/USD": 169.4913,
-    "ETH/USD": 1528.36,
-    "ZEC/USD": 704.0,
-    "SOL/USD": 59.05,
-    "XRP/USD": 0.77395,
-    "HYPE/USD": 68.21,
-    "DOGE/USD": 0.0496547,
-    "XMR/USD": 375.7,
-    "NEAR/USD": 2.1985,
-    "SUI/USD": 0.5703,
-    "QNT/USD": 118.14,
-    "ALGO/USD": 0.1081,
-    "VVV/USD": 32.502
+    "BTC/USD": 46997.5
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47121.9
+    "last": 46997.5
   },
   "last_note": "Trend following: in cash, no large coin is trending up. Next decision after 00:00 UTC.",
   "loss_alert_day": "2026-12-22",
