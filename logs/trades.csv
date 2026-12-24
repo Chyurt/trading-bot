@@ -92,3 +92,7 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-24T01:21:23+00:00,paper,crypto,KAS/USD,sell,438.5803330052752,0.02283,9.93,-0.07,switched from day trading to trend following
 2026-12-24T01:21:23+00:00,paper,crypto,FIL/USD,sell,23.925011009630904,0.442,10.49,-0.18,switched from day trading to trend following
 2026-12-24T01:21:23+00:00,paper,crypto,SKY/USD,sell,221.99616512153042,0.04479,9.86,-0.14,switched from day trading to trend following
+2026-12-24T01:50:39+00:00,paper,crypto,BTC/USD,buy,0.0007998444445415773,47082.0,37.81,,trend: 2 of 9 models say up (waiting order)
+2026-12-24T01:50:40+00:00,paper,crypto,ETH/USD,buy,0.01184436999028526,1528.41,18.18,,trend: 1 of 9 models say up (waiting order)
+2026-12-24T01:50:41+00:00,paper,crypto,ZEC/USD,buy,0.024043308644888187,704.78,17.01,,trend: 2 of 9 models say up (waiting order)
+2026-12-24T01:50:42+00:00,paper,crypto,SOL/USD,buy,0.5860909157939515,59.03,34.74,,trend: 2 of 9 models say up (waiting order)

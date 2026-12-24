@@ -3,36 +3,74 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 1000.0,
-  "cash": 985.1200949051113,
-  "positions": {},
+  "cash": 877.3873613262883,
+  "positions": {
+    "BTC/USD": {
+      "qty": 0.0007998444445415773,
+      "entry_price": 47270.328,
+      "stop": 45973.2,
+      "take_profit": null,
+      "opened": "2026-12-24T01:50:39+00:00",
+      "trend": true,
+      "strategy": "trend",
+      "ref": 47082.0,
+      "high": 47082.0,
+      "why": "trend: 2 of 9 models say up"
+    },
+    "ETH/USD": {
+      "qty": 0.01184436999028526,
+      "entry_price": 1534.5236400000001,
+      "stop": 1461.0,
+      "take_profit": null,
+      "opened": "2026-12-24T01:50:40+00:00",
+      "trend": true,
+      "strategy": "trend",
+      "ref": 1528.41,
+      "high": 1528.41,
+      "why": "trend: 1 of 9 models say up"
+    },
+    "ZEC/USD": {
+      "qty": 0.024043308644888187,
+      "entry_price": 707.59912,
+      "stop": 694.96,
+      "take_profit": null,
+      "opened": "2026-12-24T01:50:41+00:00",
+      "trend": true,
+      "strategy": "trend",
+      "ref": 704.78,
+      "high": 704.78,
+      "why": "trend: 2 of 9 models say up"
+    },
+    "SOL/USD": {
+      "qty": 0.5860909157939515,
+      "entry_price": 59.26612,
+      "stop": 57.235,
+      "take_profit": null,
+      "opened": "2026-12-24T01:50:42+00:00",
+      "trend": true,
+      "strategy": "trend",
+      "ref": 59.03,
+      "high": 59.03,
+      "why": "trend: 2 of 9 models say up"
+    }
+  },
   "day": "2026-12-24",
   "day_start_equity": 86.10263954734887,
-  "trades_today": 2,
-  "last_agent_run": "2026-12-24T01:45:38+00:00",
-  "last_equity": 985.1200949051113,
+  "trades_today": 6,
+  "last_agent_run": "2026-12-24T01:50:38+00:00",
+  "last_equity": 984.7013280462278,
   "last_prices": {
-    "BTC/USD": 47081.9,
-    "ETH/USD": 1528.42,
-    "ZEC/USD": 705.35,
-    "SOL/USD": 59.05,
-    "XRP/USD": 0.77364,
-    "HYPE/USD": 68.33,
-    "TAO/USD": 169.1301,
-    "DOGE/USD": 0.0497234,
-    "XMR/USD": 373.9,
-    "NEAR/USD": 2.201,
-    "SUI/USD": 0.571,
-    "QNT/USD": 118.17,
-    "VVV/USD": 32.499,
-    "LTC/USD": 42.32,
-    "ALGO/USD": 0.10777
+    "BTC/USD": 47070.8,
+    "ETH/USD": 1528.3,
+    "ZEC/USD": 704.91,
+    "SOL/USD": 59.06
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47081.9
+    "last": 47070.8
   },
-  "last_note": "Trend following: in cash, the big coins' trends are too weak to buy. Next decision after 00:00 UTC.",
+  "last_note": "Trend following: holding 4 coins. Next decision after 00:00 UTC.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -109,42 +147,9 @@
     "f|ICP/USD": "2026-12-21T03:26:54+00:00"
   },
   "peak_equity": 89.2018705779019,
-  "last_trade_ts": 1798075238.656232,
+  "last_trade_ts": 1798077038.174657,
   "idle_alert_day": "2026-12-23",
-  "orders": {
-    "BTC/USD": {
-      "trend": true,
-      "limit": 47082.0,
-      "usd": 37.80890924245817,
-      "t": 1798076738.584677,
-      "exp": 1798080338.584677,
-      "txid": null
-    },
-    "ETH/USD": {
-      "trend": true,
-      "limit": 1528.41,
-      "usd": 18.175465750999305,
-      "t": 1798076738.584677,
-      "exp": 1798080338.584677,
-      "txid": null
-    },
-    "ZEC/USD": {
-      "trend": true,
-      "limit": 704.78,
-      "usd": 17.013024039011274,
-      "t": 1798076738.584677,
-      "exp": 1798080338.584677,
-      "txid": null
-    },
-    "SOL/USD": {
-      "trend": true,
-      "limit": 59.03,
-      "usd": 34.735334546354224,
-      "t": 1798076738.584677,
-      "exp": 1798080338.584677,
-      "txid": null
-    }
-  },
+  "orders": {},
   "risk_epoch": "2.0",
   "epoch_start": "2026-12-23T02:07:08+00:00",
   "epoch_equity": 89.10034112999011,
@@ -289,9 +294,9 @@
       "taker_usd": 90.45
     },
     "2026-12-24": {
-      "maker": 0.08235,
+      "maker": 0.51156,
       "taker": 0.64087,
-      "maker_usd": 20.59,
+      "maker_usd": 127.9,
       "taker_usd": 80.09
     }
   },
