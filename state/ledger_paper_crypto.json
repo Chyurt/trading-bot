@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 26.36238388678383,
+  "cash": 15.692383886783832,
   "positions": {
     "MON/USD": {
       "qty": 1159.5063285855413,
@@ -153,28 +153,53 @@
       "ref": 0.02271,
       "explore": true,
       "low": 0.02252
+    },
+    "FIL/USD": {
+      "qty": 23.925011009630904,
+      "entry_price": 0.4459768062679194,
+      "stop": 0.44100003121473824,
+      "take_profit": null,
+      "opened": "2026-12-24T00:10:59+00:00",
+      "params": {
+        "sq": 0.1,
+        "stop": 2.0,
+        "rr": null,
+        "trail": 3.0,
+        "bars": 60
+      },
+      "atr": 0.001599987514104698,
+      "high": 0.44420000624294764,
+      "max_hold_hours": 15.0,
+      "strategy": "volatility_breakout",
+      "key": "volatility_breakout|15m|0",
+      "regime": "compression",
+      "why": "volatility breakout on the 15m chart, compression market (resting order); practice trade, strategy not proven",
+      "ref": 0.44420000624294764,
+      "explore": true,
+      "low": 0.4459768062679194
     }
   },
   "day": "2026-12-24",
   "day_start_equity": 86.10263954734887,
-  "trades_today": 0,
-  "last_agent_run": "2026-12-24T00:07:49+00:00",
-  "last_equity": 86.12801453779714,
+  "trades_today": 1,
+  "last_agent_run": "2026-12-24T00:10:49+00:00",
+  "last_equity": 86.0145994091427,
   "last_prices": {
-    "LTC/USD": 42.23,
-    "BTC/USD": 47041.0,
-    "MON/USD": 0.00834,
-    "WLD/USD": 0.2582,
-    "KAS/USD": 0.02282,
-    "TAO/USD": 168.7483,
-    "CT/USD": 0.1531
+    "TAO/USD": 168.6221,
+    "BTC/USD": 46916.4,
+    "KAS/USD": 0.02279,
+    "MON/USD": 0.00831,
+    "CT/USD": 0.1531,
+    "LTC/USD": 42.16,
+    "WLD/USD": 0.2586,
+    "FIL/USD": 0.4436
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47041.0
+    "last": 46916.4
   },
-  "last_note": "Watching 148 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Watching 149 coins. Active practice: trading unproven strategies in small amounts.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -251,7 +276,7 @@
     "f|ICP/USD": "2026-12-21T03:26:54+00:00"
   },
   "peak_equity": 89.2018705779019,
-  "last_trade_ts": 1798061621.66084,
+  "last_trade_ts": 1798071049.341465,
   "idle_alert_day": "2026-12-23",
   "orders": {
     "ANTS/USD": {
@@ -272,28 +297,6 @@
       "limit": 0.3535010423514864,
       "usd": 10.0,
       "stop_pct": 2.1112079556529455,
-      "t": 1798067732.864612,
-      "exp": 1798073132.864612,
-      "txid": null
-    },
-    "FIL/USD": {
-      "key": "volatility_breakout|15m|0",
-      "strategy": "volatility_breakout",
-      "tf": "15m",
-      "regime": "compression",
-      "params": {
-        "sq": 0.1,
-        "stop": 2.0,
-        "rr": null,
-        "trail": 3.0,
-        "bars": 60
-      },
-      "atr": 0.001599987514104698,
-      "ev": -1.42,
-      "explore": true,
-      "limit": 0.44420000624294764,
-      "usd": 10.67,
-      "stop_pct": 0.7190955119571676,
       "t": 1798067732.864612,
       "exp": 1798073132.864612,
       "txid": null
@@ -385,6 +388,12 @@
       "taker": 0.72387,
       "maker_usd": 80.38,
       "taker_usd": 90.45
+    },
+    "2026-12-24": {
+      "maker": 0.04251,
+      "taker": 0.0,
+      "maker_usd": 10.63,
+      "taker_usd": 0.0
     }
   },
   "loss_run": {
