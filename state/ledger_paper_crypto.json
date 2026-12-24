@@ -14,7 +14,7 @@
       "trend": true,
       "strategy": "trend",
       "ref": 47082.0,
-      "high": 47085.0,
+      "high": 47174.1,
       "why": "trend: 2 of 9 models say up"
     },
     "ETH/USD": {
@@ -26,7 +26,7 @@
       "trend": true,
       "strategy": "trend",
       "ref": 1528.41,
-      "high": 1530.0,
+      "high": 1533.39,
       "why": "trend: 1 of 9 models say up"
     },
     "ZEC/USD": {
@@ -38,7 +38,7 @@
       "trend": true,
       "strategy": "trend",
       "ref": 704.78,
-      "high": 707.27,
+      "high": 709.0,
       "why": "trend: 2 of 9 models say up"
     },
     "SOL/USD": {
@@ -50,25 +50,25 @@
       "trend": true,
       "strategy": "trend",
       "ref": 59.03,
-      "high": 59.08,
+      "high": 59.19,
       "why": "trend: 2 of 9 models say up"
     }
   },
   "day": "2026-12-24",
   "day_start_equity": 86.10263954734887,
   "trades_today": 6,
-  "last_agent_run": "2026-12-24T02:00:38+00:00",
-  "last_equity": 984.7635244408525,
+  "last_agent_run": "2026-12-24T02:10:38+00:00",
+  "last_equity": 985.0187687720104,
   "last_prices": {
-    "ETH/USD": 1530.0,
-    "SOL/USD": 59.04,
-    "ZEC/USD": 707.27,
-    "BTC/USD": 47067.1
+    "ZEC/USD": 709.0,
+    "BTC/USD": 47174.1,
+    "SOL/USD": 59.19,
+    "ETH/USD": 1533.39
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47067.1
+    "last": 47174.1
   },
   "last_note": "Trend following: holding 4 coins. Next decision after 00:00 UTC.",
   "loss_alert_day": "2026-12-22",
