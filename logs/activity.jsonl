@@ -1676,3 +1676,8 @@
 {"time": "2026-12-24T01:21:23+00:00", "kind": "sell", "text": "SOLD KAS/USD ($9.93): switched from day trading to trend following (-0.07 USD)", "symbol": "KAS/USD", "mode": "crypto"}
 {"time": "2026-12-24T01:21:23+00:00", "kind": "sell", "text": "SOLD FIL/USD ($10.49): switched from day trading to trend following (-0.18 USD)", "symbol": "FIL/USD", "mode": "crypto"}
 {"time": "2026-12-24T01:21:23+00:00", "kind": "sell", "text": "SOLD SKY/USD ($9.86): switched from day trading to trend following (-0.14 USD)", "symbol": "SKY/USD", "mode": "crypto"}
+{"time": "2026-12-24T01:45:48+00:00", "kind": "scan", "text": "Daily decision from the 2026-12-23 close: own BTC, ETH, ZEC, SOL. Selling 0, buying 4.", "mode": "crypto"}
+{"time": "2026-12-24T01:45:48+00:00", "kind": "scan", "text": "ORDER: buy BTC/USD for $37.81 at 47,082. Waits up to an hour for the lower fee, then buys at once.", "symbol": "BTC/USD", "mode": "crypto"}
+{"time": "2026-12-24T01:45:48+00:00", "kind": "scan", "text": "ORDER: buy ETH/USD for $18.18 at 1,528.41. Waits up to an hour for the lower fee, then buys at once.", "symbol": "ETH/USD", "mode": "crypto"}
+{"time": "2026-12-24T01:45:48+00:00", "kind": "scan", "text": "ORDER: buy ZEC/USD for $17.01 at 704.78. Waits up to an hour for the lower fee, then buys at once.", "symbol": "ZEC/USD", "mode": "crypto"}
+{"time": "2026-12-24T01:45:48+00:00", "kind": "scan", "text": "ORDER: buy SOL/USD for $34.74 at 59.03. Waits up to an hour for the lower fee, then buys at once.", "symbol": "SOL/USD", "mode": "crypto"}
