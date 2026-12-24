@@ -3,228 +3,42 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 100.0,
-  "cash": 5.692383886783832,
-  "positions": {
-    "MON/USD": {
-      "qty": 1159.5063285855413,
-      "entry_price": 0.008624360000000001,
-      "stop": 0.008133589170549224,
-      "take_profit": 0.009959232488352333,
-      "opened": "2026-12-23T13:04:17+00:00",
-      "params": {
-        "rvol": 2.5,
-        "stop": 2.5,
-        "rr": 3.0,
-        "trail": null,
-        "bars": 48
-      },
-      "atr": 0.00018256433178031085,
-      "high": 0.00866,
-      "max_hold_hours": 48.0,
-      "strategy": "momentum_breakout",
-      "key": "momentum_breakout|1h|1",
-      "regime": "range",
-      "why": "momentum breakout on the 1h chart, range market (resting order); practice trade, strategy not proven",
-      "ref": 0.00859,
-      "explore": true,
-      "low": 0.00819
-    },
-    "WLD/USD": {
-      "qty": 38.75020297156464,
-      "entry_price": 0.25806316440040633,
-      "stop": 0.25021014581916146,
-      "take_profit": null,
-      "opened": "2026-12-23T16:52:11+00:00",
-      "maker_tp": 0.2775096597552899,
-      "params": {
-        "rvol": 2.5,
-        "stop": 2.5,
-        "rr": 3.0,
-        "trail": null,
-        "bars": 48
-      },
-      "atr": 0.0027299513936128433,
-      "high": 0.266,
-      "max_hold_hours": 12.0,
-      "strategy": "momentum_breakout",
-      "key": "momentum_breakout|15m|1",
-      "regime": "bull_weak",
-      "why": "momentum breakout on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
-      "ref": 0.2570350243031936,
-      "explore": true,
-      "low": 0.2525
-    },
-    "TAO/USD": {
-      "qty": 0.060470145424019954,
-      "entry_price": 165.37086077566798,
-      "stop": 161.91107634861336,
-      "take_profit": null,
-      "opened": "2026-12-23T16:58:10+00:00",
-      "maker_tp": 173.11482185323553,
-      "params": {
-        "rvol": 2.5,
-        "stop": 2.5,
-        "rr": 3.0,
-        "trail": null,
-        "bars": 48
-      },
-      "atr": 1.1203745504622178,
-      "high": 170.2721,
-      "max_hold_hours": 12.0,
-      "strategy": "momentum_breakout",
-      "key": "momentum_breakout|15m|1",
-      "regime": "bear_weak",
-      "why": "momentum breakout on the 15m chart, bear weak market (resting order); practice trade, strategy not proven",
-      "ref": 164.7120127247689,
-      "explore": true,
-      "low": 164.2968
-    },
-    "LTC/USD": {
-      "qty": 0.23537373592989586,
-      "entry_price": 42.48562381224394,
-      "stop": 41.74815027237411,
-      "take_profit": null,
-      "opened": "2026-12-23T18:05:41+00:00",
-      "maker_tp": 44.020982697793755,
-      "params": {
-        "rvol": 2.5,
-        "stop": 2.5,
-        "rr": 3.0,
-        "trail": null,
-        "bars": 48
-      },
-      "atr": 0.22728324254196455,
-      "high": 42.99,
-      "max_hold_hours": 12.0,
-      "strategy": "momentum_breakout",
-      "key": "momentum_breakout|15m|1",
-      "regime": "range",
-      "why": "momentum breakout on the 15m chart, range market (resting order); practice trade, strategy not proven",
-      "ref": 42.31635837872902,
-      "explore": true,
-      "low": 41.9
-    },
-    "CT/USD": {
-      "qty": 64.90904738599525,
-      "entry_price": 0.15406172795192793,
-      "stop": 0.14918761724259724,
-      "take_profit": null,
-      "opened": "2026-12-23T20:30:55+00:00",
-      "maker_tp": 0.16622889310060643,
-      "params": {
-        "rvol": 2.5,
-        "stop": 2.5,
-        "rr": 3.0,
-        "trail": null,
-        "bars": 48
-      },
-      "atr": 0.0017041275858009183,
-      "high": 0.15344793620709954,
-      "max_hold_hours": 48.0,
-      "strategy": "momentum_breakout",
-      "key": "momentum_breakout|1h|1",
-      "regime": "range",
-      "why": "momentum breakout on the 1h chart, range market (resting order); practice trade, strategy not proven",
-      "ref": 0.15344793620709954,
-      "explore": true,
-      "low": 0.1521
-    },
-    "KAS/USD": {
-      "qty": 438.5803330052752,
-      "entry_price": 0.022800840000000003,
-      "stop": 0.022455246606835035,
-      "take_profit": null,
-      "opened": "2026-12-23T21:33:51+00:00",
-      "maker_tp": 0.023346883482912417,
-      "params": {
-        "trend": 2.5,
-        "stop": 2.0,
-        "rr": 2.5,
-        "trail": null,
-        "bars": 36
-      },
-      "atr": 0.00012737669658248335,
-      "high": 0.02297,
-      "max_hold_hours": 9.0,
-      "strategy": "momentum_pullback",
-      "key": "momentum_pullback|15m|1",
-      "regime": "bull_weak",
-      "why": "momentum pullback on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
-      "ref": 0.02271,
-      "explore": true,
-      "low": 0.02252
-    },
-    "FIL/USD": {
-      "qty": 23.925011009630904,
-      "entry_price": 0.4459768062679194,
-      "stop": 0.44100003121473824,
-      "take_profit": null,
-      "opened": "2026-12-24T00:10:59+00:00",
-      "params": {
-        "sq": 0.1,
-        "stop": 2.0,
-        "rr": null,
-        "trail": 3.0,
-        "bars": 60
-      },
-      "atr": 0.001599987514104698,
-      "high": 0.44420000624294764,
-      "max_hold_hours": 15.0,
-      "strategy": "volatility_breakout",
-      "key": "volatility_breakout|15m|0",
-      "regime": "compression",
-      "why": "volatility breakout on the 15m chart, compression market (resting order); practice trade, strategy not proven",
-      "ref": 0.44420000624294764,
-      "explore": true,
-      "low": 0.4423
-    },
-    "SKY/USD": {
-      "qty": 221.99616512153042,
-      "entry_price": 0.04504582317683534,
-      "stop": 0.044298146475111606,
-      "take_profit": null,
-      "opened": "2026-12-24T00:54:59+00:00",
-      "params": {
-        "rs": 1.5,
-        "stop": 2.5,
-        "rr": null,
-        "trail": 3.5,
-        "bars": 96
-      },
-      "atr": 0.00022728450829613095,
-      "high": 0.04488,
-      "max_hold_hours": 24.0,
-      "strategy": "relative_strength",
-      "key": "relative_strength|15m|0",
-      "regime": "bull_weak",
-      "why": "relative strength on the 15m chart, bull weak market (resting order); practice trade, strategy not proven",
-      "ref": 0.04486635774585193,
-      "explore": true,
-      "low": 0.04468
-    }
-  },
+  "cash": 85.12009490511127,
+  "positions": {},
   "day": "2026-12-24",
   "day_start_equity": 86.10263954734887,
   "trades_today": 2,
-  "last_agent_run": "2026-12-24T01:18:49+00:00",
-  "last_equity": 85.94496895780901,
+  "last_agent_run": "2026-12-24T01:20:38+00:00",
+  "last_equity": 85.12009490511127,
   "last_prices": {
-    "FIL/USD": 0.4426,
-    "TAO/USD": 169.1374,
-    "CT/USD": 0.1523,
-    "SKY/USD": 0.04481,
-    "MON/USD": 0.00834,
-    "WLD/USD": 0.2582,
+    "SKY/USD": 0.04484,
     "KAS/USD": 0.02283,
     "LTC/USD": 42.12,
-    "BTC/USD": 47135.5
+    "MON/USD": 0.00834,
+    "CT/USD": 0.1523,
+    "FIL/USD": 0.4426,
+    "BTC/USD": 47121.9,
+    "WLD/USD": 0.2582,
+    "TAO/USD": 169.4913,
+    "ETH/USD": 1528.36,
+    "ZEC/USD": 704.0,
+    "SOL/USD": 59.05,
+    "XRP/USD": 0.77395,
+    "HYPE/USD": 68.21,
+    "DOGE/USD": 0.0496547,
+    "XMR/USD": 375.7,
+    "NEAR/USD": 2.1985,
+    "SUI/USD": 0.5703,
+    "QNT/USD": 118.14,
+    "ALGO/USD": 0.1081,
+    "VVV/USD": 32.502
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47135.5
+    "last": 47121.9
   },
-  "last_note": "Watching 144 coins. Active practice: trading unproven strategies in small amounts.",
+  "last_note": "Trend following: in cash, no large coin is trending up. Next decision after 00:00 UTC.",
   "loss_alert_day": "2026-12-22",
   "agent_alert_day": null,
   "last_error": "RuntimeError: Kraken public data unavailable: EQuery:Unknown asset pair",
@@ -301,7 +115,7 @@
     "f|ICP/USD": "2026-12-21T03:26:54+00:00"
   },
   "peak_equity": 89.2018705779019,
-  "last_trade_ts": 1798073689.470607,
+  "last_trade_ts": 1798075238.656232,
   "idle_alert_day": "2026-12-23",
   "orders": {},
   "risk_epoch": "2.0",
@@ -381,6 +195,62 @@
       "pnl": -0.051,
       "why": "time-stop (held 6.0h, day-trade limit 6.",
       "seen": true
+    },
+    {
+      "t": 1798075238.656232,
+      "sym": "TAO/USD",
+      "strategy": "momentum_breakout",
+      "pnl": 0.1577,
+      "why": "switched from day trading to trend follo"
+    },
+    {
+      "t": 1798075238.656232,
+      "sym": "LTC/USD",
+      "strategy": "momentum_breakout",
+      "pnl": -0.1703,
+      "why": "switched from day trading to trend follo"
+    },
+    {
+      "t": 1798075238.656232,
+      "sym": "MON/USD",
+      "strategy": "momentum_breakout",
+      "pnl": -0.4234,
+      "why": "switched from day trading to trend follo"
+    },
+    {
+      "t": 1798075238.656232,
+      "sym": "WLD/USD",
+      "strategy": "momentum_breakout",
+      "pnl": -0.1258,
+      "why": "switched from day trading to trend follo"
+    },
+    {
+      "t": 1798075238.656232,
+      "sym": "CT/USD",
+      "strategy": "momentum_breakout",
+      "pnl": -0.282,
+      "why": "switched from day trading to trend follo"
+    },
+    {
+      "t": 1798075238.656232,
+      "sym": "KAS/USD",
+      "strategy": "momentum_pullback",
+      "pnl": -0.0723,
+      "why": "switched from day trading to trend follo"
+    },
+    {
+      "t": 1798075238.656232,
+      "sym": "FIL/USD",
+      "strategy": "volatility_breakout",
+      "pnl": -0.185,
+      "why": "switched from day trading to trend follo"
+    },
+    {
+      "t": 1798075238.656232,
+      "sym": "SKY/USD",
+      "strategy": "relative_strength",
+      "pnl": -0.1413,
+      "why": "switched from day trading to trend follo"
     }
   ],
   "block_alert": "2026-12-23daily loss l",
@@ -393,9 +263,9 @@
     },
     "2026-12-24": {
       "maker": 0.08235,
-      "taker": 0.0,
+      "taker": 0.64087,
       "maker_usd": 20.59,
-      "taker_usd": 0.0
+      "taker_usd": 80.09
     }
   },
   "loss_run": {
@@ -436,5 +306,1404 @@
   },
   "rest": {
     "mean_reversion": 1798105283.287454
+  },
+  "trend": {
+    "since": "2026-12-24T01:20:38+00:00",
+    "start_equity": 85.973,
+    "peak": 85.97302922722821,
+    "sell": {},
+    "key": "2026-12-23|5|0.5|100.0",
+    "day": "2026-12-23",
+    "decided": "2026-12-24T01:20:38+00:00",
+    "coins": {
+      "BTC/USD": {
+        "sym": "BTC/USD",
+        "close": 47004.6,
+        "models": [
+          {
+            "days": 5,
+            "in": true,
+            "sell_below": 46480.649999999994,
+            "buy_above": null
+          },
+          {
+            "days": 10,
+            "in": true,
+            "sell_below": 45973.2,
+            "buy_above": null
+          },
+          {
+            "days": 20,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 50430.0
+          },
+          {
+            "days": 30,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 60499.2
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 81287.1
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 86510.4
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 86593.8
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 86593.8
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 96933.3
+          }
+        ],
+        "share": 0.2222222222222222,
+        "vol": 0.5790787520177696,
+        "traded": 277420283.73062325,
+        "picked": true,
+        "want": 0.03838,
+        "action": "too small"
+      },
+      "ETH/USD": {
+        "sym": "ETH/USD",
+        "close": 1524.42,
+        "models": [
+          {
+            "days": 5,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1544.5
+          },
+          {
+            "days": 10,
+            "in": true,
+            "sell_below": 1461.0,
+            "buy_above": null
+          },
+          {
+            "days": 20,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1563.19
+          },
+          {
+            "days": 30,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1690.58
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 2423.16
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 2726.49
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 2775.84
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 2775.84
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 3354.58
+          }
+        ],
+        "share": 0.1111111111111111,
+        "vol": 0.6020879984764829,
+        "traded": 67409210.75577515,
+        "picked": true,
+        "want": 0.01845,
+        "action": "too small"
+      },
+      "ZEC/USD": {
+        "sym": "ZEC/USD",
+        "close": 711.92,
+        "models": [
+          {
+            "days": 5,
+            "in": true,
+            "sell_below": 694.96,
+            "buy_above": null
+          },
+          {
+            "days": 10,
+            "in": true,
+            "sell_below": 694.96,
+            "buy_above": null
+          },
+          {
+            "days": 20,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 826.65
+          },
+          {
+            "days": 30,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 943.35
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1321.24
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1653.15
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1653.15
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1653.15
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1653.15
+          }
+        ],
+        "share": 0.2222222222222222,
+        "vol": 1.2865031401083664,
+        "traded": 25020209.25283263,
+        "picked": true,
+        "want": 0.01727,
+        "action": "too small"
+      },
+      "SOL/USD": {
+        "sym": "SOL/USD",
+        "close": 59.16,
+        "models": [
+          {
+            "days": 5,
+            "in": true,
+            "sell_below": 59.144999999999996,
+            "buy_above": null
+          },
+          {
+            "days": 10,
+            "in": true,
+            "sell_below": 57.235,
+            "buy_above": null
+          },
+          {
+            "days": 20,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 62.34
+          },
+          {
+            "days": 30,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 72.48
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 102.33
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 121.98
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 122.14
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 122.14
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 146.69
+          }
+        ],
+        "share": 0.2222222222222222,
+        "vol": 0.6303089851278902,
+        "traded": 24162247.510108646,
+        "picked": true,
+        "want": 0.03526,
+        "action": "too small"
+      },
+      "XRP/USD": {
+        "sym": "XRP/USD",
+        "close": 0.77427,
+        "models": [
+          {
+            "days": 5,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.77849
+          },
+          {
+            "days": 10,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.793
+          },
+          {
+            "days": 20,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.81523
+          },
+          {
+            "days": 30,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.94804
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1.32994
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1.52708
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1.57231
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1.57231
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 2.34735
+          }
+        ],
+        "share": 0.0,
+        "vol": 0.5848186773082372,
+        "traded": 22046533.013026282,
+        "picked": true,
+        "want": 0.0,
+        "action": "wait"
+      },
+      "HYPE/USD": {
+        "sym": "HYPE/USD",
+        "close": 68.14,
+        "models": [
+          {
+            "days": 5,
+            "in": true,
+            "sell_below": 66.80000000000001,
+            "buy_above": null
+          },
+          {
+            "days": 10,
+            "in": true,
+            "sell_below": 64.66,
+            "buy_above": null
+          },
+          {
+            "days": 20,
+            "in": true,
+            "sell_below": 63.08500000000001,
+            "buy_above": null
+          },
+          {
+            "days": 30,
+            "in": true,
+            "sell_below": 63.08500000000001,
+            "buy_above": null
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 89.86
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 94.18
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 97.23
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 97.23
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": null
+          }
+        ],
+        "share": 0.4444444444444444,
+        "vol": 0.7045412580808108,
+        "traded": 13187103.971358962,
+        "picked": false,
+        "want": 0.0,
+        "action": "wait"
+      },
+      "TAO/USD": {
+        "sym": "TAO/USD",
+        "close": 168.4,
+        "models": [
+          {
+            "days": 5,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 169.4178
+          },
+          {
+            "days": 10,
+            "in": true,
+            "sell_below": 161.43900000000002,
+            "buy_above": null
+          },
+          {
+            "days": 20,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 178.544
+          },
+          {
+            "days": 30,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 186.8025
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 257.2316
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 321.2
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 321.2
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 321.2
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 347.034
+          }
+        ],
+        "share": 0.1111111111111111,
+        "vol": 0.7957715161890397,
+        "traded": 4269613.420119647,
+        "picked": false,
+        "want": 0.0,
+        "action": "sell"
+      },
+      "DOGE/USD": {
+        "sym": "DOGE/USD",
+        "close": 0.0497267,
+        "models": [
+          {
+            "days": 5,
+            "in": true,
+            "sell_below": 0.04945185,
+            "buy_above": null
+          },
+          {
+            "days": 10,
+            "in": true,
+            "sell_below": 0.0476072,
+            "buy_above": null
+          },
+          {
+            "days": 20,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.0511975
+          },
+          {
+            "days": 30,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.0592394
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.0795985
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.096834
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.1004158
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.1153624
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.1517094
+          }
+        ],
+        "share": 0.2222222222222222,
+        "vol": 0.6803929394392751,
+        "traded": 2909695.41992936,
+        "picked": false,
+        "want": 0.0,
+        "action": "wait"
+      },
+      "XMR/USD": {
+        "sym": "XMR/USD",
+        "close": 378.57,
+        "models": [
+          {
+            "days": 5,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 380.53
+          },
+          {
+            "days": 10,
+            "in": true,
+            "sell_below": 361.96,
+            "buy_above": null
+          },
+          {
+            "days": 20,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 380.53
+          },
+          {
+            "days": 30,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 517.21
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 641.4
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 641.4
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 641.4
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 641.4
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 711.53
+          }
+        ],
+        "share": 0.1111111111111111,
+        "vol": 0.9872890621731107,
+        "traded": 4688653.4328833185,
+        "picked": false,
+        "want": 0.0,
+        "action": "wait"
+      },
+      "NEAR/USD": {
+        "sym": "NEAR/USD",
+        "close": 2.212,
+        "models": [
+          {
+            "days": 5,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 2.316
+          },
+          {
+            "days": 10,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 2.425
+          },
+          {
+            "days": 20,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 2.9325
+          },
+          {
+            "days": 30,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 3.4813
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 4.7311
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 5.8895
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 5.8895
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 5.8895
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 5.8895
+          }
+        ],
+        "share": 0.0,
+        "vol": 1.1349711346891749,
+        "traded": 7670920.440635372,
+        "picked": false,
+        "want": 0.0,
+        "action": "wait"
+      },
+      "SUI/USD": {
+        "sym": "SUI/USD",
+        "close": 0.5728,
+        "models": [
+          {
+            "days": 5,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.5847
+          },
+          {
+            "days": 10,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.6098
+          },
+          {
+            "days": 20,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.6098
+          },
+          {
+            "days": 30,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.6728
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.9423
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1.2631
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1.2631
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1.3311
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1.9033
+          }
+        ],
+        "share": 0.0,
+        "vol": 0.8420837616692828,
+        "traded": 4011031.393157957,
+        "picked": false,
+        "want": 0.0,
+        "action": "wait"
+      },
+      "QNT/USD": {
+        "sym": "QNT/USD",
+        "close": 118.48,
+        "models": [
+          {
+            "days": 5,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 124.01
+          },
+          {
+            "days": 10,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 124.61
+          },
+          {
+            "days": 20,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 124.61
+          },
+          {
+            "days": 30,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 147.61
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 203.66
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 286.92
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 286.92
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 286.92
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 286.92
+          }
+        ],
+        "share": 0.0,
+        "vol": 2.356044575154481,
+        "traded": 1630136.9712223792,
+        "picked": false,
+        "want": 0.0,
+        "action": "wait"
+      },
+      "ALGO/USD": {
+        "sym": "ALGO/USD",
+        "close": 0.10884,
+        "models": [
+          {
+            "days": 5,
+            "in": true,
+            "sell_below": 0.10313,
+            "buy_above": null
+          },
+          {
+            "days": 10,
+            "in": true,
+            "sell_below": 0.10041,
+            "buy_above": null
+          },
+          {
+            "days": 20,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.13077
+          },
+          {
+            "days": 30,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.13077
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.13077
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.13602
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.13602
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.13602
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.1423
+          }
+        ],
+        "share": 0.2222222222222222,
+        "vol": 1.0972787194017688,
+        "traded": 3447214.349301634,
+        "picked": false,
+        "want": 0.0,
+        "action": "wait"
+      },
+      "VVV/USD": {
+        "sym": "VVV/USD",
+        "close": 32.352,
+        "models": [
+          {
+            "days": 5,
+            "in": true,
+            "sell_below": 30.463,
+            "buy_above": null
+          },
+          {
+            "days": 10,
+            "in": true,
+            "sell_below": 26.942,
+            "buy_above": null
+          },
+          {
+            "days": 20,
+            "in": true,
+            "sell_below": 26.942,
+            "buy_above": null
+          },
+          {
+            "days": 30,
+            "in": true,
+            "sell_below": 26.942,
+            "buy_above": null
+          },
+          {
+            "days": 60,
+            "in": true,
+            "sell_below": 24.844499999999996,
+            "buy_above": null
+          },
+          {
+            "days": 90,
+            "in": true,
+            "sell_below": 24.844499999999996,
+            "buy_above": null
+          },
+          {
+            "days": 150,
+            "in": true,
+            "sell_below": 21.817999999999998,
+            "buy_above": null
+          },
+          {
+            "days": 250,
+            "in": true,
+            "sell_below": 20.45,
+            "buy_above": null
+          },
+          {
+            "days": 360,
+            "in": true,
+            "sell_below": 16.979499999999998,
+            "buy_above": null
+          }
+        ],
+        "share": 1.0,
+        "vol": 1.2103476609481136,
+        "traded": 2823310.115367865,
+        "picked": false,
+        "want": 0.0,
+        "action": "wait"
+      },
+      "LTC/USD": {
+        "sym": "LTC/USD",
+        "close": 42.27,
+        "models": [
+          {
+            "days": 5,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 43.28
+          },
+          {
+            "days": 10,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 43.82
+          },
+          {
+            "days": 20,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 43.82
+          },
+          {
+            "days": 30,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 45.16
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 59.19
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 72.59
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 72.59
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 72.59
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 83.94
+          }
+        ],
+        "share": 0.0,
+        "vol": 0.6574049210458961,
+        "traded": 4677952.078484086,
+        "picked": false,
+        "want": 0.0,
+        "action": "sell"
+      },
+      "MON/USD": {
+        "sym": "MON/USD",
+        "close": 0.00835,
+        "models": [
+          {
+            "days": 5,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.00835
+          },
+          {
+            "days": 10,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.00904
+          },
+          {
+            "days": 20,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.00904
+          },
+          {
+            "days": 30,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.01107
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.02177
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.03383
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.03383
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.03546
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.03611
+          }
+        ],
+        "share": 0.0,
+        "vol": 1.2089726719278153,
+        "traded": 993410.0046384567,
+        "picked": false,
+        "want": 0.0,
+        "action": "sell"
+      },
+      "WLD/USD": {
+        "sym": "WLD/USD",
+        "close": 0.2577,
+        "models": [
+          {
+            "days": 5,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.2577
+          },
+          {
+            "days": 10,
+            "in": true,
+            "sell_below": 0.22445,
+            "buy_above": null
+          },
+          {
+            "days": 20,
+            "in": true,
+            "sell_below": 0.22445,
+            "buy_above": null
+          },
+          {
+            "days": 30,
+            "in": true,
+            "sell_below": 0.22445,
+            "buy_above": null
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.4439
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.5975
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.5975
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.6714
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.6714
+          }
+        ],
+        "share": 0.3333333333333333,
+        "vol": 1.1510158735677867,
+        "traded": 575381.3232369539,
+        "picked": false,
+        "want": 0.0,
+        "action": "sell"
+      },
+      "CT/USD": {
+        "sym": "CT/USD",
+        "close": 0.1531,
+        "models": [
+          {
+            "days": 5,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.1551
+          },
+          {
+            "days": 10,
+            "in": true,
+            "sell_below": 0.14775,
+            "buy_above": null
+          },
+          {
+            "days": 20,
+            "in": true,
+            "sell_below": 0.13995,
+            "buy_above": null
+          },
+          {
+            "days": 30,
+            "in": true,
+            "sell_below": 0.13995,
+            "buy_above": null
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.1677
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": null
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": null
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": null
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": null
+          }
+        ],
+        "share": 0.3333333333333333,
+        "vol": 1.3807963872286486,
+        "traded": 126372.88616757501,
+        "picked": false,
+        "want": 0.0,
+        "action": "sell"
+      },
+      "KAS/USD": {
+        "sym": "KAS/USD",
+        "close": 0.02278,
+        "models": [
+          {
+            "days": 5,
+            "in": true,
+            "sell_below": 0.021845000000000003,
+            "buy_above": null
+          },
+          {
+            "days": 10,
+            "in": true,
+            "sell_below": 0.021845000000000003,
+            "buy_above": null
+          },
+          {
+            "days": 20,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.02673
+          },
+          {
+            "days": 30,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.02677
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.03729
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.0479
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.0479
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.0479
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.05147
+          }
+        ],
+        "share": 0.2222222222222222,
+        "vol": 0.8183647993123161,
+        "traded": 623066.9333910439,
+        "picked": false,
+        "want": 0.0,
+        "action": "sell"
+      },
+      "FIL/USD": {
+        "sym": "FIL/USD",
+        "close": 0.4457,
+        "models": [
+          {
+            "days": 5,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.4592
+          },
+          {
+            "days": 10,
+            "in": true,
+            "sell_below": 0.42110000000000003,
+            "buy_above": null
+          },
+          {
+            "days": 20,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.467
+          },
+          {
+            "days": 30,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.548
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.912
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1.228
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1.228
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1.288
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 1.594
+          }
+        ],
+        "share": 0.1111111111111111,
+        "vol": 0.944143581387281,
+        "traded": 315756.1282565358,
+        "picked": false,
+        "want": 0.0,
+        "action": "sell"
+      },
+      "SKY/USD": {
+        "sym": "SKY/USD",
+        "close": 0.0448,
+        "models": [
+          {
+            "days": 5,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.0448
+          },
+          {
+            "days": 10,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.0476
+          },
+          {
+            "days": 20,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.0476
+          },
+          {
+            "days": 30,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.05189
+          },
+          {
+            "days": 60,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.06803
+          },
+          {
+            "days": 90,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.09779
+          },
+          {
+            "days": 150,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.09779
+          },
+          {
+            "days": 250,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.09779
+          },
+          {
+            "days": 360,
+            "in": false,
+            "sell_below": null,
+            "buy_above": 0.09779
+          }
+        ],
+        "share": 0.0,
+        "vol": 0.9638216255365682,
+        "traded": 303717.04965859244,
+        "picked": false,
+        "want": 0.0,
+        "action": "sell"
+      }
+    },
+    "skipped": false,
+    "buy": []
   }
 }

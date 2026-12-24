@@ -1667,3 +1667,12 @@
 {"time": "2026-12-24T01:16:04+00:00", "kind": "vote", "text": "relative strength setup on the 15m chart. Shadow trade only: spread is 0.62% (limit 0.35%): too thin to trade", "symbol": "DNA/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 0.14331}
 {"time": "2026-12-24T01:16:04+00:00", "kind": "vote", "text": "old liquidity sweep setup on the 15m chart. Shadow trade only: barely moves (normal swing 0.37%), so fees would eat any gain", "symbol": "DASH/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 28.793}
 {"time": "2026-12-24T01:16:04+00:00", "kind": "vote", "text": "old mean reversion setup on the 15m chart. Shadow trade only: not proven yet", "symbol": "JTO/USD", "mode": "crypto", "buys": 0, "need": 1, "held": false, "price": 0.15634}
+{"time": "2026-12-24T01:21:20+00:00", "kind": "scan", "text": "Daily decision from the 2026-12-23 close: own BTC, ETH, ZEC, SOL. Selling 8, buying 0.", "mode": "crypto"}
+{"time": "2026-12-24T01:21:20+00:00", "kind": "sell", "text": "SOLD TAO/USD ($10.16): switched from day trading to trend following (+0.16 USD)", "symbol": "TAO/USD", "mode": "crypto"}
+{"time": "2026-12-24T01:21:21+00:00", "kind": "sell", "text": "SOLD LTC/USD ($9.83): switched from day trading to trend following (-0.17 USD)", "symbol": "LTC/USD", "mode": "crypto"}
+{"time": "2026-12-24T01:21:21+00:00", "kind": "sell", "text": "SOLD MON/USD ($9.58): switched from day trading to trend following (-0.42 USD)", "symbol": "MON/USD", "mode": "crypto"}
+{"time": "2026-12-24T01:21:22+00:00", "kind": "sell", "text": "SOLD WLD/USD ($9.87): switched from day trading to trend following (-0.13 USD)", "symbol": "WLD/USD", "mode": "crypto"}
+{"time": "2026-12-24T01:21:22+00:00", "kind": "sell", "text": "SOLD CT/USD ($9.72): switched from day trading to trend following (-0.28 USD)", "symbol": "CT/USD", "mode": "crypto"}
+{"time": "2026-12-24T01:21:23+00:00", "kind": "sell", "text": "SOLD KAS/USD ($9.93): switched from day trading to trend following (-0.07 USD)", "symbol": "KAS/USD", "mode": "crypto"}
+{"time": "2026-12-24T01:21:23+00:00", "kind": "sell", "text": "SOLD FIL/USD ($10.49): switched from day trading to trend following (-0.18 USD)", "symbol": "FIL/USD", "mode": "crypto"}
+{"time": "2026-12-24T01:21:23+00:00", "kind": "sell", "text": "SOLD SKY/USD ($9.86): switched from day trading to trend following (-0.14 USD)", "symbol": "SKY/USD", "mode": "crypto"}
