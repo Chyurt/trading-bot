@@ -1685,3 +1685,6 @@
 {"time": "2026-12-24T01:50:40+00:00", "kind": "buy", "text": "BOUGHT ETH/USD ($18.18): trend: 1 of 9 models say up", "symbol": "ETH/USD", "mode": "crypto"}
 {"time": "2026-12-24T01:50:41+00:00", "kind": "buy", "text": "BOUGHT ZEC/USD ($17.01): trend: 2 of 9 models say up", "symbol": "ZEC/USD", "mode": "crypto"}
 {"time": "2026-12-24T01:50:42+00:00", "kind": "buy", "text": "BOUGHT SOL/USD ($34.74): trend: 2 of 9 models say up", "symbol": "SOL/USD", "mode": "crypto"}
+{"time": "2026-12-25T00:04:17+00:00", "kind": "scan", "text": "Daily decision from the 2026-12-24 close: own BTC, ETH, XRP, ZEC, SOL. Selling 0, buying 2.", "mode": "crypto"}
+{"time": "2026-12-25T00:04:17+00:00", "kind": "scan", "text": "ORDER: buy ETH/USD for $17.94 at 1,557.76. Waits up to an hour for the lower fee, then buys at once.", "symbol": "ETH/USD", "mode": "crypto"}
+{"time": "2026-12-25T00:04:17+00:00", "kind": "scan", "text": "ORDER: buy XRP/USD for $37.18 at 0.81034. Waits up to an hour for the lower fee, then buys at once.", "symbol": "XRP/USD", "mode": "crypto"}
