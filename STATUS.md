@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-25T23:52:06+00:00 UTC
+- **Updated:** 2026-12-26T00:02:32+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -10,15 +10,15 @@
 
 | Mode | Put in | Value now | Profit/loss | Bot % | Just holding % |
 |---|---|---|---|---|---|
-| crypto | $1000.00 | $992.20 | -7.80 | -0.8% | +6.7% (BTC/USD) |
+| crypto | $1000.00 | $991.89 | -8.11 | -0.8% | +6.6% (BTC/USD) |
 
 ## Open positions
 
-- **BTC/USD** (crypto): 0.000799844 bought at 47270.33, stop 4.658e+04, no fixed target
-- **ETH/USD** (crypto): 0.0233145 bought at 1549.02, stop 1461, no fixed target
-- **ZEC/USD** (crypto): 0.0240433 bought at 707.60, stop 708.3, no fixed target
-- **SOL/USD** (crypto): 0.586091 bought at 59.27, stop 57.66, no fixed target
-- **XRP/USD** (crypto): 45.6974 bought at 0.81, stop 0.7715, no fixed target
+- **BTC/USD** (crypto): 0.000799844 bought at 47270.33, stop 4.692e+04, no fixed target
+- **ETH/USD** (crypto): 0.0233145 bought at 1549.02, stop 1473, no fixed target
+- **ZEC/USD** (crypto): 0.0240433 bought at 707.60, stop 709.7, no fixed target
+- **SOL/USD** (crypto): 0.586091 bought at 59.27, stop 57.72, no fixed target
+- **XRP/USD** (crypto): 45.6974 bought at 0.81, stop 0.7755, no fixed target
 
 ## Latest notes
 
