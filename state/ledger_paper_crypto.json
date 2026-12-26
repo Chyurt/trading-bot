@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 1000.0,
-  "cash": 822.2695781615165,
+  "cash": 786.2544516799252,
   "positions": {
     "BTC/USD": {
       "qty": 0.0007998444445415773,
@@ -18,16 +18,16 @@
       "why": "trend: 2 of 9 models say up"
     },
     "ETH/USD": {
-      "qty": 0.023314535413949452,
-      "entry_price": 1549.0208601506129,
+      "qty": 0.034286846774672655,
+      "entry_price": 1563.4407632070092,
       "stop": 1473.355,
       "take_profit": null,
       "opened": "2026-12-24T01:50:40+00:00",
       "trend": true,
       "strategy": "trend",
-      "ref": 1542.8494623014074,
+      "ref": 1557.21191554483,
       "high": 1622.26,
-      "why": "trend: 2 of 9 models say up"
+      "why": "trend: 3 of 9 models say up"
     },
     "ZEC/USD": {
       "qty": 0.024043308644888187,
@@ -54,44 +54,34 @@
       "why": "trend: 2 of 9 models say up"
     },
     "XRP/USD": {
-      "qty": 45.6973930853618,
-      "entry_price": 0.8135813599999999,
+      "qty": 68.25089886125494,
+      "entry_price": 0.81614927330471,
       "stop": 0.7755099999999999,
       "take_profit": null,
       "opened": "2026-12-25T00:08:53+00:00",
       "trend": true,
       "strategy": "trend",
-      "ref": 0.81034,
+      "ref": 0.8128976825744123,
       "high": 0.83144,
-      "why": "trend: 2 of 9 models say up"
+      "why": "trend: 3 of 9 models say up"
     }
   },
   "day": "2026-12-26",
   "day_start_equity": 991.8892726670274,
-  "trades_today": 0,
-  "last_agent_run": "2026-12-26T00:02:01+00:00",
-  "last_equity": 991.8892726670274,
+  "trades_today": 2,
+  "last_agent_run": "2026-12-26T00:07:01+00:00",
+  "last_equity": 991.7098916751296,
   "last_prices": {
-    "ETH/USD": 1588.0,
-    "XRP/USD": 0.81774,
-    "BTC/USD": 49848.0,
-    "SOL/USD": 61.27,
-    "ZEC/USD": 808.84,
-    "XMR/USD": 410.73,
-    "HYPE/USD": 69.86,
-    "SUI/USD": 0.5873,
-    "ALGO/USD": 0.1089,
-    "LTC/USD": 42.24,
-    "TAO/USD": 173.5351,
-    "NEAR/USD": 2.2529,
-    "LINK/USD": 7.94206,
-    "XLM/USD": 0.118594,
-    "ADA/USD": 0.130529
+    "ETH/USD": 1586.66,
+    "XRP/USD": 0.81782,
+    "BTC/USD": 49829.3,
+    "ZEC/USD": 810.58,
+    "SOL/USD": 61.24
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 49848.0
+    "last": 49829.3
   },
   "last_note": "Trend following: holding 5 coins. Next decision after 00:00 UTC.",
   "loss_alert_day": "2026-12-22",
@@ -170,26 +160,9 @@
     "f|ICP/USD": "2026-12-21T03:26:54+00:00"
   },
   "peak_equity": 89.2018705779019,
-  "last_trade_ts": 1798157327.391147,
+  "last_trade_ts": 1798243621.790274,
   "idle_alert_day": "2026-12-23",
-  "orders": {
-    "ETH/USD": {
-      "trend": true,
-      "limit": 1587.73,
-      "usd": 17.490752188428097,
-      "t": 1798243321.785513,
-      "exp": 1798246921.785513,
-      "txid": null
-    },
-    "XRP/USD": {
-      "trend": true,
-      "limit": 0.81808,
-      "usd": 18.524374293163227,
-      "t": 1798243321.785513,
-      "exp": 1798246921.785513,
-      "txid": null
-    }
-  },
+  "orders": {},
   "risk_epoch": "2.0",
   "epoch_start": "2026-12-23T02:07:08+00:00",
   "epoch_equity": 89.10034112999011,
@@ -343,6 +316,12 @@
       "maker": 0.21959,
       "taker": 0.0,
       "maker_usd": 54.9,
+      "taker_usd": 0.0
+    },
+    "2026-12-26": {
+      "maker": 0.14348,
+      "taker": 0.0,
+      "maker_usd": 35.87,
       "taker_usd": 0.0
     }
   },

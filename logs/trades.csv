@@ -98,3 +98,5 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-24T01:50:42+00:00,paper,crypto,SOL/USD,buy,0.5860909157939515,59.03,34.74,,trend: 2 of 9 models say up (waiting order)
 2026-12-25T00:08:51+00:00,paper,crypto,ETH/USD,buy,0.011470165423664191,1557.76,17.94,,trend: 2 of 9 models say up (waiting order)
 2026-12-25T00:08:53+00:00,paper,crypto,XRP/USD,buy,45.6973930853618,0.81034,37.18,,trend: 2 of 9 models say up (waiting order)
+2026-12-26T00:07:07+00:00,paper,crypto,ETH/USD,buy,0.010972311360723203,1587.73,17.49,,trend: 3 of 9 models say up (waiting order)
+2026-12-26T00:07:08+00:00,paper,crypto,XRP/USD,buy,22.553505775893136,0.81808,18.52,,trend: 3 of 9 models say up (waiting order)
