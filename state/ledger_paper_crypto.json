@@ -69,19 +69,19 @@
   "day": "2026-12-27",
   "day_start_equity": 989.0255518177909,
   "trades_today": 0,
-  "last_agent_run": "2026-12-27T03:21:43+00:00",
-  "last_equity": 988.5654897099773,
+  "last_agent_run": "2026-12-27T03:31:43+00:00",
+  "last_equity": 988.5648368223419,
   "last_prices": {
-    "SOL/USD": 59.7,
-    "ZEC/USD": 803.59,
-    "ETH/USD": 1577.11,
-    "XRP/USD": 0.80054,
-    "BTC/USD": 49241.3
+    "ZEC/USD": 803.3,
+    "BTC/USD": 49218.7,
+    "SOL/USD": 59.71,
+    "XRP/USD": 0.80093,
+    "ETH/USD": 1576.96
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 49241.3
+    "last": 49218.7
   },
   "last_note": "Trend following: holding 5 coins. Next decision after 00:00 UTC.",
   "loss_alert_day": "2026-12-22",
