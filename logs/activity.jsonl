@@ -1704,3 +1704,4 @@
 {"time": "2026-12-29T00:00:36+00:00", "kind": "sell", "text": "SOLD ETH/USD ($17.64): smaller position: weaker trend or wilder price (2 of 9 models say up) (-0.03 USD)", "symbol": "ETH/USD", "mode": "crypto"}
 {"time": "2026-12-29T00:00:37+00:00", "kind": "sell", "text": "SOLD XRP/USD ($35.97): no longer trending (0 of 9 models say up) (-2.38 USD)", "symbol": "XRP/USD", "mode": "crypto"}
 {"time": "2026-12-29T00:00:38+00:00", "kind": "scan", "text": "ORDER: buy ZEC/USD for $5.64 at 816.75. Waits up to an hour for the lower fee, then buys at once.", "symbol": "ZEC/USD", "mode": "crypto"}
+{"time": "2026-12-29T00:10:09+00:00", "kind": "buy", "text": "BOUGHT ZEC/USD ($5.64): trend: 3 of 9 models say up", "symbol": "ZEC/USD", "mode": "crypto"}

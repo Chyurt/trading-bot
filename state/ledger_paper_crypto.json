@@ -3,7 +3,7 @@
   "trading": "paper",
   "created": "2026-12-20T17:34:32+00:00",
   "deposits": 1000.0,
-  "cash": 894.3459639736209,
+  "cash": 888.7029698014741,
   "positions": {
     "BTC/USD": {
       "qty": 0.00037975230847959416,
@@ -30,16 +30,16 @@
       "why": "trend: 3 of 9 models say up"
     },
     "ZEC/USD": {
-      "qty": 0.024043308644888187,
-      "entry_price": 707.59912,
+      "qty": 0.030924866188386406,
+      "entry_price": 732.61491490839,
       "stop": 713.095,
       "take_profit": null,
       "opened": "2026-12-24T01:50:41+00:00",
       "trend": true,
       "strategy": "trend",
-      "ref": 704.78,
+      "ref": 729.6961303868426,
       "high": 830.84,
-      "why": "trend: 2 of 9 models say up"
+      "why": "trend: 3 of 9 models say up"
     },
     "SOL/USD": {
       "qty": 0.2921332778703744,
@@ -56,30 +56,19 @@
   },
   "day": "2026-12-29",
   "day_start_equity": 986.9127898036267,
-  "trades_today": 0,
-  "last_agent_run": "2026-12-29T00:00:05+00:00",
-  "last_equity": 986.2812790578855,
+  "trades_today": 1,
+  "last_agent_run": "2026-12-29T00:10:05+00:00",
+  "last_equity": 985.9801083167534,
   "last_prices": {
-    "SOL/USD": 60.04,
-    "XRP/USD": 0.77225,
-    "ETH/USD": 1573.36,
-    "BTC/USD": 48988.0,
-    "ZEC/USD": 816.52,
-    "VVV/USD": 36.716,
-    "DOGE/USD": 0.0474733,
-    "LTC/USD": 39.82,
-    "HYPE/USD": 68.91,
-    "TAO/USD": 177.2165,
-    "XMR/USD": 393.21,
-    "NEAR/USD": 2.2052,
-    "SUI/USD": 0.5561,
-    "PUMP/USD": 0.003494,
-    "BNB/USD": 462.37
+    "ZEC/USD": 814.34,
+    "SOL/USD": 59.83,
+    "BTC/USD": 48879.4,
+    "ETH/USD": 1568.7
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 48988.0
+    "last": 48879.4
   },
   "last_note": "Trend following: holding 4 coins. Next decision after 00:00 UTC.",
   "loss_alert_day": "2026-12-22",
@@ -158,18 +147,9 @@
     "f|ICP/USD": "2026-12-21T03:26:54+00:00"
   },
   "peak_equity": 89.2018705779019,
-  "last_trade_ts": 1798502405.282442,
+  "last_trade_ts": 1798503005.256806,
   "idle_alert_day": "2026-12-23",
-  "orders": {
-    "ZEC/USD": {
-      "trend": true,
-      "limit": 816.75,
-      "usd": 5.6429941721467785,
-      "t": 1798502405.282442,
-      "exp": 1798506005.282442,
-      "txid": null
-    }
-  },
+  "orders": {},
   "risk_epoch": "2.0",
   "epoch_start": "2026-12-23T02:07:08+00:00",
   "epoch_equity": 89.10034112999011,
@@ -379,9 +359,9 @@
       "taker_usd": 16.76
     },
     "2026-12-29": {
-      "maker": 0.0,
+      "maker": 0.02248,
       "taker": 0.59722,
-      "maker_usd": 0.0,
+      "maker_usd": 5.62,
       "taker_usd": 74.65
     }
   },
