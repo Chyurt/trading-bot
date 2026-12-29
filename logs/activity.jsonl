@@ -1699,3 +1699,8 @@
 {"time": "2026-12-27T00:02:14+00:00", "kind": "sell", "text": "SOLD SOL/USD ($17.45): smaller position: weaker trend or wilder price (1 of 9 models say up) (+0.03 USD)", "symbol": "SOL/USD", "mode": "crypto"}
 {"time": "2026-12-28T00:01:07+00:00", "kind": "scan", "text": "Daily decision from the 2026-12-27 close: own BTC, ETH, SOL, ZEC, XRP. Selling 1, buying 0.", "mode": "crypto"}
 {"time": "2026-12-28T00:01:07+00:00", "kind": "sell", "text": "SOLD XRP/USD ($16.62): smaller position: weaker trend or wilder price (2 of 9 models say up) (-0.73 USD)", "symbol": "XRP/USD", "mode": "crypto"}
+{"time": "2026-12-29T00:00:36+00:00", "kind": "scan", "text": "Daily decision from the 2026-12-28 close: own BTC, ETH, SOL, ZEC. Selling 3, buying 1.", "mode": "crypto"}
+{"time": "2026-12-29T00:00:36+00:00", "kind": "sell", "text": "SOLD BTC/USD ($20.40): smaller position: weaker trend or wilder price (1 of 9 models say up) (+0.55 USD)", "symbol": "BTC/USD", "mode": "crypto"}
+{"time": "2026-12-29T00:00:36+00:00", "kind": "sell", "text": "SOLD ETH/USD ($17.64): smaller position: weaker trend or wilder price (2 of 9 models say up) (-0.03 USD)", "symbol": "ETH/USD", "mode": "crypto"}
+{"time": "2026-12-29T00:00:37+00:00", "kind": "sell", "text": "SOLD XRP/USD ($35.97): no longer trending (0 of 9 models say up) (-2.38 USD)", "symbol": "XRP/USD", "mode": "crypto"}
+{"time": "2026-12-29T00:00:38+00:00", "kind": "scan", "text": "ORDER: buy ZEC/USD for $5.64 at 816.75. Waits up to an hour for the lower fee, then buys at once.", "symbol": "ZEC/USD", "mode": "crypto"}
