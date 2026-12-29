@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-29T05:15:49+00:00 UTC
+- **Updated:** 2026-12-29T05:25:49+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -10,7 +10,7 @@
 
 | Mode | Put in | Value now | Profit/loss | Bot % | Just holding % |
 |---|---|---|---|---|---|
-| crypto | $1000.00 | $986.87 | -13.13 | -1.3% | +5.1% (BTC/USD) |
+| crypto | $1000.00 | $986.81 | -13.19 | -1.3% | +5.0% (BTC/USD) |
 
 ## Open positions
 
