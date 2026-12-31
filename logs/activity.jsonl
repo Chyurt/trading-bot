@@ -1708,3 +1708,7 @@
 {"time": "2026-12-30T00:03:35+00:00", "kind": "scan", "text": "Daily decision from the 2026-12-29 close: own BTC, ZEC, ETH. Selling 2, buying 0.", "mode": "crypto"}
 {"time": "2026-12-30T00:03:35+00:00", "kind": "sell", "text": "SOLD ETH/USD ($17.15): smaller position: weaker trend or wilder price (1 of 9 models say up) (-0.43 USD)", "symbol": "ETH/USD", "mode": "crypto"}
 {"time": "2026-12-30T00:03:36+00:00", "kind": "sell", "text": "SOLD SOL/USD ($17.20): no longer trending (0 of 9 models say up) (-0.12 USD)", "symbol": "SOL/USD", "mode": "crypto"}
+{"time": "2026-12-31T00:03:31+00:00", "kind": "scan", "text": "Daily decision from the 2026-12-30 close: own BTC, ZEC, ETH, SOL. Selling 0, buying 3.", "mode": "crypto"}
+{"time": "2026-12-31T00:03:31+00:00", "kind": "scan", "text": "ORDER: buy BTC/USD for $36.47 at 49,999.4. Waits up to an hour for the lower fee, then buys at once.", "symbol": "BTC/USD", "mode": "crypto"}
+{"time": "2026-12-31T00:03:31+00:00", "kind": "scan", "text": "ORDER: buy ETH/USD for $35.14 at 1,596.8. Waits up to an hour for the lower fee, then buys at once.", "symbol": "ETH/USD", "mode": "crypto"}
+{"time": "2026-12-31T00:03:31+00:00", "kind": "scan", "text": "ORDER: buy SOL/USD for $17.51 at 60.43. Waits up to an hour for the lower fee, then buys at once.", "symbol": "SOL/USD", "mode": "crypto"}
