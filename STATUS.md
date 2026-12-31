@@ -1,6 +1,6 @@
 # Trading bot status
 
-- **Updated:** 2026-12-31T18:05:54+00:00 UTC
+- **Updated:** 2026-12-31T18:11:24+00:00 UTC
 - **Trading:** PAPER (practice money, with simulated fees and slippage)
 - **Mode:** crypto
 - **State:** running
@@ -10,31 +10,28 @@
 
 | Mode | Put in | Value now | Profit/loss | Bot % | Just holding % |
 |---|---|---|---|---|---|
-| crypto | $1000.00 | $989.94 | -10.06 | -1.0% | +4.9% (BTC/USD) |
+| crypto | $1000.00 | $988.66 | -11.34 | -1.1% | +5.0% (BTC/USD) |
 
 ## Open positions
 
-- **BTC/USD** (crypto): 0.00110626 bought at 49193.92, stop 4.696e+04, no fixed target
-- **ETH/USD** (crypto): 0.0336523 bought at 1589.33, stop 1477, no fixed target
-- **ZEC/USD** (crypto): 0.0309249 bought at 732.61, stop 791.1, no fixed target
-- **SOL/USD** (crypto): 0.288595 bought at 60.67, stop 59.83, no fixed target
+None right now.
 
 ## Latest notes
 
-- crypto: Trend following: holding 4 coins. Next decision after 00:00 UTC.
+- crypto: Trend following: in cash, waiting for Bitcoin to close above 67,691. Next decision after 00:00 UTC.
 
 ## Recent trades
 
 | Time | Mode | Symbol | Side | USD | P/L | Why |
 |---|---|---|---|---|---|---|
+| 2026-12-31T18:11 | crypto | SOL/USD | sell | 16.97 | -0.54 | Bitcoin is under its 100-day average: moving to cash |
+| 2026-12-31T18:11 | crypto | ZEC/USD | sell | 31.18 | 8.53 | Bitcoin is under its 100-day average: moving to cash |
+| 2026-12-31T18:11 | crypto | ETH/USD | sell | 52.72 | -0.77 | Bitcoin is under its 100-day average: moving to cash |
+| 2026-12-31T18:11 | crypto | BTC/USD | sell | 53.85 | -0.58 | Bitcoin is under its 100-day average: moving to cash |
 | 2026-12-31T00:08 | crypto | SOL/USD | buy | 17.51 |  | trend: 1 of 9 models say up (waiting order) |
 | 2026-12-31T00:08 | crypto | ETH/USD | buy | 35.14 |  | trend: 3 of 9 models say up (waiting order) |
 | 2026-12-31T00:08 | crypto | BTC/USD | buy | 36.47 |  | trend: 3 of 9 models say up (waiting order) |
 | 2026-12-30T00:03 | crypto | SOL/USD | sell | 17.2 | -0.12 | no longer trending (0 of 9 models say up) |
-| 2026-12-30T00:03 | crypto | ETH/USD | sell | 17.15 | -0.43 | smaller position: weaker trend or wilder price (1 of 9 model |
-| 2026-12-29T00:10 | crypto | ZEC/USD | buy | 5.64 |  | trend: 3 of 9 models say up (waiting order) |
-| 2026-12-29T00:00 | crypto | XRP/USD | sell | 35.97 | -2.38 | no longer trending (0 of 9 models say up) |
-| 2026-12-29T00:00 | crypto | ETH/USD | sell | 17.64 | -0.03 | smaller position: weaker trend or wilder price (2 of 9 model |
 
 Full history: `logs/trades.csv` (trades) and `logs/decisions.jsonl` (every agent vote and reason).
 Help: see `QUICK_REFERENCE.md`.

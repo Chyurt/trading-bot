@@ -111,3 +111,7 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-31T00:08:06+00:00,paper,crypto,BTC/USD,buy,0.0007265103927867943,49999.4,36.47,,trend: 3 of 9 models say up (waiting order)
 2026-12-31T00:08:07+00:00,paper,crypto,ETH/USD,buy,0.02191629068298151,1596.8,35.14,,trend: 3 of 9 models say up (waiting order)
 2026-12-31T00:08:08+00:00,paper,crypto,SOL/USD,buy,0.2885948489353108,60.43,17.51,,trend: 1 of 9 models say up (waiting order)
+2026-12-31T18:11:21+00:00,paper,crypto,BTC/USD,sell,0.0011062627012663885,49090.8,53.85,-0.58,Bitcoin is under its 100-day average: moving to cash
+2026-12-31T18:11:22+00:00,paper,crypto,ETH/USD,sell,0.03365234815914812,1580.0,52.72,-0.77,Bitcoin is under its 100-day average: moving to cash
+2026-12-31T18:11:23+00:00,paper,crypto,ZEC/USD,sell,0.030924866188386406,1016.96,31.18,8.53,Bitcoin is under its 100-day average: moving to cash
+2026-12-31T18:11:23+00:00,paper,crypto,SOL/USD,sell,0.2885948489353108,59.31,16.97,-0.54,Bitcoin is under its 100-day average: moving to cash
