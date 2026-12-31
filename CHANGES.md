@@ -18,6 +18,13 @@ Backup of the previous version: branch `backup-2026-12-23`.
 
 # Changes, 22 December 2026 (engine 2.0)
 
+## Trend following, version 2 (2026-12-31)
+
+- Buys only while Bitcoin closes above its 100-day average. In tests, buying while it was below lost money in every period.
+- New stops, checked about every 2 minutes: sell 10% under cost, and once a coin has been up 10% it is sold before it can turn into a loss.
+- Uses the 20, 30, 60 and 90-day trends. The 5 and 10-day ones traded too often for Kraken's fees; the 150 to 360-day ones added little.
+- History test, 2018-08 to 2026-11, Kraken fees: +19% a year with a worst drop of 22% (before: +13% and 35%). Taking profit early was tested and mostly made it worse.
+
 ## Trend following replaces day trading (2026-12-23)
 
 - The main strategy is now daily trend following on the 5 most traded coins, after Zarattini, Pagani & Barbon (2025), "Catching Crypto Trends". Files: `bot/trend.py` (rules and history test), `bot/trend_run.py` (trading).

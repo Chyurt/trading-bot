@@ -1,5 +1,6 @@
 """Live side of the trend strategy (rules in trend.py). Once a day, after the daily candle closes at 00:00 UTC, it works out how much of each coin
-to own and trades the difference. In between it only looks after waiting orders and updates the dashboard."""
+to own and trades the difference. In between, every couple of minutes, it checks the
+loss limit and the profit protection of each holding, looks after waiting orders and updates the dashboard."""
 import json
 import os
 import time
@@ -46,10 +47,11 @@ def _daily(market, s, mode, want_day):
     return df[df.index.date <= want_day]
 
 
-def decide(market, mode, held, tc, equity, day, allowed=None):
-    """What to own, from closed daily candles only."""
+def decide(market, mode, held, tc, equity, day, allowed=None, blocked=None):
+    """What to own, from closed daily candles only. Returns (coins, problems, Bitcoin's trend). blocked: coins sold by a stop, {coin: price}."""
+    blocked = {} if blocked is None else blocked
     names = [s for s, _ in market.universe(30, tc["min_volume_usd"] / 5, allowed=allowed) if s.split("/")[0] not in SKIP][:max(15, 2 * int(tc["coins"]))]
-    names += [s for s in held if s not in names]
+    names += [s for s in ["BTC/USD", *held, *blocked] if s not in names]
     rows, errs = {}, []
     for s in names:
         try:
@@ -58,6 +60,10 @@ def decide(market, mode, held, tc, equity, day, allowed=None):
             m = T.models(c)
             v = T.volatility(c).iloc[-1]
             rows[s] = {"sym": s, "close": float(c.iloc[-1]), "models": m, "share": sum(x["in"] for x in m) / len(m), "vol": None if v != v else float(v), "traded": float((c * df["volume"]).tail(30).median())}
+            if s == "BTC/USD":
+                btc = {"close": float(c.iloc[-1]), "average": float(c.tail(T.BTC_DAYS).mean())}
+            if s in blocked and T.may_return(rows[s]["share"], float(c.iloc[-1]), float(c.tail(20).max()), blocked[s]):
+                blocked.pop(s)
         except Exception as e:
             errs.append(f"{s}: {e}"[:120])
             if s in held or s in ("BTC/USD", "ETH/USD"):
@@ -66,11 +72,12 @@ def decide(market, mode, held, tc, equity, day, allowed=None):
         raise RuntimeError("daily prices missing for several coins, will try again: " + errs[0])
     q = pd.DataFrame(rows).T
     liquid = pd.to_numeric(q["traded"])
-    w = T.targets(q["share"].astype(float), pd.to_numeric(q["vol"]), liquid[liquid >= tc["min_volume_usd"]], int(tc["coins"]), tc["vol_target"])
+    btc["up"] = btc["close"] > btc["average"]
+    w = {} if not btc["up"] else T.targets(q["share"].astype(float), pd.to_numeric(q["vol"]), liquid[liquid >= tc["min_volume_usd"]], int(tc["coins"]), tc["vol_target"])
     pick = set(liquid[liquid >= tc["min_volume_usd"]].sort_values(ascending=False).index[:int(tc["coins"])])
     for s, r in rows.items():
-        r["picked"], r["want"] = s in pick, round(w.get(s, 0.0), 5)
-    return rows, errs
+        r["picked"], r["want"] = s in pick, round(0.0 if s in blocked else w.get(s, 0.0), 5)
+    return rows, errs, btc
 
 
 def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, live, t, allow_new=True):
@@ -86,15 +93,16 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, live, t, 
             broker.cancel(orders[s]["txid"])
         orders.pop(s)
     day = t.date() - timedelta(days=1)
-    key = f"{day}|{tc['coins']}|{tc['vol_target']}|{led.d['deposits']}"
-    note, errs = "", []
+    key = f"v{T.VERSION}|{day}|{tc['coins']}|{tc['vol_target']}|{led.d['deposits']}"
+    errs = []
+    _protect(led, broker, market, mode, trading, live, mcfg, now_ts, st, prices)
     block = "" if allow_new else "paused"
     if live and not block:
         block = _live_block(st, equity, t)
     if st.get("key") != key or (st.get("skipped") and not block):
         try:
             allowed = broker.tradable_symbols() if hasattr(broker, "tradable_symbols") else None
-            rows, errs = decide(market, mode, list(led.d["positions"]), tc, equity, day, allowed)
+            rows, errs, st["btc"] = decide(market, mode, list(led.d["positions"]), tc, equity, day, allowed, st.setdefault("blocked", {}))
         except Exception as e:
             led.d["last_note"] = f"Waiting for daily prices: {str(e)[:140]}"
             log_activity("error", led.d["last_note"], mode=mode)
@@ -131,7 +139,7 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, live, t, 
                 pos.update(trend=True, take_profit=None, maker_tp=None, max_hold_hours=None, trail_pct=None, strategy="trend")
         st["sell"], st["buy"] = sells, [] if block else buys
         up = [s.split("/")[0] for s, r in rows.items() if r["want"] and r.get("action") != "too small"]
-        log_activity("scan", f"Daily decision from the {day} close: " + (f"own {', '.join(up)}. " if up else "the big coins' trends are too weak to buy, so stay in cash. ") + (f"Selling {len(sells)}, buying {len(buys)}." if sells or buys else "Nothing to change."), mode=mode)
+        log_activity("scan", f"Daily decision from the {day} close: " + ("Bitcoin is under its 100-day average, so stay in cash. " if not st["btc"]["up"] else f"own {', '.join(up)}. " if up else "the big coins' trends are too weak to buy, so stay in cash. ") + (f"Selling {len(sells)}, buying {len(buys)}." if sells or buys else "Nothing to change."), mode=mode)
         led.save()
     for s, f in list((st.get("sell") or {}).items()):
         if s not in led.d["positions"]:
@@ -153,20 +161,38 @@ def run(mode, cfg, trading, market, broker, led, mcfg, prices, equity, live, t, 
                 _place(s, u * k, orders, led, broker, market, mode, trading, live, mcfg, now_ts, st)
         st["buy"] = []
         led.save()
-    for s, p in led.d["positions"].items():                                  # the price below which the last model lets go
-        r = (st.get("coins") or {}).get(s)
-        lv = [m["sell_below"] for m in (r or {}).get("models", []) if m["in"]]
-        if p.get("trend") and lv:
-            p["stop"] = min(lv)
+    for p in led.d["positions"].values():
+        if p.get("trend"):
+            p["stop"] = T.stop_level(p["entry_price"], p.get("high") or 0)
     for s in led.d["positions"]:
         prices[s] = prices.get(s) or market.price(s, mode)
     eq = led.equity(prices)
     led.d["last_equity"], led.d["last_prices"] = eq, {s: prices[s] for s in prices}
     n = len(led.d["positions"])
-    led.d["last_note"] = (f"Trend following: holding {n} coin{'s' if n != 1 else ''}. " if n else "Trend following: in cash, the big coins' trends are too weak to buy. ") + f"Next decision after 00:00 UTC." + (f" Not buying: {block}." if block else "")
+    led.d["last_note"] = (f"Trend following: holding {n} coin{'s' if n != 1 else ''}. " if n else "Trend following: in cash, " + ("the big coins' trends are too weak to buy. " if (st.get("btc") or {}).get("up", True) else f"waiting for Bitcoin to close above {st['btc']['average']:,.0f}. ")) + f"Next decision after 00:00 UTC." + (f" Not buying: {block}." if block else "")
     led.save()
     _snapshot(led, st, prices, market, eq, mcfg, tc, t, block, errs)
     return led
+
+
+def _protect(led, broker, market, mode, trading, live, mcfg, now_ts, st, prices):
+    """The loss limit and the profit protection, checked at every look at the price."""
+    for s, p in list(led.d["positions"].items()):
+        if not p.get("trend"):
+            continue
+        px = prices.get(s) or market.price(s, mode)
+        lv = T.stop_level(p["entry_price"], p.get("high") or 0)
+        if px > lv:
+            p["high"] = max(p.get("high") or 0, px)
+            continue
+        why = "protected profit: it was up 10% or more and fell back" if lv > p["entry_price"] else f"loss limit: {T.LOSS:g}% under cost"
+        o = led.d["orders"].get(s)
+        if o:                                                                # pull the waiting order, but book what it already bought
+            _manage(s, o, led.d["orders"], led, broker, market, mode, trading, live, mcfg, now_ts, st, True)
+        st["buy"] = [b for b in st.get("buy") or [] if b[0] != s]
+        if _sell(s, 1.0, led, broker, market, mode, trading, live, mcfg, now_ts, {}, why):
+            st.setdefault("blocked", {})[s] = px
+            led.save()
 
 
 def _live_block(st, equity, t):
@@ -187,7 +213,7 @@ def _why(r):
     return f"trend: {n} of {len(T.LOOKBACKS)} models say up"
 
 
-def _sell(s, f, led, broker, market, mode, trading, live, mcfg, now_ts, r):
+def _sell(s, f, led, broker, market, mode, trading, live, mcfg, now_ts, r, why=None):
     pos = led.d["positions"][s]
     qty = pos["qty"] * f
     try:
@@ -211,7 +237,15 @@ def _sell(s, f, led, broker, market, mode, trading, live, mcfg, now_ts, r):
         pnl = led.reduce(s, done, net)
     _fee(led, now_ts, done * px * fee, "taker", done * px)
     was_day = not pos.get("trend")
-    why = "switched from day trading to trend following" if was_day else ("no longer trending" if f >= 1 else "smaller position: weaker trend or wilder price") + f" ({_why(r)[7:]})"
+    btc = led.d["trend"].get("btc") or {}
+    if why:
+        pass
+    elif was_day:
+        why = "switched from day trading to trend following"
+    elif not btc.get("up", True):
+        why = "Bitcoin is under its 100-day average: moving to cash"
+    else:
+        why = ("no longer trending" if f >= 1 else "smaller position: weaker trend or wilder price") + f" ({_why(r)[7:]})"
     led.d.setdefault("exits", []).append({"t": now_ts, "sym": s, "strategy": pos.get("strategy"), "pnl": round(pnl, 4), "why": why[:40]})
     led.d["exits"] = led.d["exits"][-60:]
     led.d["last_trade_ts"] = now_ts
@@ -303,10 +337,10 @@ def _snapshot(led, st, prices, market, equity, mcfg, tc, t, block, errs):
         buy = [m["buy_above"] for m in r["models"] if m["buy_above"]]
         sell = [m["sell_below"] for m in r["models"] if m["in"]]
         rows.append({"sym": s, "price": px, "close": r["close"], "up": sum(m["in"] for m in r["models"]), "of": len(r["models"]), "models": [[m["days"], int(m["in"])] for m in r["models"]], "picked": r["picked"], "vol": r["vol"], "want": round(r["want"] * equity, 2), "action": r.get("action"),
-                     "have": round(p["qty"] * px, 2) if p else 0, "net_pct": round((px * (1 - (S.fees(mcfg)[1] + S.DEFAULT_SLIP_PCT) / 100) / p["entry_price"] - 1) * 100, 2) if p else None, "next_buy": min(buy) if buy else None, "first_sell": max(sell) if sell else None, "last_sell": min(sell) if sell else None})
+                     "have": round(p["qty"] * px, 2) if p else 0, "net_pct": round((px * (1 - (S.fees(mcfg)[1] + S.DEFAULT_SLIP_PCT) / 100) / p["entry_price"] - 1) * 100, 2) if p else None, "stop": T.stop_level(p["entry_price"], p.get("high") or 0) if p else None, "cost": p["entry_price"] if p else None, "protected": bool(p) and (p.get("high") or 0) >= p["entry_price"] * (1 + T.PROTECT / 100), "blocked": (st.get("blocked") or {}).get(s), "next_buy": min(buy) if buy else None, "first_sell": max(sell) if sell else None, "last_sell": min(sell) if sell else None})
     rows.sort(key=lambda r: (not r["have"], not r["picked"], -r["up"]))
     nxt = datetime(t.year, t.month, t.day, tzinfo=timezone.utc) + timedelta(days=1)
-    out = {"v": 1, "time": iso(t), "day": st.get("day"), "decided": st.get("decided"), "next": iso(nxt), "since": st["since"], "start_equity": st["start_equity"], "peak": round(st["peak"], 2), "equity": round(equity, 2), "cash": round(led.d["cash"], 2), "block": block, "errors": errs, "coins": rows, "settings": tc,
+    out = {"v": 1, "time": iso(t), "day": st.get("day"), "decided": st.get("decided"), "next": iso(nxt), "since": st["since"], "start_equity": st["start_equity"], "peak": round(st["peak"], 2), "equity": round(equity, 2), "cash": round(led.d["cash"], 2), "block": block, "errors": errs, "btc": st.get("btc"), "rules": {"loss": T.LOSS, "protect": T.PROTECT, "btc_days": T.BTC_DAYS}, "coins": rows, "settings": tc,
            "orders": [{"sym": s, "usd": round(o["usd"], 2), "limit": o["limit"], "until": iso(datetime.fromtimestamp(o["exp"], timezone.utc))} for s, o in (led.d.get("orders") or {}).items()], "money": _money(led, mcfg, time.time(), {})}
     tmp = OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(out))
