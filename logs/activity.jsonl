@@ -1712,3 +1712,6 @@
 {"time": "2026-12-31T00:03:31+00:00", "kind": "scan", "text": "ORDER: buy BTC/USD for $36.47 at 49,999.4. Waits up to an hour for the lower fee, then buys at once.", "symbol": "BTC/USD", "mode": "crypto"}
 {"time": "2026-12-31T00:03:31+00:00", "kind": "scan", "text": "ORDER: buy ETH/USD for $35.14 at 1,596.8. Waits up to an hour for the lower fee, then buys at once.", "symbol": "ETH/USD", "mode": "crypto"}
 {"time": "2026-12-31T00:03:31+00:00", "kind": "scan", "text": "ORDER: buy SOL/USD for $17.51 at 60.43. Waits up to an hour for the lower fee, then buys at once.", "symbol": "SOL/USD", "mode": "crypto"}
+{"time": "2026-12-31T00:08:06+00:00", "kind": "buy", "text": "BOUGHT BTC/USD ($36.47): trend: 3 of 9 models say up", "symbol": "BTC/USD", "mode": "crypto"}
+{"time": "2026-12-31T00:08:07+00:00", "kind": "buy", "text": "BOUGHT ETH/USD ($35.14): trend: 3 of 9 models say up", "symbol": "ETH/USD", "mode": "crypto"}
+{"time": "2026-12-31T00:08:08+00:00", "kind": "buy", "text": "BOUGHT SOL/USD ($17.51): trend: 1 of 9 models say up", "symbol": "SOL/USD", "mode": "crypto"}

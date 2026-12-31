@@ -108,3 +108,6 @@ time,trading,mode,symbol,side,qty,price,usd,pnl_usd,reason
 2026-12-29T00:10:09+00:00,paper,crypto,ZEC/USD,buy,0.006881557543498218,816.75,5.64,,trend: 3 of 9 models say up (waiting order)
 2026-12-30T00:03:35+00:00,paper,crypto,ETH/USD,sell,0.011246911849610632,1538.23,17.15,-0.43,smaller position: weaker trend or wilder price (1 of 9 models say up)
 2026-12-30T00:03:36+00:00,paper,crypto,SOL/USD,sell,0.2921332778703744,59.37,17.2,-0.12,no longer trending (0 of 9 models say up)
+2026-12-31T00:08:06+00:00,paper,crypto,BTC/USD,buy,0.0007265103927867943,49999.4,36.47,,trend: 3 of 9 models say up (waiting order)
+2026-12-31T00:08:07+00:00,paper,crypto,ETH/USD,buy,0.02191629068298151,1596.8,35.14,,trend: 3 of 9 models say up (waiting order)
+2026-12-31T00:08:08+00:00,paper,crypto,SOL/USD,buy,0.2885948489353108,60.43,17.51,,trend: 1 of 9 models say up (waiting order)
