@@ -217,23 +217,33 @@ def download(coin, ses):
 
 
 def main():
-    import requests
-    ses, daily = requests.Session(), {}
-    for c in dict.fromkeys(COINS):
-        try:
-            d = download(c, ses)
-            gap = (d.index.to_series().diff() > pd.Timedelta(days=5)).cumsum()       # a ticker re-used after a collapse is a different coin
-            for k, g in d.groupby(gap):
-                if len(g) > 60:
-                    daily[c + (f"#{k}" if k else "")] = g
-        except Exception as e:
-            print(c, "skipped", str(e)[:80], flush=True)
-    print(len(daily), "price histories", flush=True)
-    if "BTC" not in daily or len(daily) < 15:
-        return 1
-    rep = study(daily, settings.effective_mode(settings.load(), "crypto"))
-    STATE.mkdir(exist_ok=True)
-    (STATE / "trend_report.json").write_text(json.dumps(rep))
+    import io, zipfile, requests
+    ses = requests.Session()
+    real, keep = lab.ARCHIVE, {"1d": [], "4h": []}
+    for iv in keep:
+        lab.ARCHIVE = real.replace("/15m/", f"/{iv}/").replace("-15m-", f"-{iv}-")
+        for c in dict.fromkeys(COINS):
+            try:
+                d = lab.download(c, ses, start=(2017, 8))[["open", "high", "low", "close", "volume"]]
+                d.insert(0, "coin", c)
+                keep[iv].append(d)
+            except Exception as e:
+                print(c, iv, "skipped", str(e)[:80], flush=True)
+        STATE.mkdir(exist_ok=True)
+        pd.concat(keep[iv]).to_csv(STATE / f"px_{iv}.csv.gz", float_format="%.8g")
+    fr = []
+    for c in ("BTC", "ETH", "SOL"):
+        for y in range(2020, 2027):
+            for m in range(1, 13):
+                try:
+                    r = ses.get(f"https://data.binance.vision/data/futures/um/monthly/fundingRate/{c}USDT/{c}USDT-fundingRate-{y}-{m:02d}.zip", timeout=30)
+                    if r.status_code == 200:
+                        z = zipfile.ZipFile(io.BytesIO(r.content))
+                        d = pd.read_csv(z.open(z.namelist()[0])); d["coin"] = c; fr.append(d)
+                except Exception as e:
+                    print(c, y, m, e)
+    if fr:
+        pd.concat(fr).to_csv(STATE / "funding.csv.gz", index=False)
     return 0
 
 
