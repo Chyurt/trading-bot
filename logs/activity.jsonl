@@ -1721,3 +1721,4 @@
 {"time": "2026-12-31T18:11:23+00:00", "kind": "sell", "text": "SOLD ZEC/USD ($31.18): Bitcoin is under its 100-day average: moving to cash (+8.53 USD)", "symbol": "ZEC/USD", "mode": "crypto"}
 {"time": "2026-12-31T18:11:23+00:00", "kind": "sell", "text": "SOLD SOL/USD ($16.97): Bitcoin is under its 100-day average: moving to cash (-0.54 USD)", "symbol": "SOL/USD", "mode": "crypto"}
 {"time": "2027-01-01T00:02:19+00:00", "kind": "scan", "text": "Daily decision from the 2026-12-31 close: Bitcoin is under its 100-day average, so stay in cash. Nothing to change.", "mode": "crypto"}
+{"time": "2027-01-02T00:01:55+00:00", "kind": "scan", "text": "Daily decision from the 2027-01-01 close: Bitcoin is under its 100-day average, so stay in cash. Nothing to change.", "mode": "crypto"}
