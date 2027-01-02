@@ -8,29 +8,15 @@
   "day": "2027-01-02",
   "day_start_equity": 988.6552693773381,
   "trades_today": 0,
-  "last_agent_run": "2027-01-02T00:01:29+00:00",
+  "last_agent_run": "2027-01-02T00:07:29+00:00",
   "last_equity": 988.6552693773381,
   "last_prices": {
-    "BTC/USD": 47260.4,
-    "ETH/USD": 1544.6,
-    "ZEC/USD": 993.47,
-    "SOL/USD": 58.45,
-    "XRP/USD": 0.72873,
-    "NEAR/USD": 2.584,
-    "HYPE/USD": 69.75,
-    "TAO/USD": 144.3996,
-    "LINK/USD": 7.18816,
-    "ADA/USD": 0.122071,
-    "FARTCOIN/USD": 0.06723,
-    "VVV/USD": 36.423,
-    "QNT/USD": 119.45,
-    "SOFID/USD": 0.99971,
-    "SUI/USD": 0.5369
+    "BTC/USD": 47193.0
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 47260.4
+    "last": 47193.0
   },
   "last_note": "Trend following: in cash, waiting for Bitcoin to close above 66,951. Next decision after 00:00 UTC.",
   "loss_alert_day": "2026-12-22",
