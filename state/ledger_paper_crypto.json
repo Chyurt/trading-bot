@@ -8,15 +8,15 @@
   "day": "2027-01-02",
   "day_start_equity": 988.6552693773381,
   "trades_today": 0,
-  "last_agent_run": "2027-01-02T12:59:18+00:00",
+  "last_agent_run": "2027-01-02T13:05:18+00:00",
   "last_equity": 988.6552693773381,
   "last_prices": {
-    "BTC/USD": 46952.2
+    "BTC/USD": 46973.3
   },
   "bench": {
     "symbol": "BTC/USD",
     "start": 46765.1,
-    "last": 46952.2
+    "last": 46973.3
   },
   "last_note": "Trend following: in cash, waiting for Bitcoin to close above 66,951. Next decision after 00:00 UTC.",
   "loss_alert_day": "2026-12-22",
